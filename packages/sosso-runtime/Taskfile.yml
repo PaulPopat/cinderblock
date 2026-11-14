@@ -1,0 +1,18 @@
+version: "3"
+
+tasks:
+  check: npx tsc --noEmit
+
+  emsdk:
+    internal: true
+    requires:
+      vars: [ARGS]
+    cmd: docker run --rm -v {{.TASKFILE_DIR}}:{{.TASKFILE_DIR}} -u $(id -u):$(id -g) -w {{.TASKFILE_DIR}} emscripten/emsdk {{.ARGS}}
+
+  compile:
+    - task: emsdk
+      vars:
+        ARGS: emcmake cmake . -B build
+    - task: emsdk
+      vars:
+        ARGS: emmake make

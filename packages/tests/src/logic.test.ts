@@ -247,4 +247,37 @@ describe("logic", () => {
     const result = await code.binary().run("my_test", {});
     assert.equal(result, "value");
   });
+
+  test("deep inference", async () => {
+    const code = new Inline(
+      `
+        namespace std_array {
+          let select (selector: (_s: infer T): infer TResult, _s: T[]): TResult[] =
+              let internal (index: int, current: TResult[]): TResult[] =
+                _s @ index |
+                  let (_s: T) =
+                    {
+                      current = current ++ (_s --> selector),
+                      index = index + 1,
+                    }
+                    -> internal,
+                  let (_s: null) = current
+              ;
+
+            { index = 0, current = [] as TResult[] } -> internal
+          ;
+
+          export let simple_test =
+            {
+              selector = let (_s: int) = _s + 1,
+              _s = [1, 2, 3],
+            }
+            -> select
+          ;
+        }
+      `,
+    );
+    const result = await code.binary().run("std_array_simple_test", {});
+    assert.equal(result, [2, 3, 4]);
+  });
 });

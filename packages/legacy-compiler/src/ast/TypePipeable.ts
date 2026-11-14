@@ -53,6 +53,19 @@ export class TypePipeable extends Type {
   }
 
   linked(input: LinkedType | undefined, ctx: LinkerContext) {
+    if (input instanceof LinkedTypePipeable) {
+      // This needs manage currying
+      return ctx
+        .mapWith(this.#args, "args", (c, arg) =>
+          arg.linked(
+            input?.args.find((b) => b.name === arg.name),
+            c,
+          ),
+        )
+        .with("returns", (c) => this.#returns.linked(input.returns, c))
+        .finish(({ args, returns }) => new LinkedTypePipeable(this.range, args, returns));
+    }
+
     if (input && !(input instanceof LinkedTypeTuple)) {
       throw new LinkerError("Invalid type", input.range);
     }

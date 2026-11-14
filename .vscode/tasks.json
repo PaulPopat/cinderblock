@@ -5,17 +5,14 @@
   "tasks": [
     {
       "label": "build",
-      "type": "npm",
-      "script": "compile",
+      "type": "shell",
+      "command": "task compile",
       "presentation": {
         "reveal": "never"
       },
       "group": {
         "kind": "build",
         "isDefault": true
-      },
-      "options": {
-        "cwd": "${workspaceFolder}/packages/vscode-extension"
       }
     }
   ]

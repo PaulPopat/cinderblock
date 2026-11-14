@@ -1,5 +1,5 @@
 import * as vscode from "vscode";
-import { Inline } from "@cinderblock-lang/sosso-sdk";
+import { parseCinderblock } from "@cinderblock-lang/legacy-compiler";
 
 export class SemanticHighlighter implements vscode.DocumentSemanticTokensProvider, vscode.Disposable {
   readonly #clenaup: vscode.Disposable;
@@ -37,7 +37,7 @@ export class SemanticHighlighter implements vscode.DocumentSemanticTokensProvide
   provideDocumentSemanticTokens(document: vscode.TextDocument): vscode.ProviderResult<vscode.SemanticTokens> {
     try {
       const builder = new vscode.SemanticTokensBuilder(this.legend);
-      const app = new Inline(document.getText());
+      const app = parseCinderblock([[document.fileName, document.getText()]]);
       for (const type of app.types) {
         const [area, ...modifiers] = type.typeName.split(".");
         if (type.range.from.line === -1) {

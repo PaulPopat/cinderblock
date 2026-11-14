@@ -69,12 +69,12 @@ export class LinkerContext<TResult extends Record<string, unknown> = Record<neve
   mapWith<TSubject, TKey extends string, TEntry extends unknown>(
     input: Array<TSubject>,
     name: TKey,
-    result: (ctx: this, item: TSubject, existing: TResult) => [LinkerContext, TEntry],
+    result: (ctx: LinkerContext<TResult>, item: TSubject, existing: TResult) => [LinkerContext, TEntry],
   ) {
-    let final: LinkerContext = this;
+    let final: LinkerContext<TResult> = this;
     const res: Array<TEntry> = [];
     for (const item of input) {
-      const [ctx, entry] = result(this, item, this.#result);
+      const [ctx, entry] = result(final, item, this.#result);
       final = new LinkerContext(this.#base, this.#namespace, { ...final.#searchable, ...ctx.#searchable }, final.#result);
       res.push(entry);
     }

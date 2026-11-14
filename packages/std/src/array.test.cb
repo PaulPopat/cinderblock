@@ -1,0 +1,13 @@
+namespace std_array {
+  export let [test="std_array_select works on an array"] =
+    {
+      actual =
+          {
+            selector = let (_s: int) = _s + 1,
+            _s = [1, 2, 3],
+          }
+          -> select,
+      expected = [2, 3, 4],
+    }
+  ;
+}

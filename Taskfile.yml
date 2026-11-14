@@ -1,0 +1,12 @@
+version: "3"
+
+includes:
+  legacy-compiler: ./packages/legacy-compiler/Taskfile.yml
+  sosso-runtime: ./packages/sosso-runtime/Taskfile.yml
+  sosso-sdk: ./packages/sosso-sdk/Taskfile.yml
+  std: ./packages/std/Taskfile.yml
+  vscode-extension: ./packages/vscode-extension/Taskfile.yml
+
+tasks:
+  compile:
+    - task: vscode-extension:compile

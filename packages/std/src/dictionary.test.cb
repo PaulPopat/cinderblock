@@ -1,0 +1,13 @@
+namespace std_dictionary {
+  export let [test="std_dictionary creates a dictionary with one level"] =
+    {
+      actual =
+        {
+          key = "test",
+          value = "value",
+        }
+        -> start,
+      expected = [{ key = "test", value = "value" }],
+    }
+  ;
+}

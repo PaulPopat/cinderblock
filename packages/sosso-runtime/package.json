@@ -1,12 +1,5 @@
 {
   "name": "@cinderblock-lang/sosso-runtime",
-  "scripts": {
-    "typecheck": "tsc --noEmit",
-    "emsdk": "docker run --rm -v $(pwd):$(pwd) -u $(id -u):$(id -g) -w $(pwd) emscripten/emsdk",
-    "compile:start": "npm run emsdk emcmake cmake . -B build",
-    "compile:finish": "npm run emsdk emmake make",
-    "compile": "npm run compile:start && npm run compile:finish"
-  },
   "repository": "https://github.com/PaulPopat/cinderblock",
   "version": "0.0.2",
   "type": "module",

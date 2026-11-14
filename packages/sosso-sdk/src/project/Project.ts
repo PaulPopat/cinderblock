@@ -8,34 +8,36 @@ import { compileCinderblock, type BinaryData } from "@cinderblock-lang/legacy-co
 export class Project {
   readonly #data: BinaryData;
   readonly #root: string;
+  readonly #outdir: string;
   readonly #config: CinderblockConfig;
 
-  constructor(baseDir: string) {
+  constructor(baseDir: string, outdir: string, matcher = (filename: string) => filename.endsWith(".cb") && !filename.endsWith(".test.db")) {
     const config = loadConfig(baseDir);
 
     this.#data = compileCinderblock(
       [baseDir, ...(config.lib_dirs?.map((l) => path.resolve(baseDir, l)) ?? [])].flatMap((root) =>
         fs
           .readdirSync(root, { recursive: true, encoding: "utf-8" })
-          .filter((f) => f.endsWith(".cb"))
+          .filter(matcher)
           .map((f) => [f, fs.readFileSync(path.resolve(root, f), "utf8")] as [string, string]),
       ),
     );
     this.#root = baseDir;
+    this.#outdir = outdir;
     this.#config = config;
   }
 
   async compile() {
     try {
-      fs.mkdirSync(path.resolve(this.root, ".cinder"), { recursive: true });
+      fs.mkdirSync(this.#outdir, { recursive: true });
     } catch {}
 
     const { data, metadata } = this.#data;
-    fs.writeFileSync(path.resolve(this.root, ".cinder/app.block"), data);
-    fs.writeFileSync(path.resolve(this.root, ".cinder/metadata.json"), JSON.stringify(metadata));
+    fs.writeFileSync(path.resolve(this.#outdir, "app.block"), data);
+    fs.writeFileSync(path.resolve(this.#outdir, "metadata.json"), JSON.stringify(metadata));
 
     try {
-      fs.rmSync(path.resolve(this.root, ".cinder", "imports"), { recursive: true });
+      fs.rmSync(path.resolve(this.#outdir, "imports"), { recursive: true });
     } catch {}
 
     for (const root of this.#roots) {
@@ -45,7 +47,7 @@ export class Project {
 
         await esbuild.build({
           entryPoints: [filePath],
-          outfile: path.resolve(this.root, ".cinder", "imports", [crypto.randomUUID(), "js"].join(".")),
+          outfile: path.resolve(this.#outdir, "imports", [crypto.randomUUID(), "js"].join(".")),
           format: "esm",
           bundle: true,
           minify: true,
@@ -56,7 +58,7 @@ export class Project {
     if (this.#config.main) {
       await esbuild.build({
         entryPoints: [path.resolve(this.#root, this.#config.main)],
-        outfile: path.resolve(this.root, ".cinder", "main.js"),
+        outfile: path.resolve(this.#outdir, "main.js"),
         format: "esm",
         bundle: true,
         minify: true,

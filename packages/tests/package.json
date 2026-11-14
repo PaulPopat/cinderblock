@@ -4,9 +4,6 @@
   "type": "module",
   "description": "",
   "author": "Paul Popat",
-  "scripts": {
-    "test": "node --test"
-  },
   "devDependencies": {},
   "dependencies": {
     "@cinderblock-lang/legacy-compiler": "*"

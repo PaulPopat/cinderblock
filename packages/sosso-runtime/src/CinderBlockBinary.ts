@@ -9,7 +9,7 @@ import assert from "node:assert";
 
 export class CinderBlockBinary {
   static async FromBinary(dir: string) {
-    const cinder_dir = path.resolve(dir, ".cinder");
+    const cinder_dir = dir.includes(".cinder") ? dir : path.resolve(dir, ".cinder");
     const data = await fs.readFile(path.resolve(cinder_dir, "app.block"));
     const metadata: AppMetadata = JSON.parse(await fs.readFile(path.resolve(cinder_dir, "metadata.json"), "utf8"));
 

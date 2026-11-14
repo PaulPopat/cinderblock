@@ -1,8 +1,5 @@
 {
   "name": "@cinderblock-lang/sosso-sdk",
-  "scripts": {
-    "typecheck": "tsc --noEmit"
-  },
   "repository": "https://github.com/PaulPopat/cinderblock",
   "version": "0.0.2",
   "type": "module",

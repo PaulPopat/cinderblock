@@ -1,0 +1,15 @@
+version: "3"
+
+tasks:
+  check: npx tsc --noEmit
+  compile:
+    dir: "{{.TASKFILE_DIR}}"
+    cmd: node esbuild.js
+
+  package:
+    dir: "{{.TASKFILE_DIR}}"
+    cmd: node esbuild.js --production
+
+  bundle:
+    dir: "{{.TASKFILE_DIR}}"
+    cmd: npx vsce package
