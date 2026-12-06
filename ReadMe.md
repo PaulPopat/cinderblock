@@ -2,100 +2,116 @@
 
 Welcome to the CinderBlock programming language! This is very much in infancy but it should run well, if slowly, so you can have a go at getting your projects off of the ground with it.
 
-The language is an entirely pure functional one but JavaScript functions may be injected and they could theoretically have side effects. While it is possible to inject side effects this way, please do not attempt it. Execution order is not guaranteed and a variable may not be calculated if it is not referenced. As such, it would be impossible to assume that a side effect will always work.
+## Getting Started
 
-# Repo Directory
+### Install
 
-- `compiler` is the actual compiler and runtime (runtime will be separated soon)
-- `tests` are a series of Node Tests which assert the language functionality. They still need a lot of expanding.
-- `server` is a super lightweight server framework to show off the options with the language.
-- `budget-tracker` is a very early days example app to show how the language may be used in the real world.
-
-## Making the Language Useful
-
-Please see the `server` directory for an example of a basic server framework which utilises a simple JavaScript wrapper around CinderBlock. This framework uses ExpressJS and then utilises the ability to tag `let` instances (which is native to CinderBlock). In order to perform data mutations, a handler may return a list of mutative operations to call with a server response. The server then invokes the implementations of those operations, which are written in TypeScript, before sending the response.
-
-For an example of this in use, see the `budget-tracker` app, which is an incredibly bare bones project that I set up, in order to test out the language in a more "real world" example as I coded it.
-
-## Where Things Are
-
-- A TypeScript written compiler which compiles to a JavaScript object of instructions, which are pre linked.
-- A TypeScript written runner which reads the object and executes the instructions.
-- The ability to inject in JavaScript functions.
-- Some standard library features which are simply thin wrappers around NodeJS abilities.
-
-## The Next Steps
-
-- Write a simple CLI to invoke `let` instances directly.
-- Update the JavaScript object that comes out of the compiler to use a byte encoding into a buffer.
-- Update the TypeScript runner to be written in C++ and compile to Web Assembly.
-- Allow the injection of either JavaScript or C++ functions.
-- Fill out the standard libraries to have more use cases.
-
-## The Final Steps
-
-- Rewrite the compiler in CinderBlock.
-
-# Setting Up Your Own Basic Project
-
-First install cinderblock
+Cinderblock compiles to a binary representation that runs in a VM that will handle memory management and the like. Currently, the only supported runtime is `sosso` which compiles to web assembly and can be run in node. To Get started, first install the dependencies.
 
 ```Shell
-npm install @cinderblock-lang/compiler
+npm install --save-dev @cinderblock-lang/sosso-sdk
+npm install @cinderblock-lang/sosso-runtime @cinderblock-lang/std
 ```
 
-Create an entrypoint.
+### Project Setup (Main function)
 
-```TypeScript
-import { Project } from "@cinderblock-lang/compiler";
-import path from "node:path";
-
-async function main() {
-  const instance = new Project(path.resolve(import.meta.dirname));
-
-  const binary = instance.binary({
-    hello(_s: string) {
-      return "I am a " + _s;
-    }
-  });
-
-  console.log(await binary.run("startup",{ func_arg: "I am an argument" }));
-}
-```
-
-Finally, create a CinderBlock file.
-
-```CinderBlock
-extern hello (): string;
-
-let startup (func_arg: string) = "Hello " + func_arg + " and also hello " + ("global" -> hello);
-```
-
-Make sure your you have these fields in your `package.json`
+It is recommended to run the app from a main function. To do this, configure your `package.json` with
 
 ```JSON
 {
-  "type": "module",
-  "main": "typescript-file-from-above.ts"
+  "cinderblock": {
+    "main": "path/to/main.ts",
+    "lib_dirs": ["./ (including node_modules) is included by default"]
+  }
 }
 ```
 
-and run
+Your main file should export a default function which will take a cinderblock binary as the first argument, from and exported functions may be called.
+
+something.cb
+```CinderBlock
+export let test_entry (name: string) = "Hello " + name;
+```
+
+main.ts
+```TypeScript
+import type { CinderBlockBinary } from "@cinderblock-lang/sosso-runtime";
+
+export default async function Main(app: CinderBlockBinary) {
+  console.log(await app.exec("test_entry"), { name: "World" });
+}
+```
+
+Then run the app inline with
 
 ```Shell
-node .
+npx cinderblock app
 ```
 
-This will then print the following to the console.
-
+Or prepare the app with 
+```Shell
+npx cinderblock
 ```
-Hello I am an argument and also hello I am a global
+
+And run with
+```Shell
+npx cbrun app
 ```
 
-# Installing the VsCode Extension
+### Embedding into an Existing Project
 
-The VsCode extension is currently not on the market place. Simply run the `bundle` NPM script in the `vscode-extension` folder and then install from the generated `vsix` file. This should give you basic functionality such as;
+Alternatively, one may import the app into existing code by instantiating the binary directly. This requires the cinderblock code to be compiled prior to running the app.
 
-- Syntax highlighting
-- Go to definition
-- Diagnostic issues
+something.cb
+```CinderBlock
+export let test_entry (name: string) = "Hello " + name;
+```
+
+My File
+```TypeScript
+import { CinderBlockBinary } from "@cinderblock-lang/sosso-runtime";
+
+async function SayHello(name: string) {
+  // The dirname would need to be the root directoy of the project 
+  const app = await CinderBlockBinary.FromBinary(import.meta.dirname);
+  console.log(await app.exec("test_entry"), { name });
+}
+```
+
+Compile the cinderblock.
+```Shell
+npx cinderblock
+```
+
+You can then run your app how you normally would.
+
+### Running directly from the CLI
+
+No configuration is required for this method but you may include `lib_dirs` in the `package.json`.
+
+something.cb
+```CinderBlock
+export let test_entry (name: string) = "Hello " + name;
+```
+
+The run the let with,
+
+```Shell
+npx cinderblock run test_entry --name="World"
+```
+
+Or prepare the app with 
+```Shell
+npx cinderblock
+```
+
+And run with
+```Shell
+npx cbrun run test_entry --name="World"
+```
+
+## Testing
+
+One since cinderblock is functional, tests may be written by returning an object with the keys of `actual` and `expected`. These will be compared by the test runner and if they match then the test will be passed. Tests may be declared in `*.test.cb` files and they will not be compiled unless the tests are being run. As they need to be exported, they will be compiled if the file extension does not include `test`.
+
+To declare a test, they must be tagged with the key of `test` and the value of the test name. The runner will look for any lets with the `test` tag and run the test operation on them.

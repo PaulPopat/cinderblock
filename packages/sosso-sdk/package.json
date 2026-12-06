@@ -1,12 +1,13 @@
 {
   "name": "@cinderblock-lang/sosso-sdk",
   "repository": "https://github.com/PaulPopat/cinderblock",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "type": "module",
   "description": "The compiler for the CinderBlock programming language",
   "author": "Paul Popat",
   "dependencies": {
-    "@cinderblock-lang/sosso-runtime": "*",
+    "@cinderblock-lang/legacy-compiler": "0.0.3",
+    "@cinderblock-lang/sosso-runtime": "0.0.3",
     "esbuild": "^0.28.2"
   },
   "imports": {

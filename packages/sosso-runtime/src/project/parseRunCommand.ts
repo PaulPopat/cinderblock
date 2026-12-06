@@ -7,8 +7,13 @@ export function parseRunCommand(args: Array<string>) {
 
   const parametersObject = parameters.reduce(
     (record, parameter) => {
-      const [key, value] = parameter.replace("--", "").split("=");
-      if (!isNaN(value as any)) return { ...record, [key as string]: Number.parseFloat(value as string) };
+      let [key, value] = parameter.replace("--", "").split("=");
+
+      try {
+        value = JSON.parse(value ?? "");
+      } catch {}
+
+      if (typeof value === "string" && !Number.isNaN(value)) return { ...record, [key as string]: Number.parseFloat(value) };
       return { ...record, [key as string]: value };
     },
     {} as Record<string, unknown>,

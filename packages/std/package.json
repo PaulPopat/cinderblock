@@ -6,12 +6,12 @@
     "test": "cinderblock test"
   },
   "repository": "https://github.com/PaulPopat/cinderblock",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "type": "module",
   "description": "The runner for the CinderBlock programming language",
   "author": "Paul Popat",
   "devDependencies": {
-    "@cinderblock-lang/sosso-runtime": "*"
+    "@cinderblock-lang/sosso-runtime": "0.0.3"
   },
   "imports": {},
   "exports": {
