@@ -1,4 +1,6 @@
 version: "3"
 
 tasks:
-  test: node --test
+  test:
+    dir: "{{.TASKFILE_DIR}}"
+    cmd: node --test

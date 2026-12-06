@@ -1,9 +1,12 @@
 version: "3"
 
 tasks:
-  check: npx tsc --noEmit
+  check:
+    dir: "{{.TASKFILE_DIR}}"
+    cmd: npx tsc --noEmit
 
   emsdk:
+    dir: "{{.TASKFILE_DIR}}"
     internal: true
     requires:
       vars: [ARGS]
