@@ -7,6 +7,7 @@ import type { LinkerContext } from "./LinkerContext.ts";
 import { LinkedExpressionLiteralArray } from "#linked/LinkedExpressionLiteralArray";
 import { LinkedTypeUnion } from "#linked/LinkedTypeUnion";
 import { LinkedTypePrimitiveUnknown } from "#linked/LinkedTypePrimitiveUnknown";
+import type { LinkedType } from "#linked/LinkedType";
 
 export class ExpressionLiteralArray extends ExpressionLiteral {
   static {
@@ -61,18 +62,23 @@ export class ExpressionLiteralArray extends ExpressionLiteral {
   linked(left: LinkedExpression | undefined, ctx: LinkerContext): [LinkerContext, LinkedExpression] {
     return ctx
       .mapWith(this.#value, "value", (c, i) => i.linked(left, c))
-      .finish(
-        ({ value }) =>
-          new LinkedExpressionLiteralArray(
-            this.range,
-            value,
-            value.length
-              ? new LinkedTypeUnion(
+      .finish(({ value }) => {
+        const types = value.reduce(
+          (result, val) => (result.some((r) => r.compatible(val.resolution)) ? result : [...result, val.resolution]),
+          [] as Array<LinkedType>,
+        );
+        return new LinkedExpressionLiteralArray(
+          this.range,
+          value,
+          !types.length
+            ? new LinkedTypePrimitiveUnknown(this.range)
+            : types.length === 1
+              ? types[0]!
+              : new LinkedTypeUnion(
                   this.range,
                   value.map((v) => v.resolution),
-                )
-              : new LinkedTypePrimitiveUnknown(this.range),
-          ),
-      );
+                ),
+        );
+      });
   }
 }

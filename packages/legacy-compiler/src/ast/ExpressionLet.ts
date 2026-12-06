@@ -95,10 +95,11 @@ export class ExpressionLet extends Expression {
         "children",
         (c, e) => e.linked(undefined, c),
       )
-      .with("contents", (c) => this.#contents.linked(undefined, c))
-      .with("returns", (c, { contents }) => this.#returns?.linked(undefined, c) ?? [ctx, contents.resolution])
-      .finish(({ args, contents, returns, children }) => {
-        return new LinkedExpressionLet(this.range, this.#internalName, args, returns, children, contents);
-      });
+      .with("returns", (c, {}) => this.#returns?.linked(undefined, c) ?? [c, this.#contents.linked(undefined, c)[1].resolution])
+      .finishSearchable(
+        this.#internalName,
+        ({ args, returns, children }, c) =>
+          new LinkedExpressionLet(this.range, this.#internalName, args, returns, children, () => this.#contents.linked(undefined, c)[1]),
+      );
   }
 }

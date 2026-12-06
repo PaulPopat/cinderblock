@@ -105,8 +105,8 @@ export class LinkerContext<TResult extends Record<string, unknown> = Record<neve
     return [new LinkerContext(this.#base, this.#namespace, this.#searchable, {}), handler(this.#result)];
   }
 
-  finishSearchable<T>(name: string, handler: (ctx: TResult) => T): [LinkerContext, T] {
-    const final = handler(this.#result);
+  finishSearchable<T>(name: string, handler: (ctx: TResult, self: this) => T): [LinkerContext, T] {
+    const final = handler(this.#result, this);
     return [new LinkerContext(this.#base, this.#namespace, this.#searchable, {}).searchable(name, (c) => [c, final]), final];
   }
 }

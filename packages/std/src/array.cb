@@ -14,7 +14,7 @@ namespace std_array {
     { index = 0, current = [] as TResult[] } -> internal
   ;
 
-  let where (_s: T[], predicate: (_s: infer T): bool): T[] =
+  let where (predicate: (_s: infer T): bool, _s: T[]): T[] =
       let internal (index: int, current: T[]): T[] =
         _s @ index |
           let (_s: T) =
@@ -31,7 +31,7 @@ namespace std_array {
     { index = 0, current = [] as T[] } -> internal
   ;
 
-  let first (_s: T[], predicate: (_s: infer T): bool): T | null =
+  let first (predicate: (_s: infer T): bool, _s: T[]): T | null =
       let internal (index: int): T | null =
         _s @ index |
           let (_s: T) =
@@ -45,9 +45,9 @@ namespace std_array {
   ;
 
   let aggregate (
-    _s: T[],
-    initial: infer TResult,
-    action: (_s: infer T, current: TResult): TResult
+    action: (_s: infer T, current: infer TResult): TResult,
+    initial: TResult,
+    _s: T[]
   ): TResult =
       let internal (index: int, current: TResult): TResult =
         _s @ index |

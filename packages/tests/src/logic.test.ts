@@ -278,6 +278,6 @@ describe("logic", () => {
       `,
     );
     const result = await code.binary().run("std_array_simple_test", {});
-    assert.equal(result, [2, 3, 4]);
+    assert.deepEqual(result, [2, 3, 4]);
   });
 });

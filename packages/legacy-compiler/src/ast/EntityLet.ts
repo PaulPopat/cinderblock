@@ -167,11 +167,23 @@ export class EntityLet extends Entity {
         "children",
         (c, e) => e.linked(undefined, c),
       )
-      .with("contents", (c) => this.#contents.linked(undefined, c))
-      .with("returns", (c, { contents }) => this.#returns?.linked(undefined, c) ?? [ctx, contents.resolution])
-      .finishSearchable(this.name, ({ args, contents, returns, children }) => {
-        return new LinkedExpressionLet(this.range, this.#internalName, args, returns, children, contents);
-      });
+      .with("returns", (c, {}) => this.#returns?.linked(undefined, c) ?? [c, this.#contents.linked(undefined, c)[1].resolution])
+      .finishSearchable(
+        this.name,
+        ({ args, returns, children }, c) =>
+          new LinkedExpressionLet(
+            this.range,
+            this.#internalName,
+            args,
+            returns,
+            children,
+            (self) =>
+              this.#contents.linked(
+                undefined,
+                c.searchable(this.#name, (c) => [c, self]),
+              )[1],
+          ),
+      );
   }
 
   search(name: string): Array<Entity> {

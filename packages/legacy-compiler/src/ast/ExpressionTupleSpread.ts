@@ -42,7 +42,7 @@ export class ExpressionTupleSpread extends Expression {
         if (!(result instanceof LinkedTypeTuple)) {
           throw new LinkerError("Tuple required", this.range);
         }
-        const store = new LinkedExpressionLet(this.range, this.#name, [], value.resolution, [], value);
+        const store = new LinkedExpressionLet(this.range, this.#name, [], value.resolution, [], () => value);
 
         return new LinkedExpressionTuple(
           this.range,

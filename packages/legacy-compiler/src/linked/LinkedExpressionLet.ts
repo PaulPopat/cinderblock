@@ -10,7 +10,8 @@ export class LinkedExpressionLet extends LinkedExpression {
   readonly #args: Array<LinkedTypeArg>;
   readonly #returns: LinkedType;
   readonly #children: Array<LinkedExpressionLet>;
-  readonly #contents: LinkedExpression;
+  readonly #contents: (self: LinkedExpressionLet) => LinkedExpression;
+  readonly #writeSelf: boolean;
 
   constructor(
     range: Range,
@@ -18,7 +19,8 @@ export class LinkedExpressionLet extends LinkedExpression {
     args: Array<LinkedTypeArg>,
     returns: LinkedType,
     children: Array<LinkedExpressionLet>,
-    contents: LinkedExpression,
+    contents: (self: LinkedExpressionLet) => LinkedExpression,
+    writeSelf: boolean = true,
   ) {
     super(range);
     this.#name = name;
@@ -26,6 +28,7 @@ export class LinkedExpressionLet extends LinkedExpression {
     this.#returns = returns;
     this.#children = children;
     this.#contents = contents;
+    this.#writeSelf = writeSelf;
   }
 
   get name() {
@@ -48,24 +51,24 @@ export class LinkedExpressionLet extends LinkedExpression {
     return { type: "reference", name: this.#name };
   }
 
+  get #cnts() {
+    return this.#contents(new LinkedExpressionLet(this.range, this.#name, this.#args, this.#returns, this.#children, this.#contents, false));
+  }
+
   get funcs(): Array<CreateFunc> {
-    return [
-      {
-        name: this.#name,
-        vars: [...this.#children.flatMap((e) => e.funcs), ...this.#contents.funcs],
-        returns: this.#contents.instruction,
-        no_args: this.#args.length === 0,
-        tags: {},
-      },
-    ];
+    if (!this.#writeSelf) {
+      return [];
+    }
+
+    return [this.func];
   }
 
   get func(): CreateFunc {
     return {
       name: this.#name,
-      vars: [...this.#children.flatMap((e) => e.funcs), ...this.#contents.funcs],
-      returns: this.#contents.instruction,
-      no_args: false,
+      vars: [...this.#children.flatMap((e) => e.funcs), ...this.#cnts.funcs],
+      returns: this.#cnts.instruction,
+      no_args: this.#args.length === 0,
       tags: {},
     };
   }
