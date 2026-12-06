@@ -5,8 +5,14 @@ includes:
   sosso-runtime: ./packages/sosso-runtime/Taskfile.yml
   sosso-sdk: ./packages/sosso-sdk/Taskfile.yml
   std: ./packages/std/Taskfile.yml
+  tests: ./packages/tests/Taskfile.yml
   vscode-extension: ./packages/vscode-extension/Taskfile.yml
 
 tasks:
+  test:
+    - task: tests:test
+    - task: std:test
+
   compile:
+    - task: sosso-runtime:compile
     - task: vscode-extension:compile

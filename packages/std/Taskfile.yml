@@ -1,4 +1,6 @@
 version: "3"
 
 tasks:
-  test: npx cinderblock test
+  test:
+    dir: "{{.TASKFILE_DIR}}"
+    cmd: npx cinderblock test
