@@ -9,10 +9,17 @@ includes:
   vscode-extension: ./packages/vscode-extension/Taskfile.yml
 
 tasks:
-  test:
-    - task: tests:test
-    - task: std:test
-
   compile:
     - task: sosso-runtime:compile
     - task: vscode-extension:compile
+
+  publish:
+    - task: compile
+    - task: legacy-compiler:publish
+    - task: sosso-runtime:publish
+    - task: sosso-sdk:publish
+    - task: std:publish
+
+  test:
+    - task: tests:test
+    - task: std:test

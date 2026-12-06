@@ -1,4 +1,8 @@
 version: "3"
 
 tasks:
+  publish:
+    dir: "{{.TASKFILE_DIR}}"
+    cmd: npm publish
+
   check: npx tsc --noEmit

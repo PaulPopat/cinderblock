@@ -1,6 +1,10 @@
 version: "3"
 
 tasks:
+  publish:
+    dir: "{{.TASKFILE_DIR}}"
+    cmd: npm publish
+
   test:
     dir: "{{.TASKFILE_DIR}}"
     cmd: npx cinderblock test
