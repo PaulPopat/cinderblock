@@ -5,11 +5,6 @@
   "type": "module",
   "description": "The compiler for the CinderBlock programming language",
   "author": "Paul Popat",
-  "dependencies": {
-    "@cinderblock-lang/sosso-runtime": "*",
-    "esbuild": "^0.28.2"
-  },
-  "devDependencies": {},
   "imports": {
     "#ast": "./src/ast/index.ts",
     "#linked/*": "./src/linked/*.ts",
@@ -21,8 +16,7 @@
     "#app": "./src/index.ts"
   },
   "exports": {
-    ".": "./src/index.ts",
-    "./runner": "./src/runner/Binary.ts"
+    ".": "./src/index.ts"
   },
   "prettier": {
     "printWidth": 150

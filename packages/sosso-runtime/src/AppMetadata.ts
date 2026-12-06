@@ -1,3 +1,9 @@
+export type AppFunc = {
+  id: string;
+  name: string;
+  tags: Record<string, string>;
+};
+
 export type AppMetadata = {
   funcs: Record<
     string,
@@ -7,10 +13,4 @@ export type AppMetadata = {
       location: { file: string; line: number; character: number };
     }
   >;
-};
-
-export type AppFunc = {
-  id: string;
-  name: string;
-  tags: Record<string, string>;
 };

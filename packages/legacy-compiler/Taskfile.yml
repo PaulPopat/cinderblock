@@ -2,3 +2,4 @@ version: "3"
 
 tasks:
   check: npx tsc --noEmit
+  publish: npm publish
