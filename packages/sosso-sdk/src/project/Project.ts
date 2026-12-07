@@ -46,22 +46,26 @@ export class Project {
         const filePath = path.resolve(root, file);
 
         await esbuild.build({
+          ...this.#config.esbuild_opts,
           entryPoints: [filePath],
           outfile: path.resolve(this.#outdir, "imports", [crypto.randomUUID(), "js"].join(".")),
           format: "esm",
           bundle: true,
           minify: true,
+          platform: "node",
         });
       }
     }
 
     if (this.#config.main) {
       await esbuild.build({
+        ...this.#config.esbuild_opts,
         entryPoints: [path.resolve(this.#root, this.#config.main)],
         outfile: path.resolve(this.#outdir, "main.js"),
         format: "esm",
         bundle: true,
         minify: true,
+        platform: "node",
       });
     }
   }

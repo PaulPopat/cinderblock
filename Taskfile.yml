@@ -18,7 +18,7 @@ tasks:
     - task: legacy-compiler:publish
     - task: sosso-runtime:publish
     - task: sosso-sdk:publish
-    - task: std:publish
+    # - task: std:publish
 
   test:
     - task: tests:test

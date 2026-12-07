@@ -21,7 +21,9 @@ export class CinderBlockBinary {
         .filter((f) => f.endsWith(".js"))
         .map((f) => import(path.resolve(cinder_dir, "imports", f)))
         .reduce((existing, imported) => existing.then((p) => imported.then((i) => ({ ...p, ...i }))), Promise.resolve({} as Record<string, any>));
-    } catch {}
+    } catch (err) {
+      console.error(err);
+    }
 
     let main: Function | undefined = undefined;
     try {
@@ -107,6 +109,7 @@ export class CinderBlockBinary {
         const { letName, parametersObject } = parseRunCommand(args);
         const result = await this.run(letName, parametersObject);
         console.log(JSON.stringify(result, undefined, 2));
+        break;
       }
       case "app": {
         if (typeof this.#main !== "function") {
@@ -114,6 +117,7 @@ export class CinderBlockBinary {
         }
 
         this.#main.call(this);
+        break;
       }
       case "test": {
         const [testName] = args;
@@ -166,6 +170,7 @@ export class CinderBlockBinary {
             process.exit(1);
           }
         }
+        break;
       }
     }
   }

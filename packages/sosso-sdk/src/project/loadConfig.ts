@@ -4,6 +4,7 @@ import path from "node:path";
 export type CinderblockConfig = {
   main?: string;
   lib_dirs?: Array<string>;
+  esbuild_opts?: any;
 };
 
 export function loadConfig(dir: string) {
