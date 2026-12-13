@@ -34,33 +34,37 @@ export class Project {
 
     const { data, metadata } = this.#data;
     fs.writeFileSync(path.resolve(this.#outdir, "app.block"), data);
-    fs.writeFileSync(path.resolve(this.#outdir, "metadata.json"), JSON.stringify(metadata));
 
     try {
       fs.rmSync(path.resolve(this.#outdir, "imports"), { recursive: true });
     } catch {}
+
+    const imports: Array<string> = [];
 
     for (const root of this.#roots) {
       for (const file of fs.readdirSync(root, { recursive: true, encoding: "utf8" })) {
         if (!file.endsWith(".cb.ts")) continue;
         const filePath = path.resolve(root, file);
 
+        const id = crypto.randomUUID();
         await esbuild.build({
           ...this.#config.esbuild_opts,
           entryPoints: [filePath],
-          outfile: path.resolve(this.#outdir, "imports", [crypto.randomUUID(), "js"].join(".")),
+          outfile: path.resolve(this.#outdir, "imports", [id, "js"].join(".")),
           format: "esm",
           bundle: true,
           minify: true,
           platform: "node",
         });
+
+        imports.push(["imports", [id, "js"].join(".")].join("/"));
       }
     }
 
     if (this.#config.main) {
       await esbuild.build({
         ...this.#config.esbuild_opts,
-        entryPoints: [path.resolve(this.#root, this.#config.main)],
+        entryPoints: [import.meta.resolve(this.#config.main, this.#root).replace("file://", "")],
         outfile: path.resolve(this.#outdir, "main.js"),
         format: "esm",
         bundle: true,
@@ -68,6 +72,15 @@ export class Project {
         platform: "node",
       });
     }
+
+    fs.writeFileSync(
+      path.resolve(this.#outdir, "metadata.json"),
+      JSON.stringify({
+        ...metadata,
+        imports,
+        main: this.#config.main ? "main.js" : undefined,
+      }),
+    );
   }
 
   get root() {

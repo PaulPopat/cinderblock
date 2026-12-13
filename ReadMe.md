@@ -10,7 +10,7 @@ Cinderblock compiles to a binary representation that runs in a VM that will hand
 
 ```Shell
 npm install --save-dev @cinderblock-lang/sosso-sdk
-npm install @cinderblock-lang/sosso-runtime @cinderblock-lang/std
+npm install @cinderblock-lang/sosso-runtime @cinderblock-lang/sosso-std
 ```
 
 ### Project Setup (Main function)

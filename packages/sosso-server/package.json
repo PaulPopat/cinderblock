@@ -1,17 +1,16 @@
 {
-  "name": "@cinderblock-lang/std",
-  "scripts": {
-    "typecheck": "tsc --noEmit",
-    "compile": "cinderblock compile",
-    "test": "cinderblock test"
-  },
+  "name": "@cinderblock-lang/sosso-server",
   "repository": "https://github.com/PaulPopat/cinderblock",
   "version": "0.0.4",
   "type": "module",
-  "description": "The runner for the CinderBlock programming language",
+  "description": "The compiler for the CinderBlock programming language",
   "author": "Paul Popat",
-  "devDependencies": {
+  "dependencies": {
     "@cinderblock-lang/sosso-runtime": "0.0.4"
+  },
+  "devDependencies": {
+    "@cinderblock-lang/sosso-sdk": "0.0.4",
+    "@cinderblock-lang/sosso-std": "0.0.4"
   },
   "imports": {},
   "exports": {
@@ -22,5 +21,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "bin": {
+    "cinderblock": "./bin/cinderblock.ts"
   }
 }

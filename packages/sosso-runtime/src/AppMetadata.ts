@@ -13,4 +13,6 @@ export type AppMetadata = {
       location: { file: string; line: number; character: number };
     }
   >;
+  imports: Array<string>;
+  main: string | undefined;
 };

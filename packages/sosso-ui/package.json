@@ -1,0 +1,28 @@
+{
+  "name": "@cinderblock-lang/sosso-ui",
+  "repository": "https://github.com/PaulPopat/cinderblock",
+  "version": "0.0.4",
+  "type": "module",
+  "description": "The compiler for the CinderBlock programming language",
+  "author": "Paul Popat",
+  "dependencies": {
+    "@cinderblock-lang/sosso-runtime": "0.0.4"
+  },
+  "devDependencies": {
+    "@cinderblock-lang/sosso-sdk": "0.0.4",
+    "@cinderblock-lang/sosso-std": "0.0.4"
+  },
+  "imports": {},
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "prettier": {
+    "printWidth": 150
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "cinderblock": "./bin/cinderblock.ts"
+  }
+}

@@ -154,6 +154,8 @@ export function variablise(input: unknown): Variable {
       }
 
       return variabliseTuple(input as Record<string, unknown>);
+    case "undefined":
+      return variabliseNull(null);
     default:
       throw new Error("Unsupported type of " + typeof input);
   }
