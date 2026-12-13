@@ -7,6 +7,7 @@ import type { LinkerContext } from "./LinkerContext.ts";
 type ExpressionParseable = {
   priority: number;
   match: RegExp;
+  requireLeft?: boolean;
   inOne?: boolean;
   factory: (walker: TokenWalker, namespace: string, lookFor: Array<string>, existing: Expression | undefined) => Expression;
 };
@@ -14,30 +15,27 @@ type ExpressionParseable = {
 export abstract class Expression extends Entry {
   static #parsers: Array<ExpressionParseable> = [];
 
+  static #find(w: TokenWalker, existing?: Expression) {
+    const match = this.#parsers.find((p) => w.data.match(p.match) && (!p.requireLeft || !!existing));
+    if (!match) {
+      throw new ParserError(`Unexpected symbol of ${w.data}`, w);
+    }
+
+    return match;
+  }
+
   static RegisterExpression(entry: ExpressionParseable) {
     this.#parsers = [...this.#parsers, entry].sort((a, b) => b.priority - a.priority);
   }
 
   static ParseOne(walker: TokenWalker, namespace: string): Expression {
-    const match = this.#parsers.find((p) => walker.data.match(p.match));
-    if (!match) {
-      throw new ParserError(`Unexpected symbol of ${walker.data}`, walker);
-    }
-
-    const left = match.factory(walker, namespace, [";"], undefined);
+    const left = this.#find(walker).factory(walker, namespace, [";"], undefined);
 
     const [{ right }] = left.done
       .reduce(
         "right",
         (s) => s.data !== ";" && !!this.#parsers.find((p) => s.data.match(p.match))?.inOne,
-        (w, _, p): Expression => {
-          const match = this.#parsers.find((p) => w.data.match(p.match));
-          if (!match) {
-            throw new ParserError(`Unexpected symbol of ${w.data}`, w);
-          }
-
-          return match.factory(w, namespace, [";"], p);
-        },
+        (w, _, e): Expression => this.#find(w, e).factory(w, namespace, [";"], e),
         left,
       )
       .finish();
@@ -50,14 +48,7 @@ export abstract class Expression extends Entry {
       .reduce(
         "expression",
         (s) => !lookFor.includes(s.data),
-        (w, _, p): Expression => {
-          const match = this.#parsers.find((p) => w.data.match(p.match));
-          if (!match) {
-            throw new ParserError(`Unexpected symbol of ${w.data}`, w);
-          }
-
-          return match.factory(w, namespace, lookFor, p);
-        },
+        (w, _, p): Expression => this.#find(w, p).factory(w, namespace, lookFor, p),
       )
       .finish();
 

@@ -12,6 +12,7 @@ export class ExpressionOperatorLessThan extends ExpressionOperator {
     Expression.RegisterExpression({
       priority: 100,
       match: /^<$/gm,
+      requireLeft: true,
       factory: (walker, namespace, lookFor, existing) => {
         if (!existing) throw new ParserError("Unexpected <", walker);
         const [{ right }, done] = walker

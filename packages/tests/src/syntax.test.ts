@@ -9,6 +9,69 @@ describe("syntax", () => {
     assert.equal(result, "hello");
   });
 
+  test("embedded xml", async () => {
+    const code = new Inline(`
+      let mytag = "test-tag";
+      export let test_let = <mytag test="name">"I am text"</>;
+    `);
+    const result = await code.binary().run("test_let", {});
+    assert.deepEqual(result, { _s: "test-tag", att: [{ key: "test", value: "name" }], sub: ["I am text"] });
+  });
+
+  test("embedded xml string tag", async () => {
+    const code = new Inline(`
+      export let test_let = <"mytag" test="name">"I am text"</>;
+    `);
+    const result = await code.binary().run("test_let", {});
+    assert.deepEqual(result, { _s: "mytag", att: [{ key: "test", value: "name" }], sub: ["I am text"] });
+  });
+
+  test("embedded xml self closing", async () => {
+    const code = new Inline(`
+      let mytag = "test-tag";
+      export let test_let = <mytag test="name" />;
+    `);
+    const result = await code.binary().run("test_let", {});
+    assert.deepEqual(result, { _s: "test-tag", att: [{ key: "test", value: "name" }], sub: [] });
+  });
+
+  test("embedded xml att expressions", async () => {
+    const code = new Inline(`
+      let mytag = "test-tag";
+      export let test_let = <mytag test=("Hello " + "World")>"I am text"</>;
+    `);
+    const result = await code.binary().run("test_let", {});
+    assert.deepEqual(result, { _s: "test-tag", att: [{ key: "test", value: "Hello World" }], sub: ["I am text"] });
+  });
+
+  test("embedded xml child expressions", async () => {
+    const code = new Inline(`
+      let mytag = "test-tag";
+      export let test_let = <mytag test="name">("This is " + "a test expression")</>;
+    `);
+    const result = await code.binary().run("test_let", {});
+    assert.deepEqual(result, { _s: "test-tag", att: [{ key: "test", value: "name" }], sub: ["This is a test expression"] });
+  });
+
+  test("embedded xml child elements", async () => {
+    const code = new Inline(`
+      let mytag = "test-tag";
+      export let test_let =
+        <mytag test="name">
+          "This is text"
+          <mytag>"data"</>
+          "Hello"
+        </>
+      ;
+    `);
+    const result = await code.binary().run("test_let", {});
+    assert.deepEqual(result, {
+      _s: "test-tag",
+      att: [{ key: "test", value: "name" }],
+      sub: ["This is text", { _s: "test-tag", att: [], sub: ["data"] }, "Hello"],
+    });
+  });
+
   test("uses a namespace", async () => {
     const code = new Inline('namespace test { export let name = "hello"; }');
     const result = await code.binary().run("test_name", {});

@@ -30,6 +30,9 @@ const allowedLiterals = [
   "-->",
   "->",
   "@",
+  "/>",
+  "</>",
+  "</",
 ];
 
 export class Tokeniser {
