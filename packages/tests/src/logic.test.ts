@@ -12,6 +12,15 @@ describe("logic", () => {
     assert.equal(result, "hello");
   });
 
+  test("return a function to javascript", async () => {
+    const code = new Inline(`
+      export let test_let = (let (_s: string) = "Hello " + _s);
+    `);
+    const result = await code.binary().run("test_let", {});
+    const final = await (result as any)({ _s: "Paul" });
+    assert.equal(final, "Hello Paul");
+  });
+
   test("empty string comparison", async () => {
     const code = new Inline(`
       export let test_let = "test" != "";

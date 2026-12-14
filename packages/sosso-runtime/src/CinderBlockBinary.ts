@@ -1,11 +1,10 @@
 import CinderBlockRunner, { type MainModule } from "../CinderBlockRunner.js";
-import { extract, variablise, variabliseTuple } from "./variablise.ts";
-import type { Variable } from "#variable";
 import type { AppFunc, AppMetadata } from "./AppMetadata.ts";
+import { variables } from "./variables.ts";
 
 export class CinderBlockBinary {
   static FromMemory(data: ArrayBuffer, metadata: AppMetadata, globals: Record<string, unknown>, main?: Function) {
-    return new CinderBlockBinary(
+    const result = new CinderBlockBinary(
       (async () => {
         const module = await CinderBlockRunner();
         const report = module.LoadApp(data);
@@ -16,7 +15,10 @@ export class CinderBlockBinary {
         const globals_report = module.LoadGlobals([
           ...Object.entries(globals)
             .filter(([key]) => typeof key === "string")
-            .map(([key_1, value_2]) => ({ name: key_1 as string, value: variablise(typeof value_2 === "function" ? value_2.bind(this) : value_2) })),
+            .map(([key_1, value_2]) => ({
+              name: key_1 as string,
+              value: variables.parse(typeof value_2 === "function" ? value_2.bind(this) : value_2, result),
+            })),
         ]);
 
         if (!globals_report.is_success) {
@@ -28,6 +30,8 @@ export class CinderBlockBinary {
       metadata,
       main,
     );
+
+    return result;
   }
 
   readonly #module: Promise<MainModule>;
@@ -46,15 +50,26 @@ export class CinderBlockBinary {
     if (!target) {
       throw new Error(`Could not find name ${letName}`);
     }
-    const response = await module.Run(target, variabliseTuple(args));
+    const response = await module.Run(target, variables.parse(args, this) as any);
     if (response.is_success) {
-      return extract(response.data as Variable);
+      return variables.extract(response.data, this);
     }
 
     throw new Error(`ERR! CinderBlock run failed with error ${response.error}`);
   }
 
-  withTag(key: string) {
+  async callback(func: bigint, args: Record<string, unknown>) {
+    const module = await this.#module;
+
+    const response = await module.Callback(func, variables.parse(args, this) as any);
+    if (response.is_success) {
+      return variables.extract(response.data, this);
+    }
+
+    throw new Error(`ERR! CinderBlock run failed with error ${response.error}`);
+  }
+
+  withTag(key: string): Array<AppFunc> {
     return Object.entries(this.#metadata.funcs)
       .filter(([, funcMetadata]) => funcMetadata.tags.find((t) => t.key === key))
       .map(([funcName, funcMetadata]) => ({
@@ -64,7 +79,7 @@ export class CinderBlockBinary {
       }));
   }
 
-  withTagOf(key: string, value: string) {
+  withTagOf(key: string, value: string): Array<AppFunc> {
     return Object.entries(this.#metadata.funcs)
       .filter(([, funcMetadata]) => funcMetadata.tags.find((t) => t.key === key && t.value === value))
       .map(([funcName, funcMetadata]) => ({

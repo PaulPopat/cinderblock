@@ -1,9 +1,20 @@
-import { fromWeb, type CinderBlockBinary } from "@cinderblock-lang/sosso-runtime/web";
+import { fromWeb, type AppFunc, type CinderBlockBinary } from "@cinderblock-lang/sosso-runtime/web";
+import { Component } from "./Component.ts";
 
 async function Main(app: CinderBlockBinary) {
-  const root = document.getElementById("sosso-ui");
+  for (const component of app.withTag("component")) {
+    class Instance extends Component {
+      get func(): AppFunc {
+        return component;
+      }
 
-  const main = await app.run("main", {});
+      get binary(): CinderBlockBinary {
+        return app;
+      }
+    }
+
+    document.customElementRegistry?.define(component.tags.component!, Instance);
+  }
 }
 
 fromWeb(window.location.host).then((r) => Main(r));

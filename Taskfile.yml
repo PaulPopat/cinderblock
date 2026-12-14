@@ -4,7 +4,7 @@ includes:
   legacy-compiler: ./packages/legacy-compiler/Taskfile.yml
   sosso-runtime: ./packages/sosso-runtime/Taskfile.yml
   sosso-sdk: ./packages/sosso-sdk/Taskfile.yml
-  std: ./packages/std/Taskfile.yml
+  sosso-std: ./packages/sosso-std/Taskfile.yml
   tests: ./packages/tests/Taskfile.yml
   vscode-extension: ./packages/vscode-extension/Taskfile.yml
 

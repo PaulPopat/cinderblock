@@ -136,9 +136,49 @@ CinderBlockVal Run(std::string name, CinderBlockTuple args)
   }
 }
 
+CinderBlockVal Callback(long long memaddress, CinderBlockTuple args)
+{
+  try {
+    auto func = (std::function<const Variable*(const VariableTuple*)>*) memaddress;
+    auto frames = std::vector<Storage::Frame*>();
+    auto frame = new Frame();
+    frames.push_back(frame);
+    auto closure = new Storage::Closure(globals, frames);
+
+    for (const auto& func : app->get_functions()) {
+      frame->add_variable(
+        func->get_name(),
+        new VariablePipeable(
+          [closure, func](const VariableTuple* inner_args) {
+            return func->exec(closure, inner_args);
+          },
+          func->get_no_args()
+        )
+      );
+    }
+
+    auto var = (*func)(new VariableTuple(args["data"]));
+
+    auto value = var->raw();
+
+    auto result = val::object();
+    result.set("is_success", true);
+    result.set("data", value);
+
+    return (CinderBlockVal)result;
+  } catch (CinderblockException err) {
+    auto result = val::object();
+    result.set("is_success", false);
+    result.set("error", err.what());
+
+    return (CinderBlockVal)result;
+  }
+}
+
 EMSCRIPTEN_BINDINGS(my_module)
 {
-  function("Run", &Run, async());
+  function("Run", &Run, async(), return_value_policy::reference());
+  function("Callback", &Callback, async(), return_value_policy::reference());
   function("LoadGlobals", &LoadGlobals);
   function("LoadApp", &LoadApp);
 

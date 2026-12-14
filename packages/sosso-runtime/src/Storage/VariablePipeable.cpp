@@ -1,7 +1,6 @@
 #include "VariablePipeable.h"
-#include "../CinderblockException.h"
-#include <emscripten.h>
-#include <emscripten/em_js.h>
+
+EMSCRIPTEN_DECLARE_VAL_TYPE(PipeableFunction);
 
 namespace Storage {
 VariablePipeable::VariablePipeable(std::function<const Variable*(const VariableTuple*)> implementation, bool no_args)
@@ -26,7 +25,11 @@ const bool VariablePipeable::get_no_args() const
 
 const val VariablePipeable::raw() const
 {
-  throw CinderblockException("Cannot return functions to JavaScript");
+  auto result = val::object();
+  result.set("type", this->get_type_name());
+  result.set("data", val((long long)&this->implementation));
+
+  return result;
 }
 
 const Variable* VariablePipeable::invoke(const VariableTuple* args) const

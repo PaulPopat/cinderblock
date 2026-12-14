@@ -2,7 +2,6 @@
 
 #include "Variable.h"
 #include "VariableTuple.h"
-#include <functional>
 
 namespace Storage {
 class VariablePipeable : public Variable {
