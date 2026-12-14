@@ -52,10 +52,19 @@ export class CinderBlockBinary {
     }
     const response = await module.Run(target, variables.parse(args, this) as any);
     if (response.is_success) {
-      return variables.extract(response.data, this);
+      const result = variables.extract(response.data, this);
+      return {
+        result,
+        [Symbol.dispose]() {
+          module.Cleanup(response.mem);
+        },
+      };
     }
 
-    throw new Error(`ERR! CinderBlock run failed with error ${response.error}`);
+    const err = `ERR! CinderBlock run failed with error ${response.error}`;
+
+    module.Cleanup(response.mem);
+    throw new Error(err);
   }
 
   async callback(func: bigint, args: Record<string, unknown>) {

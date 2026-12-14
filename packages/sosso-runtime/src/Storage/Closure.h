@@ -20,5 +20,7 @@ class Closure {
   private:
   Frame* globals;
   std::vector<Frame*> frames;
+  std::vector<Frame*> pool;
+  std::vector<Closure*> children;
 };
 }

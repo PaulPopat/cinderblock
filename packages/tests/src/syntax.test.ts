@@ -5,7 +5,7 @@ import assert from "node:assert";
 describe("syntax", () => {
   test("it resolves a let", async () => {
     const code = new Inline('export let test_let = "hello";');
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, "hello");
   });
 
@@ -14,7 +14,7 @@ describe("syntax", () => {
       let mytag = "test-tag";
       export let test_let = <mytag test="name">"I am text"</>;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.deepEqual(result, { _s: "test-tag", att: [{ key: "test", value: "name" }], sub: ["I am text"] });
   });
 
@@ -22,7 +22,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = <"mytag" test="name">"I am text"</>;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.deepEqual(result, { _s: "mytag", att: [{ key: "test", value: "name" }], sub: ["I am text"] });
   });
 
@@ -31,7 +31,7 @@ describe("syntax", () => {
       let mytag = "test-tag";
       export let test_let = <mytag test="name" />;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.deepEqual(result, { _s: "test-tag", att: [{ key: "test", value: "name" }], sub: [] });
   });
 
@@ -40,7 +40,7 @@ describe("syntax", () => {
       let mytag = "test-tag";
       export let test_let = <mytag test=("Hello " + "World")>"I am text"</>;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.deepEqual(result, { _s: "test-tag", att: [{ key: "test", value: "Hello World" }], sub: ["I am text"] });
   });
 
@@ -49,7 +49,7 @@ describe("syntax", () => {
       let mytag = "test-tag";
       export let test_let = <mytag test="name">("This is " + "a test expression")</>;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.deepEqual(result, { _s: "test-tag", att: [{ key: "test", value: "name" }], sub: ["This is a test expression"] });
   });
 
@@ -64,7 +64,7 @@ describe("syntax", () => {
         </>
       ;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.deepEqual(result, {
       _s: "test-tag",
       att: [{ key: "test", value: "name" }],
@@ -74,7 +74,7 @@ describe("syntax", () => {
 
   test("uses a namespace", async () => {
     const code = new Inline('namespace test { export let name = "hello"; }');
-    const result = await code.binary().run("test_name", {});
+    const { result } = await code.binary().run("test_name", {});
     assert.equal(result, "hello");
   });
 
@@ -89,7 +89,7 @@ describe("syntax", () => {
       let internal_test = "hello";
       export let test_let = internal_test;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, "hello");
   });
 
@@ -97,7 +97,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = "hello " + ("world" --> (let (_s: string) = _s));
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, "hello world");
   });
 
@@ -105,7 +105,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = "hello " + ("world" --> (let (_s: string) = let result = _s; result));
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, "hello world");
   });
 
@@ -113,40 +113,40 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = ["hello", "world"];
     `);
-    const result = await code.binary().run("test_let", {});
-    assert.deepStrictEqual(result, ["hello", "world"]);
+    const { result } = await code.binary().run("test_let", {});
+    assert.deepEqual(result, ["hello", "world"]);
   });
 
   test("returns an array with a trailing comma", async () => {
     const code = new Inline(`
       export let test_let = ["hello", "world",];
     `);
-    const result = await code.binary().run("test_let", {});
-    assert.deepStrictEqual(result, ["hello", "world"]);
+    const { result } = await code.binary().run("test_let", {});
+    assert.deepEqual(result, ["hello", "world"]);
   });
 
   test("returns an empty array", async () => {
     const code = new Inline(`
       export let test_let = [];
     `);
-    const result = await code.binary().run("test_let", {});
-    assert.deepStrictEqual(result, []);
+    const { result } = await code.binary().run("test_let", {});
+    assert.deepEqual(result, []);
   });
 
   test("returns an empty array with a gap", async () => {
     const code = new Inline(`
       export let test_let = [ ];
     `);
-    const result = await code.binary().run("test_let", {});
-    assert.deepStrictEqual(result, []);
+    const { result } = await code.binary().run("test_let", {});
+    assert.deepEqual(result, []);
   });
 
   test("returns a tuple", async () => {
     const code = new Inline(`
       export let test_let = {test="hello", world=123};
     `);
-    const result = await code.binary().run("test_let", {});
-    assert.deepStrictEqual(result, { test: "hello", world: 123 });
+    const { result } = await code.binary().run("test_let", {});
+    assert.deepEqual(result, { test: "hello", world: 123 });
   });
 
   test("tuple spread", async () => {
@@ -155,8 +155,8 @@ describe("syntax", () => {
       let part_two = {world=123};
       export let test_let = {...part_one, ...part_two};
     `);
-    const result = await code.binary().run("test_let", {});
-    assert.deepStrictEqual(result, { test: "hello", world: 123 });
+    const { result } = await code.binary().run("test_let", {});
+    assert.deepEqual(result, { test: "hello", world: 123 });
   });
 
   test("tuple spread on struct", async () => {
@@ -168,32 +168,32 @@ describe("syntax", () => {
       let part_two: part_two_data = {world=123};
       export let test_let = {...part_one, ...part_two};
     `);
-    const result = await code.binary().run("test_let", {});
-    assert.deepStrictEqual(result, { test: "hello", world: 123 });
+    const { result } = await code.binary().run("test_let", {});
+    assert.deepEqual(result, { test: "hello", world: 123 });
   });
 
   test("returns a tuple with a trailing comma", async () => {
     const code = new Inline(`
       export let test_let = {test="hello", world=123,};
     `);
-    const result = await code.binary().run("test_let", {});
-    assert.deepStrictEqual(result, { test: "hello", world: 123 });
+    const { result } = await code.binary().run("test_let", {});
+    assert.deepEqual(result, { test: "hello", world: 123 });
   });
 
   test("returns a tuple with string property names", async () => {
     const code = new Inline(`
       export let test_let = {"test-name"="hello", world=123};
     `);
-    const result = await code.binary().run("test_let", {});
-    assert.deepStrictEqual(result, { "test-name": "hello", world: 123 });
+    const { result } = await code.binary().run("test_let", {});
+    assert.deepEqual(result, { "test-name": "hello", world: 123 });
   });
 
   test("returns an empty tuple", async () => {
     const code = new Inline(`
       export let test_let = {};
     `);
-    const result = await code.binary().run("test_let", {});
-    assert.deepStrictEqual(result, {});
+    const { result } = await code.binary().run("test_let", {});
+    assert.deepEqual(result, {});
   });
 
   test("accesses a tuple", async () => {
@@ -201,7 +201,7 @@ describe("syntax", () => {
       let internal_item = {test="hello", world=123};
       export let test_let = internal_item.test;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, "hello");
   });
 
@@ -209,15 +209,15 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let (input: string[]) = input ++ "hello";
     `);
-    const result = await code.binary().run("test_let", { input: ["something"] });
-    assert.deepStrictEqual(result, ["something", "hello"]);
+    const { result } = await code.binary().run("test_let", { input: ["something"] });
+    assert.deepEqual(result, ["something", "hello"]);
   });
 
   test("resolves a bool false", async () => {
     const code = new Inline(`
       export let test_let = false;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, false);
   });
 
@@ -225,7 +225,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = true;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, true);
   });
 
@@ -233,7 +233,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = 123.123;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal((result as number).toFixed(3), "123.123");
   });
 
@@ -241,7 +241,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = 123.123f;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal((result as number).toFixed(3), "123.123");
   });
 
@@ -249,7 +249,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = 123;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, 123);
   });
 
@@ -257,7 +257,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = 123i;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, 123);
   });
 
@@ -265,7 +265,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = "hello world";
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, "hello world");
   });
 
@@ -273,7 +273,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = "^\\"[^\\"]*\\"?$";
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, '^"[^"]*"?$');
   });
 
@@ -281,7 +281,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = "";
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, "");
   });
 
@@ -289,7 +289,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = 1 + 2;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, 3);
   });
 
@@ -297,7 +297,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = 4 / 2;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, 2);
   });
 
@@ -305,7 +305,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = 4 == 2;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, false);
   });
 
@@ -313,7 +313,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = 4 > 2;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, true);
   });
 
@@ -321,7 +321,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = 4 >= 4;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, true);
   });
 
@@ -330,7 +330,7 @@ describe("syntax", () => {
       let something = {hello = "world"};
       export let test_let = "hello" in something;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, true);
   });
 
@@ -339,7 +339,7 @@ describe("syntax", () => {
       let something = {hello = "world"};
       export let test_let = "test" in something;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, false);
   });
 
@@ -347,7 +347,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = 4 < 2;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, false);
   });
 
@@ -355,7 +355,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = 4 <= 4;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, true);
   });
 
@@ -363,7 +363,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = 4 * 4;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, 16);
   });
 
@@ -371,7 +371,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = 4 != 4;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, false);
   });
 
@@ -379,7 +379,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = false || true;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, true);
   });
 
@@ -387,7 +387,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = 4 - 2;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, 2);
   });
 
@@ -396,7 +396,7 @@ describe("syntax", () => {
       let pipeable (test: int) = test + 2;
       export let test_let = {test = 2} -> pipeable;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, 4);
   });
 
@@ -405,7 +405,7 @@ describe("syntax", () => {
       let pipeable (_s: int) = _s + 2;
       export let test_let = 2 --> pipeable;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, 4);
   });
 
@@ -413,7 +413,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = true ? "hello" : "world";
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, "hello");
   });
 
@@ -423,7 +423,7 @@ describe("syntax", () => {
       let pipeable (test: mystruct) = test.value + 2;
       export let test_let = {test = {value = 2}} -> pipeable;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, 4);
   });
 
@@ -434,7 +434,7 @@ describe("syntax", () => {
       let pipeable (test: mystruct) = test.value + 2;
       export let test_let = {test = {value = 2}} -> pipeable;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, 4);
   });
 
@@ -444,7 +444,7 @@ describe("syntax", () => {
       let pipeable (test) = (test as data).value + 2;
       export let test_let = {test = {value = 2}} -> pipeable;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, 4);
   });
 
@@ -453,7 +453,7 @@ describe("syntax", () => {
       let pipeable (test: struct value: int ;) = test.value + 2;
       export let test_let = {test = {value = 2}} -> pipeable;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, 4);
   });
 
@@ -462,7 +462,7 @@ describe("syntax", () => {
       let pipeable (_s: struct value: int ;) = _s.value + 2;
       export let test_let = {value = 2} --> pipeable;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, 4);
   });
 
@@ -472,7 +472,7 @@ describe("syntax", () => {
       let pipeable (test: struct value: int ; | struct value: float ;) = {test = test as struct value: int ;} -> final;
       export let test_let = {test = {value = 2}} -> pipeable;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, 4);
   });
 
@@ -482,7 +482,7 @@ describe("syntax", () => {
       let pipeable (test: struct value: int ; & struct another: float ;) = {test = test} -> final;
       export let test_let = {test = {value = 2, another = 2}} -> pipeable;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.equal(result, 4);
   });
 
@@ -497,7 +497,7 @@ describe("syntax", () => {
         let (_s: test) = _s.value
       ;
     `);
-    const result = await code.binary().run("test_let", { arg: { value: "hello world" } });
+    const { result } = await code.binary().run("test_let", { arg: { value: "hello world" } });
     assert.equal(result, "hello world");
   });
 
@@ -505,7 +505,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let (arg: unknown[]) = arg@2;
     `);
-    const result = await code.binary().run("test_let", { arg: [0, 1, 2, 3, 4] });
+    const { result } = await code.binary().run("test_let", { arg: [0, 1, 2, 3, 4] });
     assert.equal(result, 2);
   });
 
@@ -513,7 +513,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let (arg: unknown[]) = arg@2;
     `);
-    const result = await code.binary().run("test_let", { arg: [] });
+    const { result } = await code.binary().run("test_let", { arg: [] });
     assert.equal(result, null);
   });
 
@@ -521,7 +521,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = { hello = "world" } -> { test = "data" };
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.deepEqual(result, { hello: "world", test: "data" });
   });
 
@@ -529,7 +529,7 @@ describe("syntax", () => {
     const code = new Inline(`
       export let test_let = { hello = "world" } --> { test = "data" };
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.deepEqual(result, { _s: { hello: "world" }, test: "data" });
   });
 
@@ -538,7 +538,7 @@ describe("syntax", () => {
       let internal_let (_s: infer T): T = _s;
       export let test_let = ({ hello = "world" } --> internal_let).hello;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.deepEqual(result, "world");
   });
 
@@ -548,7 +548,7 @@ describe("syntax", () => {
       let internal_let (_s: test(T: string)) = _s.entry;
       export let test_let = { entry = "world" } --> internal_let;
     `);
-    const result = await code.binary().run("test_let", {});
+    const { result } = await code.binary().run("test_let", {});
     assert.deepEqual(result, "world");
   });
 });

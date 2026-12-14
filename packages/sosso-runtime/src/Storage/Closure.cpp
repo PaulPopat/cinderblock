@@ -10,6 +10,13 @@ Closure::Closure(Frame* globals, std::vector<Frame*> frames)
 
 Closure::~Closure()
 {
+  for (const auto &frame : this->pool) {
+    delete frame;
+  }
+
+  for (const auto &child : this->children) {
+    delete child;
+  }
 }
 
 const Variable* Closure::search(std::string name)
@@ -26,15 +33,18 @@ const Variable* Closure::search(std::string name)
 
 Closure* Closure::with_frame(Frame* frame)
 {
-
   auto input = std::vector<Frame*>();
+  this->pool.push_back(frame);
   input.push_back(frame);
 
   for (const auto& frame : this->frames) {
     input.push_back(frame);
   }
 
-  return new Closure(this->globals, input);
+  auto result = new Closure(this->globals, input);
+  this->children.push_back(result);
+
+  return result;
 }
 
 Closure* Closure::add_variable(std::string name, const Variable* value)
