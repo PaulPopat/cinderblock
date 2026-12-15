@@ -2,10 +2,10 @@ import { fromWeb, type AppFunc, type CinderBlockBinary } from "@cinderblock-lang
 import { Component } from "./Component.ts";
 
 async function Main(app: CinderBlockBinary) {
-  for (const component of app.withTag("component")) {
+  for (const func of app.withTag("component")) {
     class Instance extends Component {
       get func(): AppFunc {
-        return component;
+        return func;
       }
 
       get binary(): CinderBlockBinary {
@@ -13,8 +13,9 @@ async function Main(app: CinderBlockBinary) {
       }
     }
 
-    document.customElementRegistry?.define(component.tags.component!, Instance);
+    document.customElementRegistry?.define(func.tags.component!, Instance);
+    console.log(`Registered ${func.tags.component} component`);
   }
 }
 
-fromWeb(window.location.host).then((r) => Main(r));
+fromWeb(window.location.origin).then((r) => Main(r));

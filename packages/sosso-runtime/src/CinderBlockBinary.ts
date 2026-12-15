@@ -44,7 +44,7 @@ export class CinderBlockBinary {
     this.#main = main;
   }
 
-  async run(letName: string | AppFunc, args: Record<string, unknown>) {
+  async run<T = unknown>(letName: string | AppFunc, args: Record<string, unknown>) {
     const module = await this.#module;
     const target = typeof letName === "object" ? letName.id : this.#metadata.funcs[letName]?.id;
     if (!target) {
@@ -52,7 +52,7 @@ export class CinderBlockBinary {
     }
     const response = await module.Run(target, variables.parse(args, this) as any);
     if (response.is_success) {
-      const result = variables.extract(response.data, this);
+      const result = variables.extract(response.data, this) as T;
       return {
         result,
         [Symbol.dispose]() {
@@ -67,12 +67,12 @@ export class CinderBlockBinary {
     throw new Error(err);
   }
 
-  async callback(func: bigint, args: Record<string, unknown>) {
+  async callback<T = unknown>(func: bigint, args: Record<string, unknown>) {
     const module = await this.#module;
 
     const response = await module.Callback(func, variables.parse(args, this) as any);
     if (response.is_success) {
-      return variables.extract(response.data, this);
+      return variables.extract(response.data, this) as T;
     }
 
     throw new Error(`ERR! CinderBlock run failed with error ${response.error}`);

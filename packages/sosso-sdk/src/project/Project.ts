@@ -53,7 +53,7 @@ export class Project {
           outfile: path.resolve(this.#outdir, "imports", [id, "js"].join(".")),
           format: "esm",
           bundle: true,
-          minify: true,
+          // minify: true,
           platform: "node",
         });
 
@@ -68,7 +68,7 @@ export class Project {
         outfile: path.resolve(this.#outdir, "main.js"),
         format: "esm",
         bundle: true,
-        minify: true,
+        // minify: true,
         platform: "node",
       });
     }
@@ -80,6 +80,16 @@ export class Project {
         imports,
         main: this.#config.main ? "main.js" : undefined,
       }),
+    );
+
+    fs.copyFileSync(
+      import.meta.resolve("@cinderblock-lang/sosso-runtime/wasm").replace("file://", ""),
+      path.resolve(this.#outdir, "CinderBlockRunner.wasm"),
+    );
+
+    fs.copyFileSync(
+      import.meta.resolve("@cinderblock-lang/sosso-runtime/wasm-map").replace("file://", ""),
+      path.resolve(this.#outdir, "CinderBlockRunner.wasm.map"),
     );
   }
 

@@ -3,6 +3,7 @@ import { CinderBlockBinary } from "./CinderBlockBinary.ts";
 
 export async function fromWeb(url: string) {
   if (!url.endsWith("/")) url = url + "/";
+  console.log(url);
   const data = await fetch(url + ".cinder/app.block").then((r) => r.arrayBuffer());
   const metadata: AppMetadata = await fetch(url + ".cinder/metadata.json").then((r) => r.json() as any);
 

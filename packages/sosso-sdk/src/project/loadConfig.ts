@@ -5,6 +5,7 @@ export type CinderblockConfig = {
   main?: string;
   lib_dirs?: Array<string>;
   esbuild_opts?: any;
+  target?: "web" | "node";
 };
 
 export function loadConfig(dir: string) {
