@@ -3,43 +3,39 @@
 
 namespace Binary {
 ArrayAdd::ArrayAdd(const char* binary, int offset)
-{
-  this->left = Instruction::Parse(binary, offset);
-  this->right = Instruction::Parse(binary, this->left->get_end());
-  this->end = this->right->get_end();
-}
-
-ArrayAdd::~ArrayAdd()
+  : left(Instruction::Parse(binary, offset))
+  , right(Instruction::Parse(binary, this->left.get_end()))
+  , end(this->right.get_end())
 {
 }
 
-const int ArrayAdd::get_end() const
+int ArrayAdd::get_end() const
 {
   return this->end;
 }
 
-const Variable* ArrayAdd::resolve(Closure* closure) const
+Variable ArrayAdd::resolve(const Closure& closure) const
 {
-  auto raw_left = this->left->resolve(closure);
-  auto raw_right = this->right->resolve(closure);
+  auto raw_left = this->left.resolve(closure);
+  auto raw_right = this->right.resolve(closure);
 
-  auto result = std::vector<const Variable*>();
-  if (raw_left->get_type_name() == VariableArray::TypeName) {
+  auto result = new std::vector<Variable>();
+  if (raw_left.get_type_name() == VariableArray::TypeName) {
     for (auto var : VariableArray::FromVariable(raw_left)->get_values()) {
-      result.push_back(var);
+      result->push_back(var);
     }
   } else {
-    result.push_back(raw_left);
+    result->push_back(raw_left);
   }
 
-  if (raw_right->get_type_name() == VariableArray::TypeName) {
+  if (raw_right.get_type_name() == VariableArray::TypeName) {
     for (auto var : VariableArray::FromVariable(raw_right)->get_values()) {
-      result.push_back(var);
+      result->push_back(var);
     }
   } else {
-    result.push_back(raw_right);
+    result->push_back(raw_right);
   }
 
-  return closure->add_temp_variable(new VariableArray(result));
+  return VariableArray(result);
 }
 }

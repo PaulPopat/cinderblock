@@ -1,15 +1,18 @@
 #include "VariableArray.h"
 #include "../CinderblockException.h"
+#include "../MemPool/Register.h"
 #include "Variable.h"
 
 namespace Storage {
-VariableArray::VariableArray(std::vector<const Variable*> values)
+VariableArray::VariableArray(std::vector<Variable>* values)
 {
   this->values = values;
+  MemPool::reference(values);
 }
 
 VariableArray::~VariableArray()
 {
+  MemPool::unreference(this->values);
 }
 
 VariableArray::VariableArray(val value)
@@ -18,19 +21,18 @@ VariableArray::VariableArray(val value)
     throw CinderblockException("Value not array");
   }
 
-  auto values = std::vector<const Variable*>();
+  this->values = new std::vector<Variable>();
+  MemPool::reference(this->values);
   for (const auto& v : vecFromJSArray<val>(value)) {
-    values.push_back(Variable::Parse(v));
+    this->values->push_back(Variable::Parse(v));
   }
-
-  this->values = values;
 }
 
-const val VariableArray::raw() const
+val VariableArray::raw() const
 {
   auto vec = std::vector<val>();
-  for (const auto& value : this->values) {
-    vec.push_back(value->raw());
+  for (const auto& value : *this->values) {
+    vec.push_back(value.raw());
   }
 
   auto result = val::object();
@@ -40,13 +42,8 @@ const val VariableArray::raw() const
   return result;
 }
 
-const std::vector<const Variable*> VariableArray::get_values() const
+const std::vector<Variable>& VariableArray::get_values() const
 {
-  auto result = std::vector<const Variable*>();
-  for (const auto& var : this->values) {
-    result.push_back(var);
-  }
-
-  return result;
+  return *this->values;
 }
 }

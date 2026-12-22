@@ -7,14 +7,13 @@ namespace Binary {
 class Access : public Instruction {
   public:
   const static char TypeName = 0;
-  Access(const char*binary, int offset);
-  ~Access();
-  const int get_end() const;
-  const Variable* resolve(Closure* closure) const;
+  Access(const char* binary, int offset);
+  int get_end() const;
+  Variable resolve(const Closure& closure) const;
 
   private:
-  Instruction* subject;
-  LiteralString* key;
+  Instruction subject;
+  LiteralString key;
   int end;
 };
 }

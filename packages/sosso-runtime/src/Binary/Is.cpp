@@ -3,28 +3,20 @@
 
 namespace Binary {
 Is::Is(const char* binary, int offset)
+  : left(Instruction::Parse(binary, offset))
+  , right(Shape::Parse(binary, this->left.get_end()))
+  , end(this->right.get_end())
 {
-  this->left = Instruction::Parse(binary, offset);
-  this->right = Shape::Parse(binary, this->left->get_end());
-  this->end = this->right->get_end();
 }
 
-Is::~Is()
-{
-  delete this->left;
-  delete this->right;
-}
-
-const int Is::get_end() const
+int Is::get_end() const
 {
   return this->end;
 }
 
-const Variable* Is::resolve(Closure* closure) const
+Variable Is::resolve(const Closure& closure) const
 {
-  auto matches = this->right->matches(this->left->resolve(closure));
-  return closure->add_temp_variable(
-    new VariablePrimitiveBool(matches)
-  );
+  auto matches = this->right.matches(this->left.resolve(closure));
+  return VariablePrimitiveBool(matches);
 }
 }

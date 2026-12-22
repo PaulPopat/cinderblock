@@ -9,17 +9,13 @@ LiteralFloat::LiteralFloat(const char* binary, int offset)
   this->value = *extract<float>(binary, offset);
 }
 
-LiteralFloat::~LiteralFloat()
-{
-}
-
-const int LiteralFloat::get_end() const
+int LiteralFloat::get_end() const
 {
   return this->end;
 }
 
-const Variable* LiteralFloat::resolve(Closure* closure) const
+Variable LiteralFloat::resolve(const Closure& closure) const
 {
-  return closure->add_temp_variable(new VariablePrimitiveFloat(this->value));
+  return VariablePrimitiveFloat(this->value);
 }
 }

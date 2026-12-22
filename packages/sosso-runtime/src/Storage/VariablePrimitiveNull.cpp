@@ -14,7 +14,7 @@ VariablePrimitiveNull::VariablePrimitiveNull(val value)
   }
 }
 
-const val VariablePrimitiveNull::raw() const
+val VariablePrimitiveNull::raw() const
 {
   auto result = val::object();
   result.set("type", this->get_type_name());
@@ -23,13 +23,13 @@ const val VariablePrimitiveNull::raw() const
   return result;
 }
 
-const Variable* VariablePrimitiveNull::operate_equals(const Variable* right) const
+Variable VariablePrimitiveNull::operate_equals(const Variable& right) const
 {
-  return new VariablePrimitiveBool(right->get_type_name() == VariablePrimitiveNull::TypeName);
+  return VariablePrimitiveBool(right.get_type_name() == VariablePrimitiveNull::TypeName);
 }
 
-const Variable* VariablePrimitiveNull::operate_not_equals(const Variable* right) const
+Variable VariablePrimitiveNull::operate_not_equals(const Variable& right) const
 {
-  return new VariablePrimitiveBool(right->get_type_name() != VariablePrimitiveNull::TypeName);
+  return VariablePrimitiveBool(right.get_type_name() != VariablePrimitiveNull::TypeName);
 }
 }

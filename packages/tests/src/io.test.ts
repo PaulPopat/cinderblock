@@ -7,7 +7,7 @@ describe("input output", () => {
     const code = new Inline(`
       export let test_let (add: (input: int): int) = { input = 2 } -> add;
     `);
-    const { result } = await code.binary().run("test_let", {
+    const result = await code.binary().run("test_let", {
       add({ input }: { input: number }) {
         return input + 3;
       },
@@ -20,7 +20,7 @@ describe("input output", () => {
     const code = new Inline(`
       export let test_let (add: (input: int): int) = { input = 2 } -> add;
     `);
-    const { result } = await code.binary().run("test_let", {
+    const result = await code.binary().run("test_let", {
       async add({ input }: { input: number }) {
         return input + 3;
       },
@@ -34,7 +34,7 @@ describe("input output", () => {
       extern add (input: int): int;
       export let test_let = { input = 2 } -> add;
     `);
-    const { result } = await code
+    const result = await code
       .binary({
         async add({ input }: { input: number }) {
           return input + 3;

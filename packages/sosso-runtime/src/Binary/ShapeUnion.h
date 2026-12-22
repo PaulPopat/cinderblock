@@ -10,13 +10,12 @@ class ShapeUnion : public Shape {
   public:
   const static char TypeName = 12;
   ShapeUnion(const char* binary, int offset);
-  ~ShapeUnion();
 
   const int get_end() const;
-  const bool matches(const Variable* subject) const;
+  const bool matches(const Variable& subject) const;
 
   private:
-  std::vector<const Shape*> possible;
+  std::vector<Shape> possible;
   int end;
 };
 }

@@ -7,14 +7,13 @@ namespace Binary {
 class Is : public Instruction {
   public:
   const static char TypeName = 18;
-  Is(const char*binary, int offset);
-  ~Is();
-  const int get_end() const;
-  const Variable* resolve(Closure* closure) const;
+  Is(const char* binary, int offset);
+  int get_end() const;
+  Variable resolve(const Closure& closure) const;
 
   private:
-  const Instruction* left;
-  const Shape* right;
+  const Instruction left;
+  const Shape right;
   int end;
 };
 }

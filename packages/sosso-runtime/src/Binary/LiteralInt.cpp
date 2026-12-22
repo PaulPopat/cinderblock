@@ -9,17 +9,13 @@ LiteralInt::LiteralInt(const char* binary, int offset)
   this->value = *extract<int>(binary, offset);
 }
 
-LiteralInt::~LiteralInt()
-{
-}
-
-const int LiteralInt::get_end() const
+int LiteralInt::get_end() const
 {
   return this->end;
 }
 
-const Variable* LiteralInt::resolve(Closure* closure) const
+Variable LiteralInt::resolve(const Closure& closure) const
 {
-  return closure->add_temp_variable(new VariablePrimitiveInt(this->value));
+  return VariablePrimitiveInt(this->value);
 }
 }

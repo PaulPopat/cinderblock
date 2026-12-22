@@ -6,17 +6,17 @@
 namespace Storage {
 class VariablePipeable : public Variable {
   public:
-  static const VariablePipeable* FromVariable(const Variable* var)
+  static VariablePipeable* FromVariable(const Variable& var)
   {
-    if (var->get_type_name() != VariablePipeable::TypeName) {
+    if (var.get_type_name() != VariablePipeable::TypeName) {
       return nullptr;
     }
 
-    return (VariablePipeable*)var;
+    return (VariablePipeable*)&var;
   }
 
   const static char TypeName = 1;
-  VariablePipeable(std::function<const Variable*(const VariableTuple*)> implementation, bool no_args);
+  VariablePipeable(std::function<Variable(const VariableTuple&)> implementation, bool no_args);
   VariablePipeable(val value);
 
   const char get_type_name() const
@@ -25,11 +25,11 @@ class VariablePipeable : public Variable {
   }
 
   const bool get_no_args() const;
-  const val raw() const;
-  const Variable* invoke(const VariableTuple* args) const;
+  val raw() const;
+  Variable invoke(const VariableTuple& args) const;
 
   private:
-  std::function<const Variable*(const VariableTuple*)> implementation;
+  std::function<Variable(const VariableTuple&)> implementation;
   bool no_args;
 };
 }

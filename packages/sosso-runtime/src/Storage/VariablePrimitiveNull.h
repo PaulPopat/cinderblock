@@ -5,13 +5,13 @@
 namespace Storage {
 class VariablePrimitiveNull : public Variable {
   public:
-  static const VariablePrimitiveNull* FromVariable(const Variable* var)
+  static VariablePrimitiveNull* FromVariable(const Variable& var)
   {
-    if (var->get_type_name() != VariablePrimitiveNull::TypeName) {
+    if (var.get_type_name() != VariablePrimitiveNull::TypeName) {
       return nullptr;
     }
 
-    return (VariablePrimitiveNull*)var;
+    return (VariablePrimitiveNull*)&var;
   }
 
   const static char TypeName = 5;
@@ -24,8 +24,8 @@ class VariablePrimitiveNull : public Variable {
     return VariablePrimitiveNull::TypeName;
   }
 
-  const val raw() const;
-  virtual const Variable* operate_equals(const Variable* right) const;
-  virtual const Variable* operate_not_equals(const Variable* right) const;
+  val raw() const;
+  virtual Variable operate_equals(const Variable& right) const;
+  virtual Variable operate_not_equals(const Variable& right) const;
 };
 }

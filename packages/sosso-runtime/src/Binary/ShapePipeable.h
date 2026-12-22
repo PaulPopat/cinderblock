@@ -10,14 +10,13 @@ class ShapePipeable : public Shape {
   public:
   const static char TypeName = 8;
   ShapePipeable(const char* binary, int offset);
-  ~ShapePipeable();
 
   const int get_end() const;
-  const bool matches(const Variable* subject) const;
+  const bool matches(const Variable& subject) const;
 
   private:
-  std::vector<const ShapeArg*> args;
-  const Shape* returns;
+  std::vector<ShapeArg> args;
+  Shape returns;
   int end;
 };
 }

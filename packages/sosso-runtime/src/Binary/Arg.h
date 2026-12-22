@@ -7,13 +7,12 @@ namespace Binary {
 class Arg : public Instruction {
   public:
   const static char TypeName = 1;
-  Arg(const char*binary, int offset);
-  ~Arg();
-  const int get_end() const;
-  const Storage::Variable* resolve(Storage::Closure* closure) const;
+  Arg(const char* binary, int offset);
+  int get_end() const;
+  Storage::Variable resolve(const Storage::Closure& closure) const;
 
   private:
-  LiteralString* name;
+  LiteralString name;
   int end;
 };
 }

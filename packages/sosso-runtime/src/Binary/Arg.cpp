@@ -1,24 +1,19 @@
 #include "Arg.h"
 
 namespace Binary {
-Arg::Arg(const char*binary, int offset)
+Arg::Arg(const char* binary, int offset)
+  : name(LiteralString(binary, offset))
+  , end(this->name.get_end())
 {
-  this->name = new LiteralString(binary, offset);
-  this->end = this->name->get_end();
 }
 
-Arg::~Arg()
-{
-  delete this->name;
-}
-
-const int Arg::get_end() const
+int Arg::get_end() const
 {
   return this->end;
 }
 
-const Storage::Variable* Arg::resolve(Storage::Closure* closure) const
+Storage::Variable Arg::resolve(const Storage::Closure& closure) const
 {
-  return closure->search(this->name->get_value());
+  return *closure.search(this->name.get_value());
 }
 }

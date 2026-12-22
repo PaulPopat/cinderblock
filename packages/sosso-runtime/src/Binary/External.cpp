@@ -1,24 +1,19 @@
 #include "External.h"
 
 namespace Binary {
-External::External(const char*binary, int offset)
+External::External(const char* binary, int offset)
+  : name(LiteralString(binary, offset))
+  , end(this->name.get_end())
 {
-  this->name = new LiteralString(binary, offset);
-  this->end = this->name->get_end();
 }
 
-External::~External()
-{
-  delete this->name;
-}
-
-const int External::get_end() const
+int External::get_end() const
 {
   return this->end;
 }
 
-const Variable* External::resolve(Closure* closure) const
+Variable External::resolve(const Closure& closure) const
 {
-  return closure->search_global(this->name->get_value());
+  return *closure.search_global(this->name.get_value());
 }
 }

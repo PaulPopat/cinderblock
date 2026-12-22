@@ -6,11 +6,10 @@ namespace Binary {
 class LiteralInt : public Instruction {
   public:
   const static char TypeName = 9;
-  LiteralInt(const char*binary, int offset);
-  ~LiteralInt();
+  LiteralInt(const char* binary, int offset);
 
-  const int get_end() const;
-  const Variable* resolve(Closure* closure) const;
+  int get_end() const;
+  Variable resolve(const Closure& closure) const;
 
   private:
   int value;

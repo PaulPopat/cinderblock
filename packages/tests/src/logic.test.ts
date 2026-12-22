@@ -8,7 +8,7 @@ describe("logic", () => {
       export let test_let = internal_let;
       let internal_let = "hello";
     `);
-    const { result } = await code.binary().run("test_let", {});
+    const result = await code.binary().run("test_let", {});
     assert.equal(result, "hello");
   });
 
@@ -23,7 +23,7 @@ describe("logic", () => {
     const code = new Inline(`
       export let test_let = (let (_s: string) = "Hello " + _s);
     `);
-    const { result } = await code.binary().run("test_let", {});
+    const result = await code.binary().run("test_let", {});
     const final = await (result as any)({ _s: "Paul" });
     assert.equal(final, "Hello Paul");
   });
@@ -32,7 +32,7 @@ describe("logic", () => {
     const code = new Inline(`
       export let test_let = "test" != "";
     `);
-    const { result } = await code.binary().run("test_let", {});
+    const result = await code.binary().run("test_let", {});
     assert.equal(result, true);
   });
 
@@ -40,7 +40,7 @@ describe("logic", () => {
     const code = new Inline(`
       export let test_let = "" != "";
     `);
-    const { result } = await code.binary().run("test_let", {});
+    const result = await code.binary().run("test_let", {});
     assert.equal(result, false);
   });
 
@@ -54,7 +54,7 @@ describe("logic", () => {
           internal_let + internal_let;
       `,
     );
-    const { result } = await code
+    const result = await code
       .binary({
         get_total: () => total++,
       })
@@ -66,7 +66,7 @@ describe("logic", () => {
     const code = new Inline(`
       export let test_let = "hello" + "." + "world";
     `);
-    const { result } = await code.binary().run("test_let", {});
+    const result = await code.binary().run("test_let", {});
     assert.equal(result, "hello.world");
   });
 
@@ -75,7 +75,7 @@ describe("logic", () => {
       struct Input value: bool;
       export let test_let (input: Input) = false && input.value;
     `);
-    const { result } = await code.binary().run("test_let", { input: { value: "I am not a boolean" } });
+    const result = await code.binary().run("test_let", { input: { value: "I am not a boolean" } });
     assert.equal(result, false);
   });
 
@@ -85,7 +85,7 @@ describe("logic", () => {
           let internal = value;
         internal;
     `);
-    const { result } = await code.binary().run("test_let", { value: "hello.world" });
+    const result = await code.binary().run("test_let", { value: "hello.world" });
     assert.equal(result, "hello.world");
   });
 
@@ -100,7 +100,7 @@ describe("logic", () => {
         }
       `,
     );
-    const { result } = await code.binary().run("test_test", {});
+    const result = await code.binary().run("test_test", {});
     assert.equal(result, "hellohello");
   });
 
@@ -118,7 +118,7 @@ describe("logic", () => {
         }
       `,
     );
-    const { result } = await code.binary().run("test_test", {});
+    const result = await code.binary().run("test_test", {});
     assert.equal(result, "hellohello");
   });
 
@@ -134,7 +134,7 @@ describe("logic", () => {
         }
       `,
     );
-    const { result } = await code.binary().run("thing_test_test", {});
+    const result = await code.binary().run("thing_test_test", {});
     assert.equal(result, "hellohello");
   });
 
@@ -148,7 +148,7 @@ describe("logic", () => {
           { right = "world" } -> partial;
       `,
     );
-    const { result } = await code.binary().run("result_entry", {});
+    const result = await code.binary().run("result_entry", {});
     assert.equal(result, "hello world");
   });
 
@@ -158,7 +158,7 @@ describe("logic", () => {
         export let result = 2 + 2.0f;
       `,
     );
-    const { result } = await code.binary().run("result", {});
+    const result = await code.binary().run("result", {});
     assert.equal(result, 4);
   });
 
@@ -192,7 +192,7 @@ describe("logic", () => {
         }
       `,
     );
-    const { result } = await code.binary().run("cinder_utils_range_within", {
+    const result = await code.binary().run("cinder_utils_range_within", {
       _s: {
         from: {
           file: "test",
@@ -226,7 +226,7 @@ describe("logic", () => {
         }
       `,
     );
-    const { result } = await code.binary().run("my_result", {});
+    const result = await code.binary().run("my_result", {});
     assert.equal(result, "hello world");
   });
 
@@ -240,7 +240,7 @@ describe("logic", () => {
         ;
       `,
     );
-    const { result } = await code.binary().run("my_test", { input: ["hello", "world"] });
+    const result = await code.binary().run("my_test", { input: ["hello", "world"] });
     assert.equal(result, "i exist");
   });
 
@@ -260,7 +260,7 @@ describe("logic", () => {
         ;
       `,
     );
-    const { result } = await code.binary().run("my_test", {});
+    const result = await code.binary().run("my_test", {});
     assert.equal(result, "value");
   });
 
@@ -293,7 +293,7 @@ describe("logic", () => {
         }
       `,
     );
-    const { result } = await code.binary().run("std_array_simple_test", {});
+    const result = await code.binary().run("std_array_simple_test", {});
     assert.deepEqual(result, [2, 3, 4]);
   });
 });

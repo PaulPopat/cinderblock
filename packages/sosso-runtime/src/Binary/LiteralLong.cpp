@@ -9,17 +9,13 @@ LiteralLong::LiteralLong(const char* binary, int offset)
   this->value = *extract<long long>(binary, offset);
 }
 
-LiteralLong::~LiteralLong()
-{
-}
-
-const int LiteralLong::get_end() const
+int LiteralLong::get_end() const
 {
   return this->end;
 }
 
-const Variable* LiteralLong::resolve(Closure* closure) const
+Variable LiteralLong::resolve(const Closure& closure) const
 {
-  return closure->add_temp_variable(new VariablePrimitiveLong(this->value));
+  return VariablePrimitiveLong(this->value);
 }
 }

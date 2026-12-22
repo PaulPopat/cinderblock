@@ -6,13 +6,12 @@ namespace Binary {
 class Not : public Instruction {
   public:
   const static char TypeName = 13;
-  Not(const char*binary, int offset);
-  ~Not();
-  const int get_end() const;
-  const Variable* resolve(Closure* closure) const;
+  Not(const char* binary, int offset);
+  int get_end() const;
+  Variable resolve(const Closure& closure) const;
 
   private:
-  Instruction* subject;
+  Instruction subject;
   int end;
 };
 }

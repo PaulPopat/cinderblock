@@ -9,12 +9,12 @@ using namespace Storage;
 namespace Binary {
 class Instruction {
   public:
-  static Instruction* Parse(const char* binary, int offset);
-  static void Register(char identifier, std::function<Instruction*(const char* binary, int offset)> init);
+  static Instruction Parse(const char* binary, int offset);
+  static void Register(char identifier, std::function<Instruction(const char* binary, int offset)> init);
   virtual ~Instruction() { }
 
-  virtual const int get_end() const = 0;
+  virtual int get_end() const;
 
-  virtual const Variable* resolve(Closure* closure) const = 0;
+  virtual Variable resolve(const Closure& closure) const;
 };
 }

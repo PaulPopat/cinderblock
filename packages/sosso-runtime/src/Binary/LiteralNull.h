@@ -6,10 +6,10 @@ namespace Binary {
 class LiteralNull : public Instruction {
   public:
   const static char TypeName = 11;
-  LiteralNull(const char*binary, int offset);
+  LiteralNull(const char* binary, int offset);
 
-  const int get_end() const;
-  const Variable* resolve(Closure* closure) const;
+  int get_end() const;
+  Variable resolve(const Closure& closure) const;
 
   private:
   int end;

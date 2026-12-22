@@ -9,7 +9,8 @@
   "imports": {
     "#variable": "./src/variable/index.ts",
     "#project": "./src/project/index.ts",
-    "#app": "./src/index.ts"
+    "#app": "./src/index.ts",
+    "#build": "./build/CinderBlockRunner.js"
   },
   "exports": {
     ".": "./src/index.ts",

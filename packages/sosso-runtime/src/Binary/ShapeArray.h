@@ -9,13 +9,12 @@ class ShapeArray : public Shape {
   public:
   const static char TypeName = 0;
   ShapeArray(const char* binary, int offset);
-  ~ShapeArray();
 
   const int get_end() const;
-  const bool matches(const Variable* subject) const;
+  const bool matches(const Variable& subject) const;
 
   private:
-  const Shape* value;
+  Shape value;
   int end;
 };
 }

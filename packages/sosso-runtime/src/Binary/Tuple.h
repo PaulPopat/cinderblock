@@ -2,25 +2,19 @@
 
 #include "Instruction.h"
 #include "LiteralString.h"
-#include <vector>
+#include <map>
 
 namespace Binary {
-struct TuplePart {
-  LiteralString* name;
-  Instruction* value;
-};
-
 class Tuple : public Instruction {
   public:
   const static char TypeName = 17;
-  Tuple(const char*binary, int offset);
-  ~Tuple();
+  Tuple(const char* binary, int offset);
 
-  const int get_end() const;
-  const Variable* resolve(Closure* closure) const;
+  int get_end() const;
+  Variable resolve(const Closure& closure) const;
 
   private:
-  std::vector<TuplePart> values;
+  std::map<std::string, Instruction> values;
   int end;
 };
 }

@@ -6,11 +6,10 @@ namespace Binary {
 class LiteralFloat : public Instruction {
   public:
   const static char TypeName = 8;
-  LiteralFloat(const char*binary, int offset);
-  ~LiteralFloat();
+  LiteralFloat(const char* binary, int offset);
 
-  const int get_end() const;
-  const Variable* resolve(Closure* closure) const;
+  int get_end() const;
+  Variable resolve(const Closure& closure) const;
 
   private:
   float value;

@@ -8,13 +8,12 @@ class LiteralArray : public Instruction {
   public:
   const static char TypeName = 4;
   LiteralArray(const char* binary, int offset);
-  ~LiteralArray();
 
-  const int get_end() const;
-  const Variable* resolve(Closure* closure) const;
+  int get_end() const;
+  Variable resolve(const Closure& closure) const;
 
   private:
-  std::vector<const Instruction*> values;
+  std::vector<Instruction> values;
   int end;
 };
 }

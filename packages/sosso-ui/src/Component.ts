@@ -7,7 +7,6 @@ export abstract class Component extends HTMLElement {
 
   readonly #root: ShadowRoot;
   #state: any = null;
-  #cleanup: Disposable | undefined;
 
   constructor() {
     super();
@@ -63,13 +62,8 @@ export abstract class Component extends HTMLElement {
   }
 
   async #loop() {
-    if (this.#cleanup) {
-      this.#cleanup[Symbol.dispose]();
-    }
-
     const html = await this.binary.run<ComponentResponse>(this.func, { state: this.#state });
-    this.#cleanup = html;
-    await this.#render(html.result, this.#root, 0);
+    await this.#render(html, this.#root, 0);
   }
 
   connectedCallback() {

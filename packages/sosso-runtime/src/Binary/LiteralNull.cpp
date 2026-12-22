@@ -1,20 +1,19 @@
 #include "LiteralNull.h"
 #include "../Storage/VariablePrimitiveNull.h"
-#include "extract.h"
 
 namespace Binary {
-LiteralNull::LiteralNull(const char*binary, int offset)
+LiteralNull::LiteralNull(const char* binary, int offset)
 {
   this->end = offset;
 }
 
-const int LiteralNull::get_end() const
+int LiteralNull::get_end() const
 {
   return this->end;
 }
 
-const Variable* LiteralNull::resolve(Closure* closure) const
+Variable LiteralNull::resolve(const Closure& closure) const
 {
-  return closure->add_temp_variable(new VariablePrimitiveNull());
+  return VariablePrimitiveNull();
 }
 }

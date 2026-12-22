@@ -6,11 +6,10 @@ namespace Binary {
 class LiteralLong : public Instruction {
   public:
   const static char TypeName = 10;
-  LiteralLong(const char*binary, int offset);
-  ~LiteralLong();
+  LiteralLong(const char* binary, int offset);
 
-  const int get_end() const;
-  const Variable* resolve(Closure* closure) const;
+  int get_end() const;
+  Variable resolve(const Closure& closure) const;
 
   private:
   long long value;

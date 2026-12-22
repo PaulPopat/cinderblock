@@ -13,18 +13,17 @@ namespace Binary {
 class CreateFunc {
   public:
   CreateFunc(const char* binary, int offset);
-  ~CreateFunc();
   const int get_end() const;
 
   std::string get_name() const;
   bool get_no_args() const;
-  const Variable* exec(Closure* closure, const VariableTuple* args) const;
+  Variable exec(const Closure& closure, const VariableTuple& args) const;
 
   private:
-  LiteralString* name;
+  LiteralString name;
   bool no_args;
-  std::vector<const CreateFunc*> vars;
-  Instruction* returns;
+  std::vector<CreateFunc> vars;
+  Instruction returns;
   int end;
 };
 }

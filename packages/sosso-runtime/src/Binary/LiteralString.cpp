@@ -1,19 +1,27 @@
 #include "LiteralString.h"
+#include "../MemPool/Register.h"
 #include "../Storage/VariablePrimitiveString.h"
 #include "extract.h"
 
 namespace Binary {
 LiteralString::LiteralString(const char* binary, int offset)
 {
-  auto length = extract<unsigned int>(binary, offset);
+  auto length = *extract<unsigned int>(binary, offset);
 
   offset += sizeof(unsigned int);
-  this->data = std::string();
-  for (unsigned int i = 0; i < *length; i++) {
-    this->data += binary[offset + i];
+
+  this->data = new char[length]();
+  MemPool::reference(this->data);
+  for (unsigned int i = 0; i < length; i++) {
+    this->data[i] = binary[offset + i];
   }
 
-  this->end = offset + *length;
+  this->end = offset + length;
+}
+
+LiteralString::~LiteralString()
+{
+  MemPool::unreference(this->data);
 }
 
 std::string LiteralString::get_value() const
@@ -21,13 +29,13 @@ std::string LiteralString::get_value() const
   return this->data;
 }
 
-const int LiteralString::get_end() const
+int LiteralString::get_end() const
 {
   return this->end;
 }
 
-const Variable* LiteralString::resolve(Closure* closure) const
+Variable LiteralString::resolve(const Closure& closure) const
 {
-  return closure->add_temp_variable(new VariablePrimitiveString(this->get_value()));
+  return VariablePrimitiveString(this->data);
 }
 }

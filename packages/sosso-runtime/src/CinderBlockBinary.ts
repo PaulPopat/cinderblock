@@ -1,4 +1,4 @@
-import CinderBlockRunner, { type MainModule } from "../CinderBlockRunner.js";
+import CinderBlockRunner, { type MainModule } from "#build";
 import type { AppFunc, AppMetadata } from "./AppMetadata.ts";
 import { variables } from "./variables.ts";
 
@@ -52,18 +52,11 @@ export class CinderBlockBinary {
     }
     const response = await module.Run(target, variables.parse(args, this) as any);
     if (response.is_success) {
-      const result = variables.extract(response.data, this) as T;
-      return {
-        result,
-        [Symbol.dispose]() {
-          module.Cleanup(response.mem);
-        },
-      };
+      return variables.extract(response.data, this) as T;
     }
 
     const err = `ERR! CinderBlock run failed with error ${response.error}`;
 
-    module.Cleanup(response.mem);
     throw new Error(err);
   }
 

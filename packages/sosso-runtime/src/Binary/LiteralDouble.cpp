@@ -9,17 +9,13 @@ LiteralDouble::LiteralDouble(const char* binary, int offset)
   this->value = *extract<double>(binary, offset);
 }
 
-LiteralDouble::~LiteralDouble()
-{
-}
-
-const int LiteralDouble::get_end() const
+int LiteralDouble::get_end() const
 {
   return this->end;
 }
 
-const Variable* LiteralDouble::resolve(Closure* closure) const
+Variable LiteralDouble::resolve(const Closure& closure) const
 {
-  return closure->add_temp_variable(new VariablePrimitiveDouble(this->value));
+  return VariablePrimitiveDouble(this->value);
 }
 }

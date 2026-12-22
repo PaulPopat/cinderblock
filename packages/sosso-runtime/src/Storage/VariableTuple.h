@@ -1,25 +1,24 @@
 #pragma once
 
 #include "Variable.h"
-#include "VariableTuplePart.h"
-#include <vector>
+#include <map>
 
 namespace Storage {
 class VariableTuple : public Variable {
   public:
-  static const VariableTuple* FromVariable(const Variable* var)
+  static VariableTuple* FromVariable(const Variable& var)
   {
-    if (var->get_type_name() != VariableTuple::TypeName) {
+    if (var.get_type_name() != VariableTuple::TypeName) {
       return nullptr;
     }
 
-    return (VariableTuple*)var;
+    return (VariableTuple*)&var;
   }
 
   const static char TypeName = 10;
   const char IsType = 10;
   VariableTuple();
-  VariableTuple(const std::vector<VariableTuplePart>& value);
+  VariableTuple(std::map<std::string, Variable>* value);
   VariableTuple(val value);
   ~VariableTuple();
 
@@ -28,14 +27,14 @@ class VariableTuple : public Variable {
     return VariableTuple::TypeName;
   }
 
-  const VariableTuple* merge(const VariableTuple* input) const;
-  const Variable* get(std::string name) const;
-  const val raw() const;
-  const std::vector<VariableTuplePart> get_parts() const;
-  const Variable* operate_pipe(const Variable* right) const;
-  const Variable* operate_partial_pipe(const Variable* right) const;
+  VariableTuple merge(const VariableTuple& input) const;
+  Variable get(std::string name) const;
+  val raw() const;
+  const std::map<std::string, Variable>& get_parts() const;
+  Variable operate_pipe(const Variable& right) const;
+  Variable operate_partial_pipe(const Variable& right) const;
 
   private:
-  std::vector<VariableTuplePart> value;
+  std::map<std::string, Variable>* value;
 };
 }

@@ -1,13 +1,14 @@
 #include "Frame.h"
+#include "VariablePrimitiveNull.h"
 #include <string>
 
 namespace Storage {
-Frame* Frame::From(val data)
+Frame Frame::From(val data)
 {
-  auto result = new Frame();
+  auto result = Frame();
   for (const auto& pair : vecFromJSArray<val>(data)) {
     auto name = pair["name"].as<std::string>();
-    result->add_variable(name, Variable::Parse(pair["value"]));
+    result.add_variable(name, Variable::Parse(pair["value"]));
   }
 
   return result;
@@ -15,63 +16,38 @@ Frame* Frame::From(val data)
 
 Frame::Frame()
 {
-  this->data = new std::vector<VariableTuplePart>();
-  this->temp = new std::vector<const Variable*>();
-}
-
-Frame::~Frame()
-{
-  for (const auto& pair : *this->data) {
-    delete pair.value;
-  }
-
-  delete this->data;
-
-  for (const auto& val : *this->temp) {
-    delete val;
-  }
-
-  delete this->temp;
 }
 
 const Variable* Frame::search(std::string name) const
 {
-  for (const auto& variable : *this->data) {
-    if (variable.name.compare(name) == 0) {
-      return variable.value;
+  for (const auto& variable : this->data) {
+
+    if (variable.first.compare(name) == 0) {
+      return &variable.second;
     }
   }
 
   return nullptr;
 }
 
-Frame* Frame::add_variable(std::string name, const Variable* value)
+void Frame::add_variable(std::string name, const Variable& value)
 {
-  this->data->push_back({ name, value });
-  return this;
+  this->data[name] = value;
 }
 
-Frame* Frame::add_temp_variable(const Variable* value)
+void Frame::merge(const Frame input)
 {
-  this->temp->push_back(value);
-  return this;
-}
-
-Frame* Frame::merge(const Frame* input)
-{
-  for (const auto& variable : *input->data) {
-    this->add_variable(variable.name, variable.value);
+  for (const auto& variable : input.data) {
+    this->add_variable(variable.first, variable.second);
   }
-
-  return this;
 }
 
-const val Frame::raw() const
+val Frame::raw() const
 {
   auto result = val::object();
 
-  for (const auto& part : *this->data) {
-    result.set(part.name, part.value->raw());
+  for (const auto& part : this->data) {
+    result.set(part.first, part.second.raw());
   }
 
   return result;

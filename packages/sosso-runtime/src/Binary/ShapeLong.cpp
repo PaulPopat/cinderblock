@@ -7,16 +7,12 @@ ShapeLong::ShapeLong(const char* binary, int offset)
   this->end = offset;
 }
 
-ShapeLong::~ShapeLong()
-{
-}
-
 const int ShapeLong::get_end() const
 {
   return this->end;
 }
 
-const bool ShapeLong::matches(const Variable* subject) const
+const bool ShapeLong::matches(const Variable& subject) const
 {
   auto possible = VariablePrimitiveLong::FromVariable(subject);
   if (possible == nullptr) {

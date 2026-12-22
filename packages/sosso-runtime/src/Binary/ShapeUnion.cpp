@@ -5,11 +5,11 @@
 namespace Binary {
 ShapeUnion::ShapeUnion(const char* binary, int offset)
 {
-  auto result = extract_array<const Shape*>(binary, offset, [](const char* binary, int offset) {
+  auto result = extract_array<Shape>(binary, offset, [](const char* binary, int offset) {
     auto value = Shape::Parse(binary, offset);
-    ExtractArrayItemResult<const Shape*> result = {
+    ExtractArrayItemResult<Shape> result = {
       value,
-      value->get_end()
+      value.get_end()
     };
     return result;
   });
@@ -18,22 +18,15 @@ ShapeUnion::ShapeUnion(const char* binary, int offset)
   this->possible = result.data;
 }
 
-ShapeUnion::~ShapeUnion()
-{
-  for (const auto& value : this->possible) {
-    delete value;
-  }
-}
-
 const int ShapeUnion::get_end() const
 {
   return this->end;
 }
 
-const bool ShapeUnion::matches(const Variable* subject) const
+const bool ShapeUnion::matches(const Variable& subject) const
 {
   for (const auto& part : this->possible) {
-    if (part->matches(subject)) {
+    if (part.matches(subject)) {
       return true;
     }
   }

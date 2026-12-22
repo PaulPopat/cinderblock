@@ -8,19 +8,15 @@
 namespace Storage {
 class Closure {
   public:
-  Closure(Frame* globals, std::vector<Frame*> frames);
-  ~Closure();
+  Closure(Frame globals, std::vector<Frame> frames);
 
-  const Variable* search(std::string name);
-  Closure* with_frame(Frame* frame);
-  Closure* add_variable(std::string name, const Variable* value);
-  const Variable* add_temp_variable(const Variable* value);
-  const Variable* search_global(std::string name);
+  const Variable* search(std::string name) const;
+  Closure with_frame(Frame frame) const;
+  void add_variable(std::string name, Variable& value);
+  const Variable* search_global(std::string name) const;
 
   private:
-  Frame* globals;
-  std::vector<Frame*> frames;
-  std::vector<Frame*> pool;
-  std::vector<Closure*> children;
+  Frame globals;
+  std::vector<Frame> frames;
 };
 }

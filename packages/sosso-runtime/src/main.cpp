@@ -27,44 +27,44 @@ EMSCRIPTEN_DECLARE_VAL_TYPE(CinderBlockFrame);
 EMSCRIPTEN_DECLARE_VAL_TYPE(CinderBlockTuple);
 
 Binary::App* app;
-Storage::Frame* globals;
+Storage::Frame globals;
 
 ActionReport LoadApp(std::string buf)
 {
   try {
     app = new Binary::App(buf.data());
     Variable::Register(VariableArray::TypeName, [](val value) {
-      return new VariableArray(value);
+      return VariableArray(value);
     });
     Variable::Register(VariablePipeable::TypeName, [](val value) {
-      return new VariablePipeable(value);
+      return VariablePipeable(value);
     });
     Variable::Register(VariablePrimitiveBool::TypeName, [](val value) {
-      return new VariablePrimitiveBool(value);
+      return VariablePrimitiveBool(value);
     });
     Variable::Register(VariablePrimitiveChar::TypeName, [](val value) {
-      return new VariablePrimitiveChar(value);
+      return VariablePrimitiveChar(value);
     });
     Variable::Register(VariablePrimitiveDouble::TypeName, [](val value) {
-      return new VariablePrimitiveDouble(value);
+      return VariablePrimitiveDouble(value);
     });
     Variable::Register(VariablePrimitiveFloat::TypeName, [](val value) {
-      return new VariablePrimitiveFloat(value);
+      return VariablePrimitiveFloat(value);
     });
     Variable::Register(VariablePrimitiveInt::TypeName, [](val value) {
-      return new VariablePrimitiveInt(value);
+      return VariablePrimitiveInt(value);
     });
     Variable::Register(VariablePrimitiveLong::TypeName, [](val value) {
-      return new VariablePrimitiveLong(value);
+      return VariablePrimitiveLong(value);
     });
     Variable::Register(VariablePrimitiveNull::TypeName, [](val value) {
-      return new VariablePrimitiveNull(value);
+      return VariablePrimitiveNull(value);
     });
     Variable::Register(VariablePrimitiveString::TypeName, [](val value) {
-      return new VariablePrimitiveString(value);
+      return VariablePrimitiveString(value);
     });
     Variable::Register(VariableTuple::TypeName, [](val value) {
-      return new VariableTuple(value);
+      return VariableTuple(value);
     });
 
     auto result = val::object();
@@ -100,40 +100,38 @@ ActionReport LoadGlobals(CinderBlockFrame subject)
 
 CinderBlockVal Run(std::string name, CinderBlockTuple args)
 {
-  auto parent = new Storage::Closure(globals, std::vector<Storage::Frame*>());
+  auto parent = Storage::Closure(globals, std::vector<Storage::Frame>());
 
   try {
     auto func = app->find(name);
-    auto frame = new Frame();
-    auto closure = parent->with_frame(frame);
+    auto frame = Frame();
+    auto closure = parent.with_frame(frame);
 
     for (const auto& func : app->get_functions()) {
-      frame->add_variable(
-        func->get_name(),
-        new VariablePipeable(
-          [closure, func](const VariableTuple* inner_args) {
-            return func->exec(closure, inner_args);
+      frame.add_variable(
+        func.get_name(),
+        VariablePipeable(
+          [closure, func](const VariableTuple& inner_args) {
+            return func.exec(closure, inner_args);
           },
-          func->get_no_args()
+          func.get_no_args()
         )
       );
     }
 
-    auto var = func->exec(closure, new VariableTuple(args["data"]));
+    auto var = func.exec(closure, VariableTuple(args["data"]));
 
-    auto value = var->raw();
+    auto value = var.raw();
 
     auto result = val::object();
     result.set("is_success", true);
     result.set("data", value);
-    result.set("mem", (long long)parent);
 
     return (CinderBlockVal)result;
   } catch (CinderblockException err) {
     auto result = val::object();
     result.set("is_success", false);
     result.set("error", err.what());
-    result.set("mem", (long long)parent);
 
     return (CinderBlockVal)result;
   }
@@ -142,10 +140,10 @@ CinderBlockVal Run(std::string name, CinderBlockTuple args)
 CinderBlockCallbackVal Callback(long long memaddress, CinderBlockTuple args)
 {
   try {
-    auto func = (std::function<const Variable*(const VariableTuple*)>*)memaddress;
-    auto var = (*func)(new VariableTuple(args["data"]));
+    auto func = (std::function<Variable(const VariableTuple&)>*)memaddress;
+    auto var = (*func)(VariableTuple(args["data"]));
 
-    auto value = var->raw();
+    auto value = var.raw();
 
     auto result = val::object();
     result.set("is_success", true);
@@ -161,34 +159,14 @@ CinderBlockCallbackVal Callback(long long memaddress, CinderBlockTuple args)
   }
 }
 
-ActionReport Cleanup(long long parent)
-{
-  try {
-    auto subject = (Storage::Closure*)parent;
-    delete subject;
-
-    auto result = val::object();
-    result.set("is_success", true);
-
-    return (ActionReport)result;
-  } catch (CinderblockException err) {
-    auto result = val::object();
-    result.set("is_success", false);
-    result.set("error", err.what());
-
-    return (ActionReport)result;
-  }
-}
-
 EMSCRIPTEN_BINDINGS(my_module)
 {
   function("Run", &Run, async(), return_value_policy::reference());
   function("Callback", &Callback, async(), return_value_policy::reference());
-  function("Cleanup", &Cleanup);
   function("LoadGlobals", &LoadGlobals);
   function("LoadApp", &LoadApp);
 
-  register_type<CinderBlockVal>("{ is_success: true, data: { type: number, data: any }, mem: bigint } | { is_success: false, error: string, mem: bigint }");
+  register_type<CinderBlockVal>("{ is_success: true, data: { type: number, data: any }} | { is_success: false, error: string }");
   register_type<CinderBlockCallbackVal>("{ is_success: true, data: { type: number, data: any } } | { is_success: false, error: string }");
   register_type<CinderBlockFrame>("Array<{ name: string, value: any }>");
   register_type<CinderBlockTuple>("{ type: 10, data: Array<any> }");

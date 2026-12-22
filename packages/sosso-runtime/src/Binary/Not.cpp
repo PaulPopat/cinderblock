@@ -3,23 +3,18 @@
 
 namespace Binary {
 Not::Not(const char* binary, int offset)
+  : subject(Instruction::Parse(binary, offset))
+  , end(this->subject.get_end())
 {
-  this->subject = Instruction::Parse(binary, offset);
-  this->end = this->subject->get_end();
 }
 
-Not::~Not()
-{
-  delete this->subject;
-}
-
-const int Not::get_end() const
+int Not::get_end() const
 {
   return this->end;
 }
 
-const Variable* Not::resolve(Closure* closure) const
+Variable Not::resolve(const Closure& closure) const
 {
-  return closure->add_temp_variable(new VariablePrimitiveBool(!this->subject->resolve(closure)->get_bool()));
+  return VariablePrimitiveBool(!this->subject.resolve(closure).get_bool());
 }
 }

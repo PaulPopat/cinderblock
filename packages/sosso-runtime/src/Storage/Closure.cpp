@@ -2,27 +2,16 @@
 #include "../CinderblockException.h"
 
 namespace Storage {
-Closure::Closure(Frame* globals, std::vector<Frame*> frames)
+Closure::Closure(Frame globals, std::vector<Frame> frames)
+  : globals(globals)
+  , frames(frames)
 {
-  this->globals = globals;
-  this->frames = frames;
 }
 
-Closure::~Closure()
-{
-  for (const auto &frame : this->pool) {
-    delete frame;
-  }
-
-  for (const auto &child : this->children) {
-    delete child;
-  }
-}
-
-const Variable* Closure::search(std::string name)
+const Variable* Closure::search(std::string name) const
 {
   for (const auto& frame : this->frames) {
-    auto possible = frame->search(name);
+    auto possible = frame.search(name);
     if (possible != nullptr) {
       return possible;
     }
@@ -31,39 +20,27 @@ const Variable* Closure::search(std::string name)
   throw CinderblockException("Variable not resolved");
 }
 
-Closure* Closure::with_frame(Frame* frame)
+Closure Closure::with_frame(Frame frame) const
 {
-  auto input = std::vector<Frame*>();
-  this->pool.push_back(frame);
+  auto input = std::vector<Frame>();
   input.push_back(frame);
 
   for (const auto& frame : this->frames) {
     input.push_back(frame);
   }
 
-  auto result = new Closure(this->globals, input);
-  this->children.push_back(result);
-
-  return result;
+  return Closure(this->globals, input);
 }
 
-Closure* Closure::add_variable(std::string name, const Variable* value)
+void Closure::add_variable(std::string name, Variable& value)
 {
-  auto frame = this->frames[this->frames.size() - 1];
+  auto frame = &this->frames[this->frames.size() - 1];
   frame->add_variable(name, value);
-  return this;
 }
 
-const Variable* Closure::add_temp_variable(const Variable* value)
+const Variable* Closure::search_global(std::string name) const
 {
-  auto frame = this->frames[this->frames.size() - 1];
-  frame->add_temp_variable(value);
-  return value;
-}
-
-const Variable* Closure::search_global(std::string name)
-{
-  auto possible = this->globals->search(name);
+  auto possible = this->globals.search(name);
   if (possible != nullptr) {
     return possible;
   }

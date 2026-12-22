@@ -6,11 +6,10 @@ namespace Binary {
 class LiteralDouble : public Instruction {
   public:
   const static char TypeName = 7;
-  LiteralDouble(const char*binary, int offset);
-  ~LiteralDouble();
+  LiteralDouble(const char* binary, int offset);
 
-  const int get_end() const;
-  const Variable* resolve(Closure* closure) const;
+  int get_end() const;
+  Variable resolve(const Closure& closure) const;
 
   private:
   double value;

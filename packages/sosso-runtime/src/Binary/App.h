@@ -8,12 +8,11 @@ namespace Binary {
 class App {
   public:
   App(const char* binary);
-  ~App();
 
-  std::vector<const CreateFunc*> get_functions() const;
-  const CreateFunc* find(std::string name) const;
+  std::vector<CreateFunc> get_functions() const;
+  const CreateFunc& find(std::string name) const;
 
   private:
-  std::vector<const CreateFunc*> functions;
+  std::vector<CreateFunc> functions;
 };
 }

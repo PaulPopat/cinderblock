@@ -5,13 +5,13 @@
 namespace Storage {
 class VariablePrimitiveChar : public Variable {
   public:
-  static const VariablePrimitiveChar* FromVariable(const Variable* var)
+  static VariablePrimitiveChar* FromVariable(const Variable& var)
   {
-    if (var->get_type_name() != VariablePrimitiveChar::TypeName) {
+    if (var.get_type_name() != VariablePrimitiveChar::TypeName) {
       return nullptr;
     }
 
-    return (VariablePrimitiveChar*)var;
+    return (VariablePrimitiveChar*)&var;
   }
 
   const static char TypeName = 7;
@@ -24,7 +24,7 @@ class VariablePrimitiveChar : public Variable {
     return VariablePrimitiveChar::TypeName;
   }
 
-  const val raw() const;
+  val raw() const;
   char get_value() const;
 
   char get_char() const;
@@ -33,17 +33,17 @@ class VariablePrimitiveChar : public Variable {
   float get_float() const;
   double get_double() const;
 
-  const Variable* operate_add(const Variable* right) const;
-  const Variable* operate_divide(const Variable* right) const;
-  const Variable* operate_equals(const Variable* right) const;
-  const Variable* operate_greater_than(const Variable* right) const;
-  const Variable* operate_greater_than_or_equal_to(const Variable* right) const;
-  const Variable* operate_less_than(const Variable* right) const;
-  const Variable* operate_less_than_or_equal_to(const Variable* right) const;
-  const Variable* operate_multiply(const Variable* right) const;
-  const Variable* operate_not_equals(const Variable* right) const;
-  const Variable* operate_modulo(const Variable* right) const;
-  const Variable* operate_subtract(const Variable* right) const;
+  Variable operate_add(const Variable& right) const;
+  Variable operate_divide(const Variable& right) const;
+  Variable operate_equals(const Variable& right) const;
+  Variable operate_greater_than(const Variable& right) const;
+  Variable operate_greater_than_or_equal_to(const Variable& right) const;
+  Variable operate_less_than(const Variable& right) const;
+  Variable operate_less_than_or_equal_to(const Variable& right) const;
+  Variable operate_multiply(const Variable& right) const;
+  Variable operate_not_equals(const Variable& right) const;
+  Variable operate_modulo(const Variable& right) const;
+  Variable operate_subtract(const Variable& right) const;
 
   private:
   char value;
