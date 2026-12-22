@@ -7,13 +7,11 @@ namespace Binary {
 class LiteralArray : public Instruction {
   public:
   const static char TypeName = 4;
-  LiteralArray(const char* binary, int offset);
+  LiteralArray(Binary& binary);
 
-  int get_end() const;
   Variable resolve(const Closure& closure) const;
 
   private:
   std::vector<Instruction> values;
-  int end;
 };
 }

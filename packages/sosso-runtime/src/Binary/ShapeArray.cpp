@@ -2,15 +2,9 @@
 #include "../Storage/VariableArray.h"
 
 namespace Binary {
-ShapeArray::ShapeArray(const char* binary, int offset)
-  : value(Shape::Parse(binary, offset))
-  , end(this->value.get_end())
+ShapeArray::ShapeArray(Binary& binary)
+  : value(Shape::Parse(binary))
 {
-}
-
-const int ShapeArray::get_end() const
-{
-  return this->end;
 }
 
 const bool ShapeArray::matches(const Variable& subject) const

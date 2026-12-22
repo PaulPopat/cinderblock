@@ -2,14 +2,8 @@
 #include "../Storage/VariablePrimitiveLong.h"
 
 namespace Binary {
-ShapeLong::ShapeLong(const char* binary, int offset)
+ShapeLong::ShapeLong(Binary& binary)
 {
-  this->end = offset;
-}
-
-const int ShapeLong::get_end() const
-{
-  return this->end;
 }
 
 const bool ShapeLong::matches(const Variable& subject) const

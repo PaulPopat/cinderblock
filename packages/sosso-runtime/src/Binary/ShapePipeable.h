@@ -9,14 +9,12 @@ namespace Binary {
 class ShapePipeable : public Shape {
   public:
   const static char TypeName = 8;
-  ShapePipeable(const char* binary, int offset);
+  ShapePipeable(Binary& binary);
 
-  const int get_end() const;
   const bool matches(const Variable& subject) const;
 
   private:
   std::vector<ShapeArg> args;
   Shape returns;
-  int end;
 };
 }

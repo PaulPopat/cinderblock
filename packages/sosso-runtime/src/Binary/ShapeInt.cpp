@@ -2,14 +2,8 @@
 #include "../Storage/VariablePrimitiveInt.h"
 
 namespace Binary {
-ShapeInt::ShapeInt(const char* binary, int offset)
+ShapeInt::ShapeInt(Binary& binary)
 {
-  this->end = offset;
-}
-
-const int ShapeInt::get_end() const
-{
-  return this->end;
 }
 
 const bool ShapeInt::matches(const Variable& subject) const

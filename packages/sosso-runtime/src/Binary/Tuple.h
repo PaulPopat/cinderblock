@@ -8,13 +8,11 @@ namespace Binary {
 class Tuple : public Instruction {
   public:
   const static char TypeName = 17;
-  Tuple(const char* binary, int offset);
+  Tuple(Binary& binary);
 
-  int get_end() const;
   Variable resolve(const Closure& closure) const;
 
   private:
   std::map<std::string, Instruction> values;
-  int end;
 };
 }

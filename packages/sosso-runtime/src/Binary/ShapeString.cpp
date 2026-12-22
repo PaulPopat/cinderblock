@@ -2,14 +2,8 @@
 #include "../Storage/VariablePrimitiveString.h"
 
 namespace Binary {
-ShapeString::ShapeString(const char* binary, int offset)
+ShapeString::ShapeString(Binary& binary)
 {
-  this->end = offset;
-}
-
-const int ShapeString::get_end() const
-{
-  return this->end;
 }
 
 const bool ShapeString::matches(const Variable& subject) const

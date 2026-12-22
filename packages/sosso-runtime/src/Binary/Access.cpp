@@ -5,16 +5,15 @@
 using namespace Storage;
 
 namespace Binary {
-Access::Access(const char* binary, int offset)
-  : key(LiteralString(binary, offset))
-  , subject(Instruction::Parse(binary, this->key.get_end()))
-  , end(this->subject.get_end())
+Access::Access(Binary& binary)
+  : key(binary.read_c_string())
+  , subject(Instruction::Parse(binary))
 {
 }
 
-int Access::get_end() const
+Access::~Access()
 {
-  return this->end;
+  delete this->key;
 }
 
 Variable Access::resolve(const Closure& closure) const
@@ -24,6 +23,6 @@ Variable Access::resolve(const Closure& closure) const
     return VariablePrimitiveNull();
   }
 
-  return subject->get(this->key.get_value());
+  return subject->get(this->key);
 }
 }

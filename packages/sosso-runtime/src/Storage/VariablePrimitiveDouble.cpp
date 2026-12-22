@@ -1,5 +1,4 @@
 #include "VariablePrimitiveDouble.h"
-#include "../Binary/extract.h"
 #include "VariablePrimitiveBool.h"
 
 namespace Storage {

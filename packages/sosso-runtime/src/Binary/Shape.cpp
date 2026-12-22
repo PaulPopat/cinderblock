@@ -1,27 +1,28 @@
 #include "Shape.h"
 #include "../CinderblockException.h"
+#include "Binary.h"
 
 namespace Binary {
 struct ShapeParserInfo {
   char identifier;
-  std::function<Shape(const char* binary, int offset)> init;
+  std::function<Shape(Binary& binary)> init;
 };
 
 std::vector<ShapeParserInfo*> shape_parsers = std::vector<ShapeParserInfo*>();
 
-Shape Shape::Parse(const char* binary, int offset)
+Shape Shape::Parse(Binary& binary)
 {
-  auto identifier = binary[offset];
+  auto identifier = *binary.read<char>();
   for (const auto& parser : shape_parsers) {
     if (parser->identifier == identifier) {
-      return parser->init(binary, offset + 1);
+      return parser->init(binary);
     }
   }
 
   throw CinderblockException("Invalid shape. Check compiler version vs runner version.");
 }
 
-void Shape::Register(char identifier, std::function<Shape(const char* binary, int offset)> init)
+void Shape::Register(char identifier, std::function<Shape(Binary& binary)> init)
 {
   auto info = new ShapeParserInfo();
   info->identifier = identifier;

@@ -1,14 +1,8 @@
 #include "ShapeUnknown.h"
 
 namespace Binary {
-ShapeUnknown::ShapeUnknown(const char* binary, int offset)
+ShapeUnknown::ShapeUnknown(Binary& binary)
 {
-  this->end = offset;
-}
-
-const int ShapeUnknown::get_end() const
-{
-  return this->end;
 }
 
 const bool ShapeUnknown::matches(const Variable& subject) const

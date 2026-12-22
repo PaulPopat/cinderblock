@@ -2,16 +2,15 @@
 #include "../Storage/VariablePrimitiveString.h"
 
 namespace Binary {
-ShapeArg::ShapeArg(const char* binary, int offset)
-  : name(LiteralString(binary, offset))
-  , type(Shape::Parse(binary, this->name.get_end()))
-  , end(this->type.get_end())
+ShapeArg::ShapeArg(Binary& binary)
+  : name(binary.read_c_string())
+  , type(Shape::Parse(binary))
 {
 }
 
-const int ShapeArg::get_end() const
+ShapeArg::~ShapeArg()
 {
-  return this->end;
+  delete this->name;
 }
 
 const bool ShapeArg::matches(const Variable& subject) const

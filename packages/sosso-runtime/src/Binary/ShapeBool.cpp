@@ -2,14 +2,8 @@
 #include "../Storage/VariablePrimitiveBool.h"
 
 namespace Binary {
-ShapeBool::ShapeBool(const char* binary, int offset)
+ShapeBool::ShapeBool(Binary& binary)
 {
-  this->end = offset;
-}
-
-const int ShapeBool::get_end() const
-{
-  return this->end;
 }
 
 const bool ShapeBool::matches(const Variable& subject) const

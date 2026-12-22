@@ -2,14 +2,8 @@
 #include "../Storage/VariablePrimitiveNull.h"
 
 namespace Binary {
-ShapeNull::ShapeNull(const char* binary, int offset)
+ShapeNull::ShapeNull(Binary& binary)
 {
-  this->end = offset;
-}
-
-const int ShapeNull::get_end() const
-{
-  return this->end;
 }
 
 const bool ShapeNull::matches(const Variable& subject) const

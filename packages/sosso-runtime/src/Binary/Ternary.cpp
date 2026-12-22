@@ -2,17 +2,11 @@
 #include "../Storage/VariablePrimitiveBool.h"
 
 namespace Binary {
-Ternary::Ternary(const char* binary, int offset)
-  : predicate(Instruction::Parse(binary, offset))
-  , positive(Instruction::Parse(binary, this->predicate.get_end()))
-  , negative(Instruction::Parse(binary, this->positive.get_end()))
-  , end(this->negative.get_end())
+Ternary::Ternary(Binary& binary)
+  : predicate(Instruction::Parse(binary))
+  , positive(Instruction::Parse(binary))
+  , negative(Instruction::Parse(binary))
 {
-}
-
-int Ternary::get_end() const
-{
-  return this->end;
 }
 
 Variable Ternary::resolve(const Closure& closure) const

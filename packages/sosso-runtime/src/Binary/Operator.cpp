@@ -3,17 +3,11 @@
 #include "../Storage/Variable.h"
 
 namespace Binary {
-Operator::Operator(const char* binary, int offset)
-  : type((OperatorType)binary[offset])
-  , left(Instruction::Parse(binary, offset + 1))
-  , right(Instruction::Parse(binary, this->left.get_end()))
-  , end(this->right.get_end())
+Operator::Operator(Binary& binary)
+  : type((OperatorType)*binary.read<char>())
+  , left(Instruction::Parse(binary))
+  , right(Instruction::Parse(binary))
 {
-}
-
-int Operator::get_end() const
-{
-  return this->end;
 }
 
 Variable Operator::resolve(const Closure& closure) const

@@ -2,15 +2,9 @@
 #include "../Storage/VariablePrimitiveBool.h"
 
 namespace Binary {
-Not::Not(const char* binary, int offset)
-  : subject(Instruction::Parse(binary, offset))
-  , end(this->subject.get_end())
+Not::Not(Binary& binary)
+  : subject(Instruction::Parse(binary))
 {
-}
-
-int Not::get_end() const
-{
-  return this->end;
 }
 
 Variable Not::resolve(const Closure& closure) const

@@ -6,34 +6,29 @@
 namespace Binary {
 struct ParserInfo {
   char identifier;
-  std::function<Instruction(const char* binary, int offset)> init;
+  std::function<Instruction(Binary&)> init;
 };
 
 auto parsers = std::vector<ParserInfo>();
 
-Instruction Instruction::Parse(const char* binary, int offset)
+Instruction Instruction::Parse(Binary& binary)
 {
-  auto identifier = binary[offset];
+  auto identifier = *binary.read<char>();
   for (const auto& parser : parsers) {
     if (parser.identifier == identifier) {
-      return parser.init(binary, offset + 1);
+      return parser.init(binary);
     }
   }
 
   throw CinderblockException("Invalid instruction. Check compiler version vs runner version.");
 }
 
-void Instruction::Register(char identifier, std::function<Instruction(const char* binary, int offset)> init)
+void Instruction::Register(char identifier, std::function<Instruction(Binary& binary)> init)
 {
   auto info = ParserInfo();
   info.identifier = identifier;
   info.init = init;
   parsers.push_back(info);
-}
-
-int Instruction::get_end() const
-{
-  return 0;
 }
 
 Variable Instruction::resolve(const Closure& closure) const

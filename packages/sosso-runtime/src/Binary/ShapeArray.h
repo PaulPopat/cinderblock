@@ -2,19 +2,16 @@
 
 #include "Instruction.h"
 #include "Shape.h"
-#include <vector>
 
 namespace Binary {
 class ShapeArray : public Shape {
   public:
   const static char TypeName = 0;
-  ShapeArray(const char* binary, int offset);
+  ShapeArray(Binary& binary);
 
-  const int get_end() const;
   const bool matches(const Variable& subject) const;
 
   private:
   Shape value;
-  int end;
 };
 }

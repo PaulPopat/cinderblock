@@ -2,16 +2,10 @@
 #include "../Storage/VariableArray.h"
 
 namespace Binary {
-ArrayAdd::ArrayAdd(const char* binary, int offset)
-  : left(Instruction::Parse(binary, offset))
-  , right(Instruction::Parse(binary, this->left.get_end()))
-  , end(this->right.get_end())
+ArrayAdd::ArrayAdd(Binary& binary)
+  : left(Instruction::Parse(binary))
+  , right(Instruction::Parse(binary))
 {
-}
-
-int ArrayAdd::get_end() const
-{
-  return this->end;
 }
 
 Variable ArrayAdd::resolve(const Closure& closure) const

@@ -3,21 +3,13 @@
 #include "../Storage/VariableArray.h"
 #include "../Storage/VariablePrimitiveNull.h"
 
-#include "extract.h"
-
 using namespace Storage;
 
 namespace Binary {
-Index::Index(const char* binary, int offset)
-  : index(Instruction::Parse(binary, offset))
-  , subject(Instruction::Parse(binary, this->index.get_end()))
-  , end(this->subject.get_end())
+Index::Index(Binary& binary)
+  : index(Instruction::Parse(binary))
+  , subject(Instruction::Parse(binary))
 {
-}
-
-int Index::get_end() const
-{
-  return this->end;
 }
 
 Variable Index::resolve(const Closure& closure) const

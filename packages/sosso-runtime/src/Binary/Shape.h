@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../Storage/Variable.h"
+#include "Binary.h"
 #include <functional>
 
 using namespace Storage;
@@ -8,8 +9,8 @@ using namespace Storage;
 namespace Binary {
 class Shape {
   public:
-  static Shape Parse(const char* binary, int offset);
-  static void Register(char identifier, std::function<Shape(const char* binary, int offset)> init);
+  static Shape Parse(Binary& binary);
+  static void Register(char identifier, std::function<Shape(Binary& binary)> init);
   virtual ~Shape() { }
 
   virtual const int get_end() const;

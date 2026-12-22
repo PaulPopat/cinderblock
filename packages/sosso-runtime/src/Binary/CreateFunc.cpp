@@ -1,33 +1,25 @@
 #include "CreateFunc.h"
 #include "../Storage/VariablePipeable.h"
-#include "extract.h"
 
 namespace Binary {
-CreateFunc::CreateFunc(const char* binary, int offset)
-  : name(LiteralString(binary, offset))
-  , no_args(binary[this->name.get_end()] != 0)
-  , vars(extract_array<CreateFunc>(binary, this->name.get_end() + 1, [](const char* binary, int offset) {
-           auto final = CreateFunc(binary, offset);
-           ExtractArrayItemResult<CreateFunc> result = {
-             final,
-             final.get_end()
-           };
-
-           return result;
-         }).data)
-  , returns(Instruction::Parse(binary, vars.end().base()->get_end()))
-  , end(this->returns.get_end())
+CreateFunc::CreateFunc(Binary& binary)
+  : name(binary.read_c_string())
+  , no_args(*binary.read<char>() != 0)
+  , vars(binary.read_array<CreateFunc>([](Binary& binary) {
+    return CreateFunc(binary);
+  }))
+  , returns(Instruction::Parse(binary))
 {
 }
 
-const int CreateFunc::get_end() const
+CreateFunc::~CreateFunc()
 {
-  return this->end;
+  delete this->name;
 }
 
 std::string CreateFunc::get_name() const
 {
-  return this->name.get_value();
+  return this->name;
 }
 
 bool CreateFunc::get_no_args() const

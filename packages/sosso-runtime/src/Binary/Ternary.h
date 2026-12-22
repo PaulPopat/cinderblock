@@ -6,14 +6,12 @@ namespace Binary {
 class Ternary : public Instruction {
   public:
   const static char TypeName = 16;
-  Ternary(const char* binary, int offset);
-  int get_end() const;
+  Ternary(Binary& binary);
   Variable resolve(const Closure& closure) const;
 
   private:
   Instruction predicate;
   Instruction positive;
   Instruction negative;
-  int end;
 };
 }

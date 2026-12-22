@@ -2,20 +2,19 @@
 #include "../Storage/VariablePipeable.h"
 
 namespace Binary {
-Reference::Reference(const char* binary, int offset)
-  : name(LiteralString(binary, offset))
-  , end(this->name.get_end())
+Reference::Reference(Binary& binary)
+  : name(binary.read_c_string())
 {
 }
 
-int Reference::get_end() const
+Reference::~Reference()
 {
-  return this->end;
+  delete this->name;
 }
 
 Variable Reference::resolve(const Closure& closure) const
 {
-  auto result = *closure.search(this->name.get_value());
+  auto result = *closure.search(this->name);
   auto pipeable_result = VariablePipeable::FromVariable(result);
   if (pipeable_result != nullptr && pipeable_result->get_no_args()) {
     return pipeable_result->invoke(VariableTuple());

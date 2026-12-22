@@ -1,4 +1,5 @@
 #include "Binary/App.h"
+#include "Binary/Binary.h"
 #include "CinderblockException.h"
 #include "Storage/Closure.h"
 #include "Storage/Frame.h"
@@ -32,7 +33,8 @@ Storage::Frame globals;
 ActionReport LoadApp(std::string buf)
 {
   try {
-    app = new Binary::App(buf.data());
+    auto data = Binary::Binary(buf.data());
+    app = new Binary::App(data);
     Variable::Register(VariableArray::TypeName, [](val value) {
       return VariableArray(value);
     });

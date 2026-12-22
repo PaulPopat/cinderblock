@@ -2,16 +2,10 @@
 #include "../Storage/VariablePrimitiveBool.h"
 
 namespace Binary {
-Is::Is(const char* binary, int offset)
-  : left(Instruction::Parse(binary, offset))
-  , right(Shape::Parse(binary, this->left.get_end()))
-  , end(this->right.get_end())
+Is::Is(Binary& binary)
+  : left(Instruction::Parse(binary))
+  , right(Shape::Parse(binary))
 {
-}
-
-int Is::get_end() const
-{
-  return this->end;
 }
 
 Variable Is::resolve(const Closure& closure) const

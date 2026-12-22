@@ -2,14 +2,8 @@
 #include "../Storage/VariablePrimitiveFloat.h"
 
 namespace Binary {
-ShapeFloat::ShapeFloat(const char* binary, int offset)
+ShapeFloat::ShapeFloat(Binary& binary)
 {
-  this->end = offset;
-}
-
-const int ShapeFloat::get_end() const
-{
-  return this->end;
 }
 
 const bool ShapeFloat::matches(const Variable& subject) const

@@ -2,14 +2,8 @@
 #include "../Storage/VariablePrimitiveDouble.h"
 
 namespace Binary {
-ShapeDouble::ShapeDouble(const char* binary, int offset)
+ShapeDouble::ShapeDouble(Binary& binary)
 {
-  this->end = offset;
-}
-
-const int ShapeDouble::get_end() const
-{
-  return this->end;
 }
 
 const bool ShapeDouble::matches(const Variable& subject) const

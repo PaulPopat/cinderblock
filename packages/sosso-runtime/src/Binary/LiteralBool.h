@@ -6,13 +6,11 @@ namespace Binary {
 class LiteralBool : public Instruction {
   public:
   const static char TypeName = 5;
-  LiteralBool(const char* binary, int offset);
+  LiteralBool(Binary& binary);
 
-  int get_end() const;
   Variable resolve(const Closure& closure) const;
 
   private:
   bool value;
-  int end;
 };
 }

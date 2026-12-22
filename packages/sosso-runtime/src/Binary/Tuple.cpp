@@ -1,7 +1,5 @@
 #include "Tuple.h"
 #include "../Storage/VariableTuple.h"
-#include "LiteralString.h"
-#include "extract.h"
 
 namespace Binary {
 struct TuplePart {
@@ -9,27 +7,11 @@ struct TuplePart {
   Instruction value;
 };
 
-Tuple::Tuple(const char* binary, int offset)
+Tuple::Tuple(Binary& binary)
+  : values(binary.read_map<Instruction>([](Binary& binary) {
+    return Instruction::Parse(binary);
+  }))
 {
-  auto result = extract_array<TuplePart>(binary, offset, [](const char* binary, int offset) {
-    auto name = LiteralString(binary, offset);
-    auto value = Instruction::Parse(binary, name.get_end());
-    ExtractArrayItemResult<TuplePart> result = {
-      { name, value },
-      value.get_end()
-    };
-    return result;
-  });
-
-  this->end = result.offset;
-  for (const auto& entry : result.data) {
-    this->values[entry.name.get_value()] = entry.value;
-  }
-}
-
-int Tuple::get_end() const
-{
-  return this->end;
 }
 
 Variable Tuple::resolve(const Closure& closure) const
