@@ -33,8 +33,6 @@ Storage::Frame globals;
 ActionReport LoadApp(std::string buf)
 {
   try {
-    auto data = Binary::Binary(buf.data());
-    app = new Binary::App(data);
     Variable::Register(VariableArray::TypeName, [](val value) {
       return VariableArray(value);
     });
@@ -68,6 +66,9 @@ ActionReport LoadApp(std::string buf)
     Variable::Register(VariableTuple::TypeName, [](val value) {
       return VariableTuple(value);
     });
+
+    auto data = Binary::Binary(buf.data());
+    app = new Binary::App(data);
 
     auto result = val::object();
     result.set("is_success", true);
@@ -163,8 +164,8 @@ CinderBlockCallbackVal Callback(long long memaddress, CinderBlockTuple args)
 
 EMSCRIPTEN_BINDINGS(my_module)
 {
-  function("Run", &Run, async(), return_value_policy::reference());
-  function("Callback", &Callback, async(), return_value_policy::reference());
+  function("Run", &Run, async());
+  function("Callback", &Callback, async());
   function("LoadGlobals", &LoadGlobals);
   function("LoadApp", &LoadApp);
 

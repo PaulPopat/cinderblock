@@ -143,11 +143,9 @@ App::App(Binary& binary)
     return ShapeUnion(binary);
   });
 
-  auto functions = binary.read_array<CreateFunc>([](Binary& binary) {
+  this->functions = binary.read_array<CreateFunc>([](Binary& binary) {
     return CreateFunc(binary);
   });
-
-  this->functions = functions;
 }
 
 std::vector<CreateFunc> App::get_functions() const
