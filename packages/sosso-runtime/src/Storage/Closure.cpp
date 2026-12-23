@@ -1,5 +1,5 @@
 #include "Closure.h"
-#include "../CinderblockException.h"
+#include "CinderblockException.h"
 
 namespace Storage {
 Closure::Closure(Frame globals, std::vector<Frame> frames)
@@ -8,11 +8,11 @@ Closure::Closure(Frame globals, std::vector<Frame> frames)
 {
 }
 
-const Variable* Closure::search(std::string name) const
+Mem Closure::search(std::string name) const
 {
   for (const auto& frame : this->frames) {
     auto possible = frame.search(name);
-    if (possible != nullptr) {
+    if (!possible.is_empty()) {
       return possible;
     }
   }
@@ -32,16 +32,16 @@ Closure Closure::with_frame(Frame frame) const
   return Closure(this->globals, input);
 }
 
-void Closure::add_variable(std::string name, Variable& value)
+void Closure::add_variable(std::string name, Mem value)
 {
   auto frame = &this->frames[this->frames.size() - 1];
   frame->add_variable(name, value);
 }
 
-const Variable* Closure::search_global(std::string name) const
+Mem Closure::search_global(std::string name) const
 {
   auto possible = this->globals.search(name);
-  if (possible != nullptr) {
+  if (!possible.is_empty()) {
     return possible;
   }
 

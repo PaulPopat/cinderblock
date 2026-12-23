@@ -1,5 +1,5 @@
 #include "VariablePrimitiveNull.h"
-#include "../CinderblockException.h"
+#include "CinderblockException.h"
 #include "VariablePrimitiveBool.h"
 
 namespace Storage {
@@ -14,22 +14,32 @@ VariablePrimitiveNull::VariablePrimitiveNull(val value)
   }
 }
 
+bool VariablePrimitiveNull::is_null() const
+{
+  return true;
+}
+
 val VariablePrimitiveNull::raw() const
 {
   auto result = val::object();
-  result.set("type", this->get_type_name());
+  result.set("type", VariablePrimitiveNull::TypeName);
   result.set("data", val::null());
 
   return result;
 }
 
-Variable VariablePrimitiveNull::operate_equals(const Variable& right) const
+const Variable* VariablePrimitiveNull::operate_equals(const Variable* right) const
 {
-  return VariablePrimitiveBool(right.get_type_name() == VariablePrimitiveNull::TypeName);
+  return new VariablePrimitiveBool(right->is_null());
 }
 
-Variable VariablePrimitiveNull::operate_not_equals(const Variable& right) const
+const Variable* VariablePrimitiveNull::operate_not_equals(const Variable* right) const
 {
-  return VariablePrimitiveBool(right.get_type_name() != VariablePrimitiveNull::TypeName);
+  return new VariablePrimitiveBool(right->is_null());
+}
+
+std::map<std::string, const Variable*> VariablePrimitiveNull::get_struct() const
+{
+  return std::map<std::string, const Variable*>();
 }
 }

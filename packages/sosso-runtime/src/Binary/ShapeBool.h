@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Binary.h"
 #include "Instruction.h"
 #include "Shape.h"
 
@@ -9,6 +10,6 @@ class ShapeBool : public Shape {
   const static char TypeName = 1;
   ShapeBool(Binary& binary);
 
-  const bool matches(const Variable& subject) const;
+  const bool matches(const Mem& subject) const;
 };
 }

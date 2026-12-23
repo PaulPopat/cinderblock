@@ -11,7 +11,7 @@ class ShapeUnion : public Shape {
   const static char TypeName = 12;
   ShapeUnion(Binary& binary);
 
-  const bool matches(const Variable& subject) const;
+  const bool matches(const Mem& subject) const;
 
   private:
   std::vector<Shape> possible;

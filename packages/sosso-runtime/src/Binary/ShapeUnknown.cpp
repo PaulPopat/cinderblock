@@ -5,7 +5,7 @@ ShapeUnknown::ShapeUnknown(Binary& binary)
 {
 }
 
-const bool ShapeUnknown::matches(const Variable& subject) const
+const bool ShapeUnknown::matches(const Mem& subject) const
 {
   return true;
 }

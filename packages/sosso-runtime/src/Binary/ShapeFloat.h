@@ -9,6 +9,6 @@ class ShapeFloat : public Shape {
   const static char TypeName = 4;
   ShapeFloat(Binary& binary);
 
-  const bool matches(const Variable& subject) const;
+  const bool matches(const Mem& subject) const;
 };
 }

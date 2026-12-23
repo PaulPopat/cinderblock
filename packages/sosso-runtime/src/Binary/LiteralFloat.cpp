@@ -1,5 +1,4 @@
 #include "LiteralFloat.h"
-#include "../Storage/VariablePrimitiveFloat.h"
 
 namespace Binary {
 LiteralFloat::LiteralFloat(Binary& binary)
@@ -7,8 +6,8 @@ LiteralFloat::LiteralFloat(Binary& binary)
 {
 }
 
-Variable LiteralFloat::resolve(const Closure& closure) const
+Mem LiteralFloat::resolve(const Closure& closure) const
 {
-  return VariablePrimitiveFloat(this->value);
+  return Mem::FromFloat(this->value);
 }
 }

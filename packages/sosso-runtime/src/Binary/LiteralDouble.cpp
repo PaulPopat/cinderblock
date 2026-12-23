@@ -1,5 +1,4 @@
 #include "LiteralDouble.h"
-#include "../Storage/VariablePrimitiveDouble.h"
 
 namespace Binary {
 LiteralDouble::LiteralDouble(Binary& binary)
@@ -7,8 +6,8 @@ LiteralDouble::LiteralDouble(Binary& binary)
 {
 }
 
-Variable LiteralDouble::resolve(const Closure& closure) const
+Mem LiteralDouble::resolve(const Closure& closure) const
 {
-  return VariablePrimitiveDouble(this->value);
+  return Mem::FromDouble(this->value);
 }
 }

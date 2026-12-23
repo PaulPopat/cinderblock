@@ -1,6 +1,5 @@
 #include "VariableTuple.h"
-#include "../CinderblockException.h"
-#include "../MemPool/Register.h"
+#include "CinderblockException.h"
 #include "VariablePipeable.h"
 #include "VariablePrimitiveNull.h"
 #include <string>
@@ -10,57 +9,37 @@ VariableTuple::VariableTuple()
 {
 }
 
-VariableTuple::VariableTuple(std::map<std::string, Variable>* value)
+VariableTuple::VariableTuple(std::map<std::string, Mem> value)
 {
   this->value = value;
-  MemPool::reference(value);
 }
 
 VariableTuple::VariableTuple(val value)
 {
-  this->value = new std::map<std::string, Variable>();
-  MemPool::reference(this->value);
   for (const auto& pair : vecFromJSArray<val>(value)) {
-    this->value[0][pair["name"].as<std::string>()] = Variable::Parse(pair["value"]);
+    this->value[pair["name"].as<std::string>()] = Mem::From(pair["value"]);
   }
 }
 
-VariableTuple::~VariableTuple()
+const Variable* VariableTuple::merge(const Variable* input) const
 {
-  MemPool::unreference(this->value);
-}
-
-VariableTuple VariableTuple::merge(const VariableTuple& input) const
-{
-  auto data = new std::map<std::string, Variable>();
-  for (const auto& part : *this->value) {
-    data[0][part.first] = part.second;
+  auto data = std::map<std::string, Mem>();
+  for (const auto& part : this->value) {
+    data[part.first] = part.second;
   }
 
-  for (const auto& part : *input.value) {
-    data[0][part.first] = part.second;
+  for (const auto& part : input->get_struct()) {
+    data[part.first] = Mem::FromRaw(part.second);
   }
 
-  return VariableTuple(data);
-}
-
-Variable VariableTuple::get(std::string name) const
-{
-
-  for (const auto& part : *this->value) {
-    if (part.first.compare(name) == 0) {
-      return part.second;
-    }
-  }
-
-  return VariablePrimitiveNull();
+  return new VariableTuple(data);
 }
 
 val VariableTuple::raw() const
 {
   auto vec = std::vector<val>();
 
-  for (const auto& part : *this->value) {
+  for (const auto& part : this->value) {
     auto input = val::object();
     input.set("name", part.first);
     input.set("value", part.second.raw());
@@ -68,37 +47,44 @@ val VariableTuple::raw() const
   }
 
   auto result = val::object();
-  result.set("type", this->get_type_name());
+  result.set("type", VariableTuple::TypeName);
   result.set("data", val::array(vec));
 
   return result;
 }
 
-const std::map<std::string, Variable>& VariableTuple::get_parts() const
+bool VariableTuple::is_tuple() const
 {
-  return *this->value;
+  return true;
 }
 
-Variable VariableTuple::operate_pipe(const Variable& right) const
+const Variable* VariableTuple::operate_access(const Variable* right) const
 {
-  auto pipeable = VariablePipeable::FromVariable(right);
-  if (pipeable != nullptr) {
-    return pipeable->invoke(*this);
+  auto comparitor = right->get_string();
+  for (const auto& part : this->value) {
+    if (part.first.compare(comparitor) == 0) {
+      return part.second.get_var();
+    }
   }
 
-  auto tuple = VariableTuple::FromVariable(right);
-  if (tuple != nullptr) {
-    return this->merge(*tuple);
-  }
-
-  throw CinderblockException("Invalid pipe");
+  return new VariablePrimitiveNull();
 }
 
-Variable VariableTuple::operate_partial_pipe(const Variable& right) const
+const Variable* VariableTuple::operate_pipe(const Variable* right) const
 {
-  return VariablePipeable(
-    [this, &right](const VariableTuple& args) {
-      return VariablePipeable::FromVariable(right)->invoke(this->merge(args));
+  if (right->is_pipeable()) {
+    return right->operate_invoke(this);
+  }
+
+  return this->merge(right);
+}
+
+const Variable* VariableTuple::operate_partial_pipe(const Variable* right) const
+{
+
+  return new VariablePipeable(
+    [this, right](const Variable* args) {
+      return right->operate_invoke(this->merge(args));
     },
     false
   );

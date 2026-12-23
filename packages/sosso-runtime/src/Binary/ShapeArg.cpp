@@ -1,10 +1,10 @@
 #include "ShapeArg.h"
-#include "../Storage/VariablePrimitiveString.h"
+#include "init.h"
 
 namespace Binary {
 ShapeArg::ShapeArg(Binary& binary)
   : name(binary.read_c_string())
-  , type(Shape::Parse(binary))
+  , type(GetShape(binary))
 {
 }
 
@@ -13,7 +13,7 @@ ShapeArg::~ShapeArg()
   delete this->name;
 }
 
-const bool ShapeArg::matches(const Variable& subject) const
+const bool ShapeArg::matches(const Mem& subject) const
 {
   return true;
 }

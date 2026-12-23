@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Binary.h"
 #include "Instruction.h"
 #include "Shape.h"
 
@@ -9,7 +10,7 @@ class ShapeArray : public Shape {
   const static char TypeName = 0;
   ShapeArray(Binary& binary);
 
-  const bool matches(const Variable& subject) const;
+  const bool matches(const Mem& subject) const;
 
   private:
   Shape value;

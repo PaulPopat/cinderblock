@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Binary.h"
 #include "Instruction.h"
 
 namespace Binary {
@@ -8,7 +9,7 @@ class LiteralNull : public Instruction {
   const static char TypeName = 11;
   LiteralNull(Binary& binary);
 
-  Variable resolve(const Closure& closure) const;
+  Mem resolve(const Closure& closure) const;
 
   private:
 };

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Binary.h"
 #include "Instruction.h"
 #include "LiteralString.h"
 #include <map>
@@ -10,7 +11,7 @@ class Tuple : public Instruction {
   const static char TypeName = 17;
   Tuple(Binary& binary);
 
-  Variable resolve(const Closure& closure) const;
+  Mem resolve(const Closure& closure) const;
 
   private:
   std::map<std::string, Instruction> values;

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Binary.h"
 #include "Instruction.h"
 
 namespace Binary {
@@ -26,7 +27,7 @@ class Operator : public Instruction {
   public:
   const static char TypeName = 14;
   Operator(Binary& binary);
-  Variable resolve(const Closure& closure) const;
+  Mem resolve(const Closure& closure) const;
 
   private:
   OperatorType type;

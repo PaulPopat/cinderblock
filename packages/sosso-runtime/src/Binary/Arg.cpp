@@ -11,8 +11,8 @@ Arg::~Arg()
   delete this->name;
 }
 
-Storage::Variable Arg::resolve(const Storage::Closure& closure) const
+Mem Arg::resolve(const Closure& closure) const
 {
-  return *closure.search(this->name);
+  return closure.search(this->name);
 }
 }

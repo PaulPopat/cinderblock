@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Binary.h"
 #include "Instruction.h"
 #include "LiteralString.h"
 
@@ -8,7 +9,7 @@ class ArrayAdd : public Instruction {
   public:
   const static char TypeName = 2;
   ArrayAdd(Binary& binary);
-  Variable resolve(const Closure& closure) const;
+  Mem resolve(const Closure& closure) const;
 
   private:
   Instruction left;

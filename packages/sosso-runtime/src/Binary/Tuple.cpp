@@ -1,5 +1,5 @@
 #include "Tuple.h"
-#include "../Storage/VariableTuple.h"
+#include "init.h"
 
 namespace Binary {
 struct TuplePart {
@@ -9,18 +9,18 @@ struct TuplePart {
 
 Tuple::Tuple(Binary& binary)
   : values(binary.read_map<Instruction>([](Binary& binary) {
-    return Instruction::Parse(binary);
+    return GetInstruction(binary);
   }))
 {
 }
 
-Variable Tuple::resolve(const Closure& closure) const
+Mem Tuple::resolve(const Closure& closure) const
 {
-  auto parts = new std::map<std::string, Variable>();
+  auto parts = std::map<std::string, Mem>();
   for (const auto& value : this->values) {
-    parts[0][value.first] = value.second.resolve(closure);
+    parts[value.first] = value.second.resolve(closure);
   }
 
-  return VariableTuple(parts);
+  return Mem::FromTuple(parts);
 }
 }

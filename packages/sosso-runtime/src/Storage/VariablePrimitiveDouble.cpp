@@ -15,15 +15,15 @@ VariablePrimitiveDouble::VariablePrimitiveDouble(val value)
 val VariablePrimitiveDouble::raw() const
 {
   auto result = val::object();
-  result.set("type", this->get_type_name());
+  result.set("type", VariablePrimitiveDouble::TypeName);
   result.set("data", val(this->value));
 
   return result;
 }
 
-double VariablePrimitiveDouble::get_value() const
+bool VariablePrimitiveDouble::is_double() const
 {
-  return this->value;
+  return true;
 }
 
 char VariablePrimitiveDouble::get_char() const
@@ -51,53 +51,53 @@ double VariablePrimitiveDouble::get_double() const
   return this->value;
 }
 
-Variable VariablePrimitiveDouble::operate_add(const Variable& right) const
+const Variable* VariablePrimitiveDouble::operate_add(const Variable* right) const
 {
-  return VariablePrimitiveDouble(this->value + right.get_double());
+  return new VariablePrimitiveDouble(this->value + right->get_double());
 }
 
-Variable VariablePrimitiveDouble::operate_divide(const Variable& right) const
+const Variable* VariablePrimitiveDouble::operate_divide(const Variable* right) const
 {
-  return VariablePrimitiveDouble(this->value / right.get_double());
+  return new VariablePrimitiveDouble(this->value / right->get_double());
 }
 
-Variable VariablePrimitiveDouble::operate_equals(const Variable& right) const
+const Variable* VariablePrimitiveDouble::operate_equals(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value == right.get_double());
+  return new VariablePrimitiveBool(this->value == right->get_double());
 }
 
-Variable VariablePrimitiveDouble::operate_greater_than(const Variable& right) const
+const Variable* VariablePrimitiveDouble::operate_greater_than(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value > right.get_double());
+  return new VariablePrimitiveBool(this->value > right->get_double());
 }
 
-Variable VariablePrimitiveDouble::operate_greater_than_or_equal_to(const Variable& right) const
+const Variable* VariablePrimitiveDouble::operate_greater_than_or_equal_to(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value >= right.get_double());
+  return new VariablePrimitiveBool(this->value >= right->get_double());
 }
 
-Variable VariablePrimitiveDouble::operate_less_than(const Variable& right) const
+const Variable* VariablePrimitiveDouble::operate_less_than(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value < right.get_double());
+  return new VariablePrimitiveBool(this->value < right->get_double());
 }
 
-Variable VariablePrimitiveDouble::operate_less_than_or_equal_to(const Variable& right) const
+const Variable* VariablePrimitiveDouble::operate_less_than_or_equal_to(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value <= right.get_double());
+  return new VariablePrimitiveBool(this->value <= right->get_double());
 }
 
-Variable VariablePrimitiveDouble::operate_multiply(const Variable& right) const
+const Variable* VariablePrimitiveDouble::operate_multiply(const Variable* right) const
 {
-  return VariablePrimitiveDouble(this->value * right.get_double());
+  return new VariablePrimitiveDouble(this->value * right->get_double());
 }
 
-Variable VariablePrimitiveDouble::operate_not_equals(const Variable& right) const
+const Variable* VariablePrimitiveDouble::operate_not_equals(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value != right.get_double());
+  return new VariablePrimitiveBool(this->value != right->get_double());
 }
 
-Variable VariablePrimitiveDouble::operate_subtract(const Variable& right) const
+const Variable* VariablePrimitiveDouble::operate_subtract(const Variable* right) const
 {
-  return VariablePrimitiveDouble(this->value - right.get_double());
+  return new VariablePrimitiveDouble(this->value - right->get_double());
 }
 }

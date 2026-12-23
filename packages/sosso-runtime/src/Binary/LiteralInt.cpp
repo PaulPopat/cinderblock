@@ -1,5 +1,4 @@
 #include "LiteralInt.h"
-#include "../Storage/VariablePrimitiveInt.h"
 
 namespace Binary {
 LiteralInt::LiteralInt(Binary& binary)
@@ -7,8 +6,8 @@ LiteralInt::LiteralInt(Binary& binary)
 {
 }
 
-Variable LiteralInt::resolve(const Closure& closure) const
+Mem LiteralInt::resolve(const Closure& closure) const
 {
-  return VariablePrimitiveInt(this->value);
+  return Mem::FromInt(this->value);
 }
 }

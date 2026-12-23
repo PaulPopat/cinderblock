@@ -1,28 +1,26 @@
 #include "Index.h"
-#include "../Storage/Variable.h"
-#include "../Storage/VariableArray.h"
-#include "../Storage/VariablePrimitiveNull.h"
+#include "init.h"
 
 using namespace Storage;
 
 namespace Binary {
 Index::Index(Binary& binary)
-  : index(Instruction::Parse(binary))
-  , subject(Instruction::Parse(binary))
+  : index(GetInstruction(binary))
+  , subject(GetInstruction(binary))
 {
 }
 
-Variable Index::resolve(const Closure& closure) const
+Mem Index::resolve(const Closure& closure) const
 {
-  auto subject = VariableArray::FromVariable(this->subject.resolve(closure));
-  if (subject == nullptr) {
-    return VariablePrimitiveNull();
+  auto subject = this->subject.resolve(closure);
+  if (subject.is_null()) {
+    return subject;
   }
 
   auto index = this->index.resolve(closure).get_int();
-  auto subject_values = subject->get_values();
+  auto subject_values = subject.get_array();
   if (index >= subject_values.size()) {
-    return VariablePrimitiveNull();
+    return Mem::Null();
   }
 
   return subject_values[index];

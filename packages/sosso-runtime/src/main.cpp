@@ -3,18 +3,6 @@
 #include "CinderblockException.h"
 #include "Storage/Closure.h"
 #include "Storage/Frame.h"
-#include "Storage/Variable.h"
-#include "Storage/VariableArray.h"
-#include "Storage/VariablePipeable.h"
-#include "Storage/VariablePrimitiveBool.h"
-#include "Storage/VariablePrimitiveChar.h"
-#include "Storage/VariablePrimitiveDouble.h"
-#include "Storage/VariablePrimitiveFloat.h"
-#include "Storage/VariablePrimitiveInt.h"
-#include "Storage/VariablePrimitiveLong.h"
-#include "Storage/VariablePrimitiveNull.h"
-#include "Storage/VariablePrimitiveString.h"
-#include "Storage/VariableTuple.h"
 #include <emscripten/bind.h>
 #include <emscripten/val.h>
 #include <vector>
@@ -33,40 +21,6 @@ Storage::Frame globals;
 ActionReport LoadApp(std::string buf)
 {
   try {
-    Variable::Register(VariableArray::TypeName, [](val value) {
-      return VariableArray(value);
-    });
-    Variable::Register(VariablePipeable::TypeName, [](val value) {
-      return VariablePipeable(value);
-    });
-    Variable::Register(VariablePrimitiveBool::TypeName, [](val value) {
-      return VariablePrimitiveBool(value);
-    });
-    Variable::Register(VariablePrimitiveChar::TypeName, [](val value) {
-      return VariablePrimitiveChar(value);
-    });
-    Variable::Register(VariablePrimitiveDouble::TypeName, [](val value) {
-      return VariablePrimitiveDouble(value);
-    });
-    Variable::Register(VariablePrimitiveFloat::TypeName, [](val value) {
-      return VariablePrimitiveFloat(value);
-    });
-    Variable::Register(VariablePrimitiveInt::TypeName, [](val value) {
-      return VariablePrimitiveInt(value);
-    });
-    Variable::Register(VariablePrimitiveLong::TypeName, [](val value) {
-      return VariablePrimitiveLong(value);
-    });
-    Variable::Register(VariablePrimitiveNull::TypeName, [](val value) {
-      return VariablePrimitiveNull(value);
-    });
-    Variable::Register(VariablePrimitiveString::TypeName, [](val value) {
-      return VariablePrimitiveString(value);
-    });
-    Variable::Register(VariableTuple::TypeName, [](val value) {
-      return VariableTuple(value);
-    });
-
     auto data = Binary::Binary(buf.data());
     app = new Binary::App(data);
 
@@ -113,8 +67,8 @@ CinderBlockVal Run(std::string name, CinderBlockTuple args)
     for (const auto& func : app->get_functions()) {
       frame.add_variable(
         func.get_name(),
-        VariablePipeable(
-          [closure, func](const VariableTuple& inner_args) {
+        Mem::FromPipeable(
+          [closure, func](const Mem& inner_args) {
             return func.exec(closure, inner_args);
           },
           func.get_no_args()
@@ -122,7 +76,7 @@ CinderBlockVal Run(std::string name, CinderBlockTuple args)
       );
     }
 
-    auto var = func.exec(closure, VariableTuple(args["data"]));
+    auto var = func.exec(closure, Mem::From(args["data"]));
 
     auto value = var.raw();
 
@@ -143,8 +97,8 @@ CinderBlockVal Run(std::string name, CinderBlockTuple args)
 CinderBlockCallbackVal Callback(long long memaddress, CinderBlockTuple args)
 {
   try {
-    auto func = (std::function<Variable(const VariableTuple&)>*)memaddress;
-    auto var = (*func)(VariableTuple(args["data"]));
+    auto func = (std::function<Mem(const Mem&)>*)memaddress;
+    auto var = (*func)(Mem::From(args["data"]));
 
     auto value = var.raw();
 

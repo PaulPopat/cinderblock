@@ -1,20 +1,15 @@
 #include "ShapeArray.h"
-#include "../Storage/VariableArray.h"
+#include "init.h"
 
 namespace Binary {
 ShapeArray::ShapeArray(Binary& binary)
-  : value(Shape::Parse(binary))
+  : value(GetShape(binary))
 {
 }
 
-const bool ShapeArray::matches(const Variable& subject) const
+const bool ShapeArray::matches(const Mem& subject) const
 {
-  auto possible = VariableArray::FromVariable(subject);
-  if (possible == nullptr) {
-    return false;
-  }
-
-  for (const auto& value : possible->get_values()) {
+  for (const auto& value : subject.get_array()) {
     if (!this->value.matches(value)) {
       return false;
     }

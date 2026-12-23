@@ -1,5 +1,4 @@
 #include "LiteralBool.h"
-#include "../Storage/VariablePrimitiveBool.h"
 
 namespace Binary {
 LiteralBool::LiteralBool(Binary& binary)
@@ -7,8 +6,8 @@ LiteralBool::LiteralBool(Binary& binary)
 {
 }
 
-Variable LiteralBool::resolve(const Closure& closure) const
+Mem LiteralBool::resolve(const Closure& closure) const
 {
-  return VariablePrimitiveBool(this->value);
+  return Mem::FromBool(this->value);
 }
 }

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Binary.h"
 #include "Instruction.h"
 #include <vector>
 
@@ -9,7 +10,7 @@ class LiteralArray : public Instruction {
   const static char TypeName = 4;
   LiteralArray(Binary& binary);
 
-  Variable resolve(const Closure& closure) const;
+  Mem resolve(const Closure& closure) const;
 
   private:
   std::vector<Instruction> values;

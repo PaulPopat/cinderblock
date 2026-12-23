@@ -11,6 +11,11 @@ VariablePrimitiveBool::VariablePrimitiveBool(val value)
   this->value = value.as<bool>();
 }
 
+bool VariablePrimitiveBool::is_bool() const
+{
+  return true;
+}
+
 bool VariablePrimitiveBool::get_bool() const
 {
   return this->value;
@@ -19,34 +24,29 @@ bool VariablePrimitiveBool::get_bool() const
 val VariablePrimitiveBool::raw() const
 {
   auto result = val::object();
-  result.set("type", this->get_type_name());
+  result.set("type", VariablePrimitiveBool::TypeName);
   result.set("data", val(this->value));
 
   return result;
 }
 
-bool VariablePrimitiveBool::get_value() const
+const Variable* VariablePrimitiveBool::operate_and(const Variable* right) const
 {
-  return this->value;
+  return new VariablePrimitiveBool(this->value && right->get_bool());
 }
 
-Variable VariablePrimitiveBool::operate_and(const Variable& right) const
+const Variable* VariablePrimitiveBool::operate_equals(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value && right.get_bool());
+  return new VariablePrimitiveBool(this->value == right->get_bool());
 }
 
-Variable VariablePrimitiveBool::operate_equals(const Variable& right) const
+const Variable* VariablePrimitiveBool::operate_not_equals(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value == right.get_bool());
+  return new VariablePrimitiveBool(this->value != right->get_bool());
 }
 
-Variable VariablePrimitiveBool::operate_not_equals(const Variable& right) const
+const Variable* VariablePrimitiveBool::operate_or(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value != right.get_bool());
-}
-
-Variable VariablePrimitiveBool::operate_or(const Variable& right) const
-{
-  return VariablePrimitiveBool(this->value || right.get_bool());
+  return new VariablePrimitiveBool(this->value || right->get_bool());
 }
 }

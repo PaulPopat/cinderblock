@@ -9,6 +9,6 @@ class ShapeLong : public Shape {
   const static char TypeName = 6;
   ShapeLong(Binary& binary);
 
-  const bool matches(const Variable& subject) const;
+  const bool matches(const Mem& subject) const;
 };
 }

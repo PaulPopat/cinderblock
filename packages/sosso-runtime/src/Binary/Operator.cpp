@@ -1,16 +1,16 @@
 #include "Operator.h"
-#include "../CinderblockException.h"
-#include "../Storage/Variable.h"
+#include "CinderblockException.h"
+#include "init.h"
 
 namespace Binary {
 Operator::Operator(Binary& binary)
   : type((OperatorType)*binary.read<char>())
-  , left(Instruction::Parse(binary))
-  , right(Instruction::Parse(binary))
+  , left(GetInstruction(binary))
+  , right(GetInstruction(binary))
 {
 }
 
-Variable Operator::resolve(const Closure& closure) const
+Mem Operator::resolve(const Closure& closure) const
 {
   switch (this->type) {
   case OperatorType::Add: {

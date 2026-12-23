@@ -10,7 +10,7 @@ class ShapeTuple : public Shape {
   const static char TypeName = 10;
   ShapeTuple(Binary& binary);
 
-  const bool matches(const Variable& subject) const;
+  const bool matches(const Mem& subject) const;
 
   private:
   std::map<std::string, Shape> values;

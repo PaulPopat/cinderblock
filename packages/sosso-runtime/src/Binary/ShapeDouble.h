@@ -9,6 +9,6 @@ class ShapeDouble : public Shape {
   const static char TypeName = 3;
   ShapeDouble(Binary& binary);
 
-  const bool matches(const Variable& subject) const;
+  const bool matches(const Mem& subject) const;
 };
 }

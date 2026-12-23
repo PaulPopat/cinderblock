@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Binary.h"
 #include "LiteralString.h"
 #include "Shape.h"
 
@@ -9,7 +10,7 @@ class ShapeArg : public Shape {
   ShapeArg(Binary& binary);
   ~ShapeArg();
 
-  const bool matches(const Variable& subject) const;
+  const bool matches(const Mem& subject) const;
 
   private:
   char* name;

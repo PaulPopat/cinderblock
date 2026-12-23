@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CreateFunc.h"
+#include "Binary.h"
 #include <string>
 #include <vector>
 

@@ -30,6 +30,12 @@ set (
 
 add_executable (CinderBlockRunner ${CinderBlockRunnerFiles})
 
+target_include_directories(
+  CinderBlockRunner
+  PUBLIC
+  "src"
+)
+
 if(EMSCRIPTEN)
   set_target_properties(CinderBlockRunner PROPERTIES
     OUTPUT_NAME "CinderBlockRunner"
@@ -58,5 +64,9 @@ if(EMSCRIPTEN)
     "SHELL:--bind"
     "SHELL:--emit-tsd CinderBlockRunner.d.ts"
   )
-  target_include_directories(CinderBlockRunner PRIVATE "$ENV{EMSDK_DIR}/upstream/emscripten/system/include")
+  target_include_directories(
+    CinderBlockRunner
+    PRIVATE
+    "$ENV{EMSDK_DIR}/upstream/emscripten/system/include"
+  )
 endif()

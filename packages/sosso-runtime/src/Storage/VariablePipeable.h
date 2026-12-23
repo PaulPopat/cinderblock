@@ -1,35 +1,21 @@
 #pragma once
 
 #include "Variable.h"
-#include "VariableTuple.h"
 
 namespace Storage {
 class VariablePipeable : public Variable {
   public:
-  static VariablePipeable* FromVariable(const Variable& var)
-  {
-    if (var.get_type_name() != VariablePipeable::TypeName) {
-      return nullptr;
-    }
-
-    return (VariablePipeable*)&var;
-  }
-
   const static char TypeName = 1;
-  VariablePipeable(std::function<Variable(const VariableTuple&)> implementation, bool no_args);
+  VariablePipeable(std::function<const Variable*(const Variable*)> implementation, bool no_args);
   VariablePipeable(val value);
 
-  const char get_type_name() const
-  {
-    return VariablePipeable::TypeName;
-  }
-
-  const bool get_no_args() const;
+  bool is_pipeable() const;
+  bool get_no_args() const;
   val raw() const;
-  Variable invoke(const VariableTuple& args) const;
+  const Variable* operate_invoke(const Variable* left) const;
 
   private:
-  std::function<Variable(const VariableTuple&)> implementation;
+  std::function<const Variable*(const Variable*)> implementation;
   bool no_args;
 };
 }

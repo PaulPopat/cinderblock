@@ -1,5 +1,5 @@
 #include "CreateFunc.h"
-#include "../Storage/VariablePipeable.h"
+#include "init.h"
 
 namespace Binary {
 CreateFunc::CreateFunc(Binary& binary)
@@ -8,7 +8,7 @@ CreateFunc::CreateFunc(Binary& binary)
   , vars(binary.read_array<CreateFunc>([](Binary& binary) {
     return CreateFunc(binary);
   }))
-  , returns(Instruction::Parse(binary))
+  , returns(GetInstruction(binary))
 {
 }
 
@@ -27,17 +27,16 @@ bool CreateFunc::get_no_args() const
   return this->no_args;
 }
 
-Variable CreateFunc::exec(const Closure& c, const VariableTuple& args) const
+Mem CreateFunc::exec(const Closure& c, const Mem& args) const
 {
   auto frame = Frame();
   auto closure = c.with_frame(frame);
-  for (const auto& part : args.get_parts()) {
+  for (const auto& part : args.get_struct()) {
     frame.add_variable(part.first, part.second);
   }
 
   for (const auto& var : this->vars) {
     if (var.get_no_args()) {
-      auto args = VariableTuple();
       frame.add_variable(
         var.get_name(),
         var.exec(closure, args)
@@ -45,11 +44,11 @@ Variable CreateFunc::exec(const Closure& c, const VariableTuple& args) const
     } else {
       frame.add_variable(
         var.get_name(),
-        VariablePipeable(
-          [closure, var](const VariableTuple& inner_args) {
+        Mem::FromPipeable(
+          [closure, var](const Mem& inner_args) {
             return var.exec(closure, inner_args);
           },
-          var.no_args
+          var.get_no_args()
         )
       );
     }

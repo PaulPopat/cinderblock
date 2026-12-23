@@ -1,18 +1,17 @@
 #include "Ternary.h"
-#include "../Storage/VariablePrimitiveBool.h"
+#include "init.h"
 
 namespace Binary {
 Ternary::Ternary(Binary& binary)
-  : predicate(Instruction::Parse(binary))
-  , positive(Instruction::Parse(binary))
-  , negative(Instruction::Parse(binary))
+  : predicate(GetInstruction(binary))
+  , positive(GetInstruction(binary))
+  , negative(GetInstruction(binary))
 {
 }
 
-Variable Ternary::resolve(const Closure& closure) const
+Mem Ternary::resolve(const Closure& closure) const
 {
-  auto predicate = VariablePrimitiveBool::FromVariable(this->predicate.resolve(closure));
-  if (predicate->get_value()) {
+  if (this->predicate.resolve(closure).get_bool()) {
     return this->positive.resolve(closure);
   }
 

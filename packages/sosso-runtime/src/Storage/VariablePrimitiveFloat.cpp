@@ -15,15 +15,15 @@ VariablePrimitiveFloat::VariablePrimitiveFloat(val value)
 val VariablePrimitiveFloat::raw() const
 {
   auto result = val::object();
-  result.set("type", this->get_type_name());
+  result.set("type", VariablePrimitiveFloat::TypeName);
   result.set("data", val(this->value));
 
   return result;
 }
 
-float VariablePrimitiveFloat::get_value() const
+bool VariablePrimitiveFloat::is_float() const
 {
-  return this->value;
+  return true;
 }
 
 char VariablePrimitiveFloat::get_char() const
@@ -51,53 +51,53 @@ double VariablePrimitiveFloat::get_double() const
   return this->value;
 }
 
-Variable VariablePrimitiveFloat::operate_add(const Variable& right) const
+const Variable* VariablePrimitiveFloat::operate_add(const Variable* right) const
 {
-  return VariablePrimitiveFloat(this->value + right.get_float());
+  return new VariablePrimitiveFloat(this->value + right->get_float());
 }
 
-Variable VariablePrimitiveFloat::operate_divide(const Variable& right) const
+const Variable* VariablePrimitiveFloat::operate_divide(const Variable* right) const
 {
-  return VariablePrimitiveFloat(this->value / right.get_float());
+  return new VariablePrimitiveFloat(this->value / right->get_float());
 }
 
-Variable VariablePrimitiveFloat::operate_equals(const Variable& right) const
+const Variable* VariablePrimitiveFloat::operate_equals(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value == right.get_float());
+  return new VariablePrimitiveBool(this->value == right->get_float());
 }
 
-Variable VariablePrimitiveFloat::operate_greater_than(const Variable& right) const
+const Variable* VariablePrimitiveFloat::operate_greater_than(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value > right.get_float());
+  return new VariablePrimitiveBool(this->value > right->get_float());
 }
 
-Variable VariablePrimitiveFloat::operate_greater_than_or_equal_to(const Variable& right) const
+const Variable* VariablePrimitiveFloat::operate_greater_than_or_equal_to(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value >= right.get_float());
+  return new VariablePrimitiveBool(this->value >= right->get_float());
 }
 
-Variable VariablePrimitiveFloat::operate_less_than(const Variable& right) const
+const Variable* VariablePrimitiveFloat::operate_less_than(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value < right.get_float());
+  return new VariablePrimitiveBool(this->value < right->get_float());
 }
 
-Variable VariablePrimitiveFloat::operate_less_than_or_equal_to(const Variable& right) const
+const Variable* VariablePrimitiveFloat::operate_less_than_or_equal_to(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value <= right.get_float());
+  return new VariablePrimitiveBool(this->value <= right->get_float());
 }
 
-Variable VariablePrimitiveFloat::operate_multiply(const Variable& right) const
+const Variable* VariablePrimitiveFloat::operate_multiply(const Variable* right) const
 {
-  return VariablePrimitiveFloat(this->value * right.get_float());
+  return new VariablePrimitiveFloat(this->value * right->get_float());
 }
 
-Variable VariablePrimitiveFloat::operate_not_equals(const Variable& right) const
+const Variable* VariablePrimitiveFloat::operate_not_equals(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value != right.get_float());
+  return new VariablePrimitiveBool(this->value != right->get_float());
 }
 
-Variable VariablePrimitiveFloat::operate_subtract(const Variable& right) const
+const Variable* VariablePrimitiveFloat::operate_subtract(const Variable* right) const
 {
-  return VariablePrimitiveFloat(this->value - right.get_float());
+  return new VariablePrimitiveFloat(this->value - right->get_float());
 }
 }

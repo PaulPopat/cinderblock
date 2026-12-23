@@ -15,15 +15,15 @@ VariablePrimitiveLong::VariablePrimitiveLong(val value)
 val VariablePrimitiveLong::raw() const
 {
   auto result = val::object();
-  result.set("type", this->get_type_name());
+  result.set("type", VariablePrimitiveLong::TypeName);
   result.set("data", val(this->value));
 
   return result;
 }
 
-long long VariablePrimitiveLong::get_value() const
+bool VariablePrimitiveLong::is_long() const
 {
-  return this->value;
+  return true;
 }
 
 char VariablePrimitiveLong::get_char() const
@@ -51,58 +51,58 @@ double VariablePrimitiveLong::get_double() const
   return this->value;
 }
 
-Variable VariablePrimitiveLong::operate_add(const Variable& right) const
+const Variable* VariablePrimitiveLong::operate_add(const Variable* right) const
 {
-  return VariablePrimitiveLong(this->value + right.get_long());
+  return new VariablePrimitiveLong(this->value + right->get_long());
 }
 
-Variable VariablePrimitiveLong::operate_divide(const Variable& right) const
+const Variable* VariablePrimitiveLong::operate_divide(const Variable* right) const
 {
-  return VariablePrimitiveLong(this->value / right.get_long());
+  return new VariablePrimitiveLong(this->value / right->get_long());
 }
 
-Variable VariablePrimitiveLong::operate_equals(const Variable& right) const
+const Variable* VariablePrimitiveLong::operate_equals(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value == right.get_long());
+  return new VariablePrimitiveBool(this->value == right->get_long());
 }
 
-Variable VariablePrimitiveLong::operate_greater_than(const Variable& right) const
+const Variable* VariablePrimitiveLong::operate_greater_than(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value > right.get_long());
+  return new VariablePrimitiveBool(this->value > right->get_long());
 }
 
-Variable VariablePrimitiveLong::operate_greater_than_or_equal_to(const Variable& right) const
+const Variable* VariablePrimitiveLong::operate_greater_than_or_equal_to(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value >= right.get_long());
+  return new VariablePrimitiveBool(this->value >= right->get_long());
 }
 
-Variable VariablePrimitiveLong::operate_less_than(const Variable& right) const
+const Variable* VariablePrimitiveLong::operate_less_than(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value < right.get_long());
+  return new VariablePrimitiveBool(this->value < right->get_long());
 }
 
-Variable VariablePrimitiveLong::operate_less_than_or_equal_to(const Variable& right) const
+const Variable* VariablePrimitiveLong::operate_less_than_or_equal_to(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value <= right.get_long());
+  return new VariablePrimitiveBool(this->value <= right->get_long());
 }
 
-Variable VariablePrimitiveLong::operate_multiply(const Variable& right) const
+const Variable* VariablePrimitiveLong::operate_multiply(const Variable* right) const
 {
-  return VariablePrimitiveLong(this->value * right.get_long());
+  return new VariablePrimitiveLong(this->value * right->get_long());
 }
 
-Variable VariablePrimitiveLong::operate_not_equals(const Variable& right) const
+const Variable* VariablePrimitiveLong::operate_not_equals(const Variable* right) const
 {
-  return VariablePrimitiveBool(this->value != right.get_long());
+  return new VariablePrimitiveBool(this->value != right->get_long());
 }
 
-Variable VariablePrimitiveLong::operate_subtract(const Variable& right) const
+const Variable* VariablePrimitiveLong::operate_subtract(const Variable* right) const
 {
-  return VariablePrimitiveLong(this->value - right.get_long());
+  return new VariablePrimitiveLong(this->value - right->get_long());
 }
 
-Variable VariablePrimitiveLong::operate_modulo(const Variable& right) const
+const Variable* VariablePrimitiveLong::operate_modulo(const Variable* right) const
 {
-  return VariablePrimitiveLong(this->value % right.get_long());
+  return new VariablePrimitiveLong(this->value % right->get_long());
 }
 }

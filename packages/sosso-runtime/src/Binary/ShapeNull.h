@@ -9,6 +9,6 @@ class ShapeNull : public Shape {
   const static char TypeName = 7;
   ShapeNull(Binary& binary);
 
-  const bool matches(const Variable& subject) const;
+  const bool matches(const Mem& subject) const;
 };
 }

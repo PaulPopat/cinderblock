@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Variable.h"
+#include "Mem.h"
 #include <map>
 #include <string>
 
@@ -10,13 +10,13 @@ class Frame {
   static Frame From(val data);
 
   Frame();
-  const Variable* search(std::string name) const;
-  void add_variable(std::string name, const Variable& value);
-  void merge(const Frame input);
+  Mem search(std::string name) const;
+  void add_variable(std::string name, Mem value);
+  void merge(const Frame& input);
 
   val raw() const;
 
   private:
-  std::map<std::string, Variable> data;
+  std::map<std::string, Mem> data;
 };
 }

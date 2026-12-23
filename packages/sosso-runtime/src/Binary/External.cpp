@@ -11,8 +11,8 @@ External::~External()
   delete this->name;
 }
 
-Variable External::resolve(const Closure& closure) const
+Mem External::resolve(const Closure& closure) const
 {
-  return *closure.search_global(this->name);
+  return closure.search_global(this->name);
 }
 }

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Binary.h"
 #include "Instruction.h"
 #include <string>
 
@@ -11,7 +12,7 @@ class LiteralString : public Instruction {
   ~LiteralString();
 
   std::string get_value() const;
-  Variable resolve(const Closure& closure) const;
+  Mem resolve(const Closure& closure) const;
 
   private:
   char* data;

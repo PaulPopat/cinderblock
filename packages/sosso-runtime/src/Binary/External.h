@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Binary.h"
 #include "Instruction.h"
 
 namespace Binary {
@@ -8,7 +9,7 @@ class External : public Instruction {
   const static char TypeName = 3;
   External(Binary& binary);
   ~External();
-  Variable resolve(const Closure& closure) const;
+  Mem resolve(const Closure& closure) const;
 
   private:
   char* name;

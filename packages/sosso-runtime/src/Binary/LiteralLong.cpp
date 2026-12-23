@@ -1,5 +1,4 @@
 #include "LiteralLong.h"
-#include "../Storage/VariablePrimitiveLong.h"
 
 namespace Binary {
 LiteralLong::LiteralLong(Binary& binary)
@@ -7,8 +6,8 @@ LiteralLong::LiteralLong(Binary& binary)
 {
 }
 
-Variable LiteralLong::resolve(const Closure& closure) const
+Mem LiteralLong::resolve(const Closure& closure) const
 {
-  return VariablePrimitiveLong(this->value);
+  return Mem::FromLong(this->value);
 }
 }

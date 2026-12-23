@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Binary.h"
 #include "Instruction.h"
 #include "Shape.h"
 #include "ShapeArg.h"
@@ -11,7 +12,7 @@ class ShapePipeable : public Shape {
   const static char TypeName = 8;
   ShapePipeable(Binary& binary);
 
-  const bool matches(const Variable& subject) const;
+  const bool matches(const Mem& subject) const;
 
   private:
   std::vector<ShapeArg> args;

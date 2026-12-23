@@ -1,34 +1,21 @@
 #pragma once
 
+#include "Mem.h"
 #include "Variable.h"
 #include <vector>
 
 namespace Storage {
 class VariableArray : public Variable {
   public:
-  static VariableArray* FromVariable(const Variable& var)
-  {
-    if (var.get_type_name() != VariableArray::TypeName) {
-      return nullptr;
-    }
-
-    return (VariableArray*)&var;
-  }
-
   const static char TypeName = 0;
-  VariableArray(std::vector<Variable>* values);
+  VariableArray(const std::vector<Mem>& values);
   VariableArray(val value);
-  ~VariableArray();
-
-  const char get_type_name() const
-  {
-    return VariableArray::TypeName;
-  }
 
   val raw() const;
-  const std::vector<Variable>& get_values() const;
+  std::vector<const Variable*> get_array() const;
+  bool is_array() const;
 
   private:
-  std::vector<Variable>* values;
+  std::vector<Mem> values;
 };
 }

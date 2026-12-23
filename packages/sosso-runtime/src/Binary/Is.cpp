@@ -1,16 +1,16 @@
 #include "Is.h"
-#include "../Storage/VariablePrimitiveBool.h"
+#include "init.h"
 
 namespace Binary {
 Is::Is(Binary& binary)
-  : left(Instruction::Parse(binary))
-  , right(Shape::Parse(binary))
+  : left(GetInstruction(binary))
+  , right(GetShape(binary))
 {
 }
 
-Variable Is::resolve(const Closure& closure) const
+Mem Is::resolve(const Closure& closure) const
 {
   auto matches = this->right.matches(this->left.resolve(closure));
-  return VariablePrimitiveBool(matches);
+  return Mem::FromBool(matches);
 }
 }

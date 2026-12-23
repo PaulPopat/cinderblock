@@ -9,6 +9,6 @@ class ShapeString : public Shape {
   const static char TypeName = 9;
   ShapeString(Binary& binary);
 
-  const bool matches(const Variable& subject) const;
+  const bool matches(const Mem& subject) const;
 };
 }

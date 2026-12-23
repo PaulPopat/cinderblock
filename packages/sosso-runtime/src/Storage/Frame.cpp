@@ -8,7 +8,7 @@ Frame Frame::From(val data)
   auto result = Frame();
   for (const auto& pair : vecFromJSArray<val>(data)) {
     auto name = pair["name"].as<std::string>();
-    result.add_variable(name, Variable::Parse(pair["value"]));
+    result.add_variable(name, Mem::From(pair["value"]));
   }
 
   return result;
@@ -18,24 +18,24 @@ Frame::Frame()
 {
 }
 
-const Variable* Frame::search(std::string name) const
+Mem Frame::search(std::string name) const
 {
   for (const auto& variable : this->data) {
 
     if (variable.first.compare(name) == 0) {
-      return &variable.second;
+      return variable.second;
     }
   }
 
-  return nullptr;
+  return Mem::Empty();
 }
 
-void Frame::add_variable(std::string name, const Variable& value)
+void Frame::add_variable(std::string name, Mem value)
 {
   this->data[name] = value;
 }
 
-void Frame::merge(const Frame input)
+void Frame::merge(const Frame& input)
 {
   for (const auto& variable : input.data) {
     this->add_variable(variable.first, variable.second);

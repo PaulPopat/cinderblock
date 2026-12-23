@@ -1,18 +1,12 @@
 #include "ShapeDouble.h"
-#include "../Storage/VariablePrimitiveDouble.h"
 
 namespace Binary {
 ShapeDouble::ShapeDouble(Binary& binary)
 {
 }
 
-const bool ShapeDouble::matches(const Variable& subject) const
+const bool ShapeDouble::matches(const Mem& subject) const
 {
-  auto possible = VariablePrimitiveDouble::FromVariable(subject);
-  if (possible == nullptr) {
-    return false;
-  }
-
-  return true;
+  return subject.is_double();
 }
 }

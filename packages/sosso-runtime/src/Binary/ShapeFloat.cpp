@@ -1,18 +1,12 @@
 #include "ShapeFloat.h"
-#include "../Storage/VariablePrimitiveFloat.h"
 
 namespace Binary {
 ShapeFloat::ShapeFloat(Binary& binary)
 {
 }
 
-const bool ShapeFloat::matches(const Variable& subject) const
+const bool ShapeFloat::matches(const Mem& subject) const
 {
-  auto possible = VariablePrimitiveFloat::FromVariable(subject);
-  if (possible == nullptr) {
-    return false;
-  }
-
-  return true;
+  return subject.is_float();
 }
 }

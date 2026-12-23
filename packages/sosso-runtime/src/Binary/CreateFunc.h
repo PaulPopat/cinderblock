@@ -1,8 +1,6 @@
 #pragma once
 
-#include "../Storage/Closure.h"
-#include "../Storage/Variable.h"
-#include "../Storage/VariableTuple.h"
+#include "Storage/Closure.h"
 #include "Binary.h"
 #include "Instruction.h"
 #include <vector>
@@ -17,7 +15,7 @@ class CreateFunc {
 
   std::string get_name() const;
   bool get_no_args() const;
-  Variable exec(const Closure& closure, const VariableTuple& args) const;
+  Mem exec(const Closure& closure, const Mem& args) const;
 
   private:
   char* name;

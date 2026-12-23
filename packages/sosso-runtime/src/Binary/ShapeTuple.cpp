@@ -1,24 +1,21 @@
 #include "ShapeTuple.h"
-#include "../Storage/VariableTuple.h"
+#include "init.h"
 
 namespace Binary {
 
 ShapeTuple::ShapeTuple(Binary& binary)
   : values(binary.read_map<Shape>([](Binary& binary) {
-    return Shape::Parse(binary);
+    return GetShape(binary);
   }))
 {
 }
 
-const bool ShapeTuple::matches(const Variable& subject) const
+const bool ShapeTuple::matches(const Mem& subject) const
 {
-  auto possible = VariableTuple::FromVariable(subject);
-  if (possible == nullptr) {
-    return false;
-  }
+  auto struct_data = subject.get_struct();
 
   for (const auto& part : this->values) {
-    auto candidate = possible->get(part.first);
+    auto candidate = struct_data[part.first];
     if (!part.second.matches(candidate)) {
       return false;
     }

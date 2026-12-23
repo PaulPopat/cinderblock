@@ -9,6 +9,6 @@ class ShapeUnknown : public Shape {
   const static char TypeName = 11;
   ShapeUnknown(Binary& binary);
 
-  const bool matches(const Variable& subject) const;
+  const bool matches(const Mem& subject) const;
 };
 }

@@ -1,5 +1,4 @@
 #include "LiteralChar.h"
-#include "../Storage/VariablePrimitiveChar.h"
 
 namespace Binary {
 LiteralChar::LiteralChar(Binary& binary)
@@ -7,8 +6,8 @@ LiteralChar::LiteralChar(Binary& binary)
 {
 }
 
-Variable LiteralChar::resolve(const Closure& closure) const
+Mem LiteralChar::resolve(const Closure& closure) const
 {
-  return VariablePrimitiveChar(this->value);
+  return Mem::FromChar(this->value);
 }
 }
