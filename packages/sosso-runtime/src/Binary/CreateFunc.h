@@ -10,7 +10,7 @@ using namespace Storage;
 namespace Binary {
 class CreateFunc {
   public:
-  CreateFunc(Binary& binary);
+  CreateFunc(Binary* binary);
   ~CreateFunc();
 
   std::string get_name() const;
@@ -20,7 +20,7 @@ class CreateFunc {
   private:
   char* name;
   bool no_args;
-  std::vector<CreateFunc> vars;
-  Instruction returns;
+  std::vector<const CreateFunc*> vars;
+  const Instruction* returns;
 };
 }

@@ -7,12 +7,12 @@ namespace Binary {
 class Access : public Instruction {
   public:
   const static char TypeName = 0;
-  Access(Binary& binary);
+  Access(Binary* binary);
   ~Access();
   Mem resolve(const Closure& closure) const;
 
   private:
-  Instruction subject;
+  const Instruction* subject;
   char* key;
 };
 }

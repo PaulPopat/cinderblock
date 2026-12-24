@@ -1,7 +1,7 @@
 #include "ShapeDouble.h"
 
 namespace Binary {
-ShapeDouble::ShapeDouble(Binary& binary)
+ShapeDouble::ShapeDouble(Binary* binary)
 {
 }
 

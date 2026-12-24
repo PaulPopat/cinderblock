@@ -2,14 +2,14 @@
 #include "init.h"
 
 namespace Binary {
-CreateFunc::CreateFunc(Binary& binary)
-  : name(binary.read_c_string())
-  , no_args(*binary.read<char>() != 0)
-  , vars(binary.read_array<CreateFunc>([](Binary& binary) {
-    return CreateFunc(binary);
-  }))
-  , returns(GetInstruction(binary))
+CreateFunc::CreateFunc(Binary* binary)
 {
+  this->name = binary->read_c_string();
+  this->no_args = *binary->read<char>() != 0;
+  this->vars = binary->read_array<const CreateFunc*>([](Binary* binary) {
+    return new CreateFunc(binary);
+  });
+  this->returns = GetInstruction(binary);
 }
 
 CreateFunc::~CreateFunc()
@@ -30,30 +30,30 @@ bool CreateFunc::get_no_args() const
 Mem CreateFunc::exec(const Closure& c, const Mem& args) const
 {
   auto frame = Frame();
-  auto closure = c.with_frame(frame);
+  auto closure = c.with_frame(&frame);
   for (const auto& part : args.get_struct()) {
     frame.add_variable(part.first, part.second);
   }
 
   for (const auto& var : this->vars) {
-    if (var.get_no_args()) {
+    if (var->get_no_args()) {
       frame.add_variable(
-        var.get_name(),
-        var.exec(closure, args)
+        var->get_name(),
+        var->exec(closure, Mem::Null())
       );
     } else {
       frame.add_variable(
-        var.get_name(),
+        var->get_name(),
         Mem::FromPipeable(
           [closure, var](const Mem& inner_args) {
-            return var.exec(closure, inner_args);
+            return var->exec(closure, inner_args);
           },
-          var.get_no_args()
+          var->get_no_args()
         )
       );
     }
   }
 
-  return this->returns.resolve(closure);
+  return this->returns->resolve(closure);
 }
 }

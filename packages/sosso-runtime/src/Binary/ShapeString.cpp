@@ -1,7 +1,7 @@
 #include "ShapeString.h"
 
 namespace Binary {
-ShapeString::ShapeString(Binary& binary)
+ShapeString::ShapeString(Binary* binary)
 {
 }
 

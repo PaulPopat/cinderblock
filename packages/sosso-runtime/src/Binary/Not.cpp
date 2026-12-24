@@ -2,13 +2,13 @@
 #include "init.h"
 
 namespace Binary {
-Not::Not(Binary& binary)
-  : subject(GetInstruction(binary))
+Not::Not(Binary* binary)
 {
+  this->subject = GetInstruction(binary);
 }
 
 Mem Not::resolve(const Closure& closure) const
 {
-  return Mem::FromBool(!this->subject.resolve(closure).get_bool());
+  return Mem::FromBool(!this->subject->resolve(closure).get_bool());
 }
 }

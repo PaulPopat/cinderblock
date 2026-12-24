@@ -7,12 +7,12 @@ namespace Binary {
 class Ternary : public Instruction {
   public:
   const static char TypeName = 16;
-  Ternary(Binary& binary);
+  Ternary(Binary* binary);
   Mem resolve(const Closure& closure) const;
 
   private:
-  Instruction predicate;
-  Instruction positive;
-  Instruction negative;
+  const Instruction* predicate;
+  const Instruction* positive;
+  const Instruction* negative;
 };
 }

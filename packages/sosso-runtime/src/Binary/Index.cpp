@@ -4,20 +4,20 @@
 using namespace Storage;
 
 namespace Binary {
-Index::Index(Binary& binary)
-  : index(GetInstruction(binary))
-  , subject(GetInstruction(binary))
+Index::Index(Binary* binary)
 {
+  this->index = GetInstruction(binary);
+  this->subject = GetInstruction(binary);
 }
 
 Mem Index::resolve(const Closure& closure) const
 {
-  auto subject = this->subject.resolve(closure);
+  auto subject = this->subject->resolve(closure);
   if (subject.is_null()) {
     return subject;
   }
 
-  auto index = this->index.resolve(closure).get_int();
+  auto index = this->index->resolve(closure).get_int();
   auto subject_values = subject.get_array();
   if (index >= subject_values.size()) {
     return Mem::Null();

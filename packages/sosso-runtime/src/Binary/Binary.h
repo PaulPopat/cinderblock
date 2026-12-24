@@ -18,13 +18,13 @@ class Binary {
   }
 
   template <typename T>
-  std::vector<T> read_array(std::function<T(Binary& binary)> mapper)
+  std::vector<T> read_array(std::function<T(Binary* binary)> mapper)
   {
     auto length = this->read<unsigned int>();
     std::vector<T> result;
 
     for (unsigned int i = 0; i < *length; i++) {
-      auto next = mapper(*this);
+      auto next = mapper(this);
       result.push_back(next);
     }
 
@@ -32,19 +32,19 @@ class Binary {
   }
 
   template <typename T>
-  std::map<std::string, T> read_map(std::function<T(Binary& binary)> mapper)
+  std::map<std::string, T> read_map(std::function<T(Binary* binary)> mapper)
   {
-    auto length = this->read<unsigned int>();
+    auto length = *this->read<unsigned int>();
     std::map<std::string, T> result;
-    for (unsigned int i = 0; i < *length; i++) {
-      auto length = *this->read<unsigned int>();
+    for (unsigned int i = 0; i < length; i++) {
+      auto string_length = *this->read<unsigned int>();
       std::string key = "";
-      for (unsigned int i = 0; i < length; i++) {
-        data += *this->read<char>();
+      for (unsigned int i = 0; i < string_length; i++) {
+        key += *this->read<char>();
       }
 
-      auto next = mapper(*this);
-      result[data] = next;
+      auto next = mapper(this);
+      result[key] = next;
     }
 
     return result;

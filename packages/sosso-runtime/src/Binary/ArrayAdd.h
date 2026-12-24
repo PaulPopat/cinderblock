@@ -8,11 +8,11 @@ namespace Binary {
 class ArrayAdd : public Instruction {
   public:
   const static char TypeName = 2;
-  ArrayAdd(Binary& binary);
+  ArrayAdd(Binary* binary);
   Mem resolve(const Closure& closure) const;
 
   private:
-  Instruction left;
-  Instruction right;
+  const Instruction* left;
+  const Instruction* right;
 };
 }

@@ -1,7 +1,7 @@
 #include "ShapeUnknown.h"
 
 namespace Binary {
-ShapeUnknown::ShapeUnknown(Binary& binary)
+ShapeUnknown::ShapeUnknown(Binary* binary)
 {
 }
 

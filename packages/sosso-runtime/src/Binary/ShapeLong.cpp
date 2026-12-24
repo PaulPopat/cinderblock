@@ -1,7 +1,7 @@
 #include "ShapeLong.h"
 
 namespace Binary {
-ShapeLong::ShapeLong(Binary& binary)
+ShapeLong::ShapeLong(Binary* binary)
 {
 }
 

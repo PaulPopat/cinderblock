@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Variable.h"
+#include "Mem.h"
 
 namespace Storage {
 class VariablePipeable : public Variable {
@@ -16,6 +17,7 @@ class VariablePipeable : public Variable {
 
   private:
   std::function<const Variable*(const Variable*)> implementation;
+  std::function<Mem(const Mem&)> exportable;
   bool no_args;
 };
 }

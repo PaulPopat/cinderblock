@@ -1,7 +1,7 @@
 #include "ShapeNull.h"
 
 namespace Binary {
-ShapeNull::ShapeNull(Binary& binary)
+ShapeNull::ShapeNull(Binary* binary)
 {
 }
 

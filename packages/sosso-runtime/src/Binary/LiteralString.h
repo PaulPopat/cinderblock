@@ -8,7 +8,7 @@ namespace Binary {
 class LiteralString : public Instruction {
   public:
   const static char TypeName = 12;
-  LiteralString(Binary& binary);
+  LiteralString(Binary* binary);
   ~LiteralString();
 
   std::string get_value() const;

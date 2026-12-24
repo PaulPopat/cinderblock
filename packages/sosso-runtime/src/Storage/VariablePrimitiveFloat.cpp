@@ -15,7 +15,7 @@ VariablePrimitiveFloat::VariablePrimitiveFloat(val value)
 val VariablePrimitiveFloat::raw() const
 {
   auto result = val::object();
-  result.set("type", VariablePrimitiveFloat::TypeName);
+  result.set("type", 3);
   result.set("data", val(this->value));
 
   return result;

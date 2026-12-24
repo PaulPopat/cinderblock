@@ -9,11 +9,11 @@ namespace Binary {
 class ShapeUnion : public Shape {
   public:
   const static char TypeName = 12;
-  ShapeUnion(Binary& binary);
+  ShapeUnion(Binary* binary);
 
   const bool matches(const Mem& subject) const;
 
   private:
-  std::vector<Shape> possible;
+  std::vector<const Shape*> possible;
 };
 }

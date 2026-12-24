@@ -1,9 +1,9 @@
 #include "LiteralChar.h"
 
 namespace Binary {
-LiteralChar::LiteralChar(Binary& binary)
-  : value(*binary.read<char>())
+LiteralChar::LiteralChar(Binary* binary)
 {
+  this->value = *binary->read<char>();
 }
 
 Mem LiteralChar::resolve(const Closure& closure) const

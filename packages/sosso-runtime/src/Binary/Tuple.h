@@ -9,11 +9,11 @@ namespace Binary {
 class Tuple : public Instruction {
   public:
   const static char TypeName = 17;
-  Tuple(Binary& binary);
+  Tuple(Binary* binary);
 
   Mem resolve(const Closure& closure) const;
 
   private:
-  std::map<std::string, Instruction> values;
+  std::map<std::string, const Instruction*> values;
 };
 }

@@ -1,9 +1,9 @@
 #include "External.h"
 
 namespace Binary {
-External::External(Binary& binary)
-  : name(binary.read_c_string())
+External::External(Binary* binary)
 {
+  this->name = binary->read_c_string();
 }
 
 External::~External()

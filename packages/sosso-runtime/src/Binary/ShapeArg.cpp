@@ -2,10 +2,10 @@
 #include "init.h"
 
 namespace Binary {
-ShapeArg::ShapeArg(Binary& binary)
-  : name(binary.read_c_string())
-  , type(GetShape(binary))
+ShapeArg::ShapeArg(Binary* binary)
 {
+  this->name = binary->read_c_string();
+  this->type = GetShape(binary);
 }
 
 ShapeArg::~ShapeArg()

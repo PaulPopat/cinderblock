@@ -1,4 +1,5 @@
 #include "Mem.h"
+#include "CinderblockException.h"
 #include "VariableArray.h"
 #include "VariablePipeable.h"
 #include "VariablePrimitiveBool.h"
@@ -52,7 +53,7 @@ Mem Mem::FromLong(long long val)
 
 Mem Mem::FromString(std::string val)
 {
-  auto input = new char[val.length()]();
+  auto input = new char[val.size() + 1]();
   std::strcpy(input, val.c_str());
   return Mem(new VariablePrimitiveString(input));
 }
@@ -104,6 +105,8 @@ Mem Mem::From(val value)
     return Mem(new VariablePrimitiveString(data));
   case VariableTuple::TypeName:
     return Mem(new VariableTuple(data));
+  default:
+    throw CinderblockException("Unknown data type");
   }
 }
 Mem Mem::Null()
@@ -134,12 +137,9 @@ Mem::~Mem()
     return;
   }
 
-  if (auto existing = mem.find(this->var); existing != mem.end()) {
-    if (existing->second <= 1U) {
-      mem.erase(this->var);
-      delete this->var;
-    } else {
-      mem[this->var] = existing->second - 1U;
+  for (const auto& item : mem) {
+    if (item.first == this->var) {
+      mem[this->var] = item.second - 1U;
     }
   }
 }
@@ -370,11 +370,14 @@ void Mem::initialise()
     return;
   }
 
-  if (auto existing = mem.find(this->var); existing != mem.end()) {
-    mem[this->var] = existing->second + 1U;
-  } else {
-    mem[this->var] = 1U;
+  for (const auto& item : mem) {
+    if (item.first == this->var) {
+      mem[this->var] = item.second + 1U;
+      return;
+    }
   }
+
+  mem[this->var] = 1U;
 }
 
 Mem::Mem(const Variable* var)

@@ -7,13 +7,13 @@
 namespace Binary {
 class ShapeArg : public Shape {
   public:
-  ShapeArg(Binary& binary);
+  ShapeArg(Binary* binary);
   ~ShapeArg();
 
   const bool matches(const Mem& subject) const;
 
   private:
   char* name;
-  const Shape type;
+  const Shape* type;
 };
 }

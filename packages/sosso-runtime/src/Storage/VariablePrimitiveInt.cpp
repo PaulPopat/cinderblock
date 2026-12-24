@@ -15,7 +15,7 @@ VariablePrimitiveInt::VariablePrimitiveInt(val value)
 val VariablePrimitiveInt::raw() const
 {
   auto result = val::object();
-  result.set("type", VariablePrimitiveInt::TypeName);
+  result.set("type", 4);
   result.set("data", val(this->value));
 
   return result;

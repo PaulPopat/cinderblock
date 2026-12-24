@@ -3,22 +3,22 @@
 #include <string>
 
 namespace Binary {
-App::App(Binary& binary)
+App::App(Binary* binary)
 {
-  this->functions = binary.read_array<CreateFunc>([](Binary& binary) {
-    return CreateFunc(binary);
+  this->functions = binary->read_array<const CreateFunc*>([](Binary* binary) {
+    return new CreateFunc(binary);
   });
 }
 
-std::vector<CreateFunc> App::get_functions() const
+std::vector<const CreateFunc*> App::get_functions() const
 {
   return this->functions;
 }
 
-const CreateFunc& App::find(std::string name) const
+const CreateFunc* App::find(std::string name) const
 {
   for (const auto& func : this->functions) {
-    if (func.get_name().compare(name) == 0) {
+    if (func->get_name().compare(name) == 0) {
       return func;
     }
   }

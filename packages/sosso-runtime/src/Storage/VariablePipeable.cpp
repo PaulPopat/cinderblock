@@ -7,6 +7,9 @@ namespace Storage {
 VariablePipeable::VariablePipeable(std::function<const Variable*(const Variable*)> implementation, bool no_args)
 {
   this->implementation = implementation;
+  this->exportable = [this](const Mem& args) {
+    return Mem(this->implementation(args.get_var()));
+  };
   this->no_args = no_args;
 }
 
@@ -16,6 +19,9 @@ VariablePipeable::VariablePipeable(val value)
   this->implementation = [value](const Variable* args) {
     auto result = value(args->raw()).await();
     return Mem::From(result).get_var();
+  };
+  this->exportable = [this](const Mem& args) {
+    return Mem(this->implementation(args.get_var()));
   };
 }
 
@@ -32,8 +38,8 @@ bool VariablePipeable::get_no_args() const
 val VariablePipeable::raw() const
 {
   auto result = val::object();
-  result.set("type", VariablePipeable::TypeName);
-  result.set("data", val((long long)&this->implementation));
+  result.set("type", 1);
+  result.set("data", val((long long)&this->exportable));
 
   return result;
 }

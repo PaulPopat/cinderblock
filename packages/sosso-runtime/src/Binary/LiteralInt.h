@@ -7,7 +7,7 @@ namespace Binary {
 class LiteralInt : public Instruction {
   public:
   const static char TypeName = 9;
-  LiteralInt(Binary& binary);
+  LiteralInt(Binary* binary);
 
   Mem resolve(const Closure& closure) const;
 

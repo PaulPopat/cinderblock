@@ -2,15 +2,15 @@
 #include "init.h"
 
 namespace Binary {
-ShapeArray::ShapeArray(Binary& binary)
-  : value(GetShape(binary))
+ShapeArray::ShapeArray(Binary* binary)
 {
+  this->value = GetShape(binary);
 }
 
 const bool ShapeArray::matches(const Mem& subject) const
 {
   for (const auto& value : subject.get_array()) {
-    if (!this->value.matches(value)) {
+    if (!this->value->matches(value)) {
       return false;
     }
   }

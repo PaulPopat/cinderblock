@@ -1,9 +1,9 @@
 #include "LiteralDouble.h"
 
 namespace Binary {
-LiteralDouble::LiteralDouble(Binary& binary)
-  : value(*binary.read<double>())
+LiteralDouble::LiteralDouble(Binary* binary)
 {
+  this->value = *binary->read<double>();
 }
 
 Mem LiteralDouble::resolve(const Closure& closure) const

@@ -15,7 +15,7 @@ VariablePrimitiveChar::VariablePrimitiveChar(val value)
 val VariablePrimitiveChar::raw() const
 {
   auto result = val::object();
-  result.set("type", VariablePrimitiveChar::TypeName);
+  result.set("type", 7);
   result.set("data", val(this->value));
 
   return result;

@@ -3,11 +3,11 @@
 
 namespace Binary {
 
-ShapeTuple::ShapeTuple(Binary& binary)
-  : values(binary.read_map<Shape>([](Binary& binary) {
-    return GetShape(binary);
-  }))
+ShapeTuple::ShapeTuple(Binary* binary)
 {
+  this->values = binary->read_map<const Shape*>([](Binary* binary) {
+    return GetShape(binary);
+  });
 }
 
 const bool ShapeTuple::matches(const Mem& subject) const
@@ -16,7 +16,7 @@ const bool ShapeTuple::matches(const Mem& subject) const
 
   for (const auto& part : this->values) {
     auto candidate = struct_data[part.first];
-    if (!part.second.matches(candidate)) {
+    if (!part.second->matches(candidate)) {
       return false;
     }
   }

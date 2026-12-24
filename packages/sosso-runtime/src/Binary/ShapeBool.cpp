@@ -1,7 +1,7 @@
 #include "ShapeBool.h"
 
 namespace Binary {
-ShapeBool::ShapeBool(Binary& binary)
+ShapeBool::ShapeBool(Binary* binary)
 {
 }
 

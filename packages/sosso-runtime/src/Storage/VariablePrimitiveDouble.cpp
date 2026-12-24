@@ -15,7 +15,7 @@ VariablePrimitiveDouble::VariablePrimitiveDouble(val value)
 val VariablePrimitiveDouble::raw() const
 {
   auto result = val::object();
-  result.set("type", VariablePrimitiveDouble::TypeName);
+  result.set("type", 9);
   result.set("data", val(this->value));
 
   return result;

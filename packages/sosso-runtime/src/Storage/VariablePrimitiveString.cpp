@@ -12,7 +12,7 @@ VariablePrimitiveString::VariablePrimitiveString(char* value)
 VariablePrimitiveString::VariablePrimitiveString(val value)
 {
   auto val = value.as<std::string>();
-  this->value = new char[val.length()]();
+  this->value = new char[val.size() + 1]();
   std::strcpy(this->value, val.c_str());
 }
 
@@ -24,7 +24,7 @@ VariablePrimitiveString::~VariablePrimitiveString()
 val VariablePrimitiveString::raw() const
 {
   auto result = val::object();
-  result.set("type", VariablePrimitiveString::TypeName);
+  result.set("type", 6);
   result.set("data", val(this->get_string()));
 
   return result;
@@ -43,7 +43,7 @@ std::string VariablePrimitiveString::get_string() const
 const Variable* VariablePrimitiveString::operate_add(const Variable* right) const
 {
   auto str = this->get_string().append(right->get_string());
-  auto input = new char[str.length()]();
+  auto input = new char[str.size() + 1]();
   std::strcpy(input, str.c_str());
 
   return new VariablePrimitiveString(input);

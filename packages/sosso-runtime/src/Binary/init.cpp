@@ -1,8 +1,8 @@
 #include "init.h"
-#include "CinderblockException.h"
 #include "Access.h"
 #include "Arg.h"
 #include "ArrayAdd.h"
+#include "CinderblockException.h"
 #include "External.h"
 #include "Index.h"
 #include "Is.h"
@@ -35,85 +35,85 @@
 #include "Tuple.h"
 
 namespace Binary {
-Instruction GetInstruction(Binary& binary)
+const Instruction* GetInstruction(Binary* binary)
 {
-  auto identifier = *binary.read<char>();
+  auto identifier = *binary->read<char>();
   switch (identifier) {
   case Access::TypeName:
-    return Access(binary);
+    return new Access(binary);
   case Arg::TypeName:
-    return Arg(binary);
+    return new Arg(binary);
   case ArrayAdd::TypeName:
-    return ArrayAdd(binary);
+    return new ArrayAdd(binary);
   case External::TypeName:
-    return External(binary);
+    return new External(binary);
   case Index::TypeName:
-    return Index(binary);
+    return new Index(binary);
   case Is::TypeName:
-    return Is(binary);
+    return new Is(binary);
   case LiteralArray::TypeName:
-    return LiteralArray(binary);
+    return new LiteralArray(binary);
   case LiteralBool::TypeName:
-    return LiteralBool(binary);
+    return new LiteralBool(binary);
   case LiteralChar::TypeName:
-    return LiteralChar(binary);
+    return new LiteralChar(binary);
   case LiteralDouble::TypeName:
-    return LiteralDouble(binary);
+    return new LiteralDouble(binary);
   case LiteralFloat::TypeName:
-    return LiteralFloat(binary);
+    return new LiteralFloat(binary);
   case LiteralInt::TypeName:
-    return LiteralInt(binary);
+    return new LiteralInt(binary);
   case LiteralLong::TypeName:
-    return LiteralLong(binary);
+    return new LiteralLong(binary);
   case LiteralNull::TypeName:
-    return LiteralNull(binary);
+    return new LiteralNull(binary);
   case LiteralString::TypeName:
-    return LiteralString(binary);
+    return new LiteralString(binary);
   case Not::TypeName:
-    return Not(binary);
+    return new Not(binary);
   case Operator::TypeName:
-    return Operator(binary);
+    return new Operator(binary);
   case Reference::TypeName:
-    return Reference(binary);
+    return new Reference(binary);
   case Ternary::TypeName:
-    return Ternary(binary);
+    return new Ternary(binary);
   case Tuple::TypeName:
-    return Tuple(binary);
+    return new Tuple(binary);
   default:
     throw CinderblockException("Invalid instruction. Check compiler version vs runner version.");
   }
 }
 
-Shape GetShape(Binary& binary)
+const Shape* GetShape(Binary* binary)
 {
-  auto identifier = *binary.read<char>();
+  auto identifier = *binary->read<char>();
   switch (identifier) {
   case ShapeArray::TypeName:
-    return ShapeArray(binary);
+    return new ShapeArray(binary);
   case ShapeBool::TypeName:
-    return ShapeBool(binary);
+    return new ShapeBool(binary);
   case ShapeChar::TypeName:
-    return ShapeChar(binary);
+    return new ShapeChar(binary);
   case ShapeDouble::TypeName:
-    return ShapeDouble(binary);
+    return new ShapeDouble(binary);
   case ShapeFloat::TypeName:
-    return ShapeFloat(binary);
+    return new ShapeFloat(binary);
   case ShapeInt::TypeName:
-    return ShapeInt(binary);
+    return new ShapeInt(binary);
   case ShapeLong::TypeName:
-    return ShapeLong(binary);
+    return new ShapeLong(binary);
   case ShapeNull::TypeName:
-    return ShapeNull(binary);
+    return new ShapeNull(binary);
   case ShapePipeable::TypeName:
-    return ShapePipeable(binary);
+    return new ShapePipeable(binary);
   case ShapeString::TypeName:
-    return ShapeString(binary);
+    return new ShapeString(binary);
   case ShapeTuple::TypeName:
-    return ShapeTuple(binary);
+    return new ShapeTuple(binary);
   case ShapeUnion::TypeName:
-    return ShapeUnion(binary);
+    return new ShapeUnion(binary);
   case ShapeUnknown::TypeName:
-    return ShapeUnknown(binary);
+    return new ShapeUnknown(binary);
   default:
     throw CinderblockException("Invalid shape. Check compiler version vs runner version.");
   }

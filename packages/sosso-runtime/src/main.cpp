@@ -21,7 +21,7 @@ Storage::Frame globals;
 ActionReport LoadApp(std::string buf)
 {
   try {
-    auto data = Binary::Binary(buf.data());
+    auto data = new Binary::Binary(buf.data());
     app = new Binary::App(data);
 
     auto result = val::object();
@@ -57,26 +57,26 @@ ActionReport LoadGlobals(CinderBlockFrame subject)
 
 CinderBlockVal Run(std::string name, CinderBlockTuple args)
 {
-  auto parent = Storage::Closure(globals, std::vector<Storage::Frame>());
+  auto parent = Storage::Closure(&globals, std::vector<const Storage::Frame*>());
 
   try {
     auto func = app->find(name);
     auto frame = Frame();
-    auto closure = parent.with_frame(frame);
+    auto closure = parent.with_frame(&frame);
 
     for (const auto& func : app->get_functions()) {
       frame.add_variable(
-        func.get_name(),
+        func->get_name(),
         Mem::FromPipeable(
           [closure, func](const Mem& inner_args) {
-            return func.exec(closure, inner_args);
+            return func->exec(closure, inner_args);
           },
-          func.get_no_args()
+          func->get_no_args()
         )
       );
     }
 
-    auto var = func.exec(closure, Mem::From(args["data"]));
+    auto var = func->exec(closure, Mem::From(args));
 
     auto value = var.raw();
 
@@ -98,7 +98,7 @@ CinderBlockCallbackVal Callback(long long memaddress, CinderBlockTuple args)
 {
   try {
     auto func = (std::function<Mem(const Mem&)>*)memaddress;
-    auto var = (*func)(Mem::From(args["data"]));
+    auto var = (*func)(Mem::From(args));
 
     auto value = var.raw();
 

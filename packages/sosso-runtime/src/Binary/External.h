@@ -7,7 +7,7 @@ namespace Binary {
 class External : public Instruction {
   public:
   const static char TypeName = 3;
-  External(Binary& binary);
+  External(Binary* binary);
   ~External();
   Mem resolve(const Closure& closure) const;
 

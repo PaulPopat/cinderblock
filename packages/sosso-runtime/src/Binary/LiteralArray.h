@@ -8,11 +8,11 @@ namespace Binary {
 class LiteralArray : public Instruction {
   public:
   const static char TypeName = 4;
-  LiteralArray(Binary& binary);
+  LiteralArray(Binary* binary);
 
   Mem resolve(const Closure& closure) const;
 
   private:
-  std::vector<Instruction> values;
+  std::vector<const Instruction*> values;
 };
 }

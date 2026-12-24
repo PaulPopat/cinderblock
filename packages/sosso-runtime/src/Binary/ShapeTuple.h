@@ -8,11 +8,11 @@ namespace Binary {
 class ShapeTuple : public Shape {
   public:
   const static char TypeName = 10;
-  ShapeTuple(Binary& binary);
+  ShapeTuple(Binary* binary);
 
   const bool matches(const Mem& subject) const;
 
   private:
-  std::map<std::string, Shape> values;
+  std::map<std::string, const Shape*> values;
 };
 }

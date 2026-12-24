@@ -7,7 +7,7 @@ namespace Binary {
 class ShapeChar : public Shape {
   public:
   const static char TypeName = 2;
-  ShapeChar(Binary& binary);
+  ShapeChar(Binary* binary);
 
   const bool matches(const Mem& subject) const;
 };

@@ -7,7 +7,7 @@ namespace Binary {
 class ShapeFloat : public Shape {
   public:
   const static char TypeName = 4;
-  ShapeFloat(Binary& binary);
+  ShapeFloat(Binary* binary);
 
   const bool matches(const Mem& subject) const;
 };

@@ -1,7 +1,7 @@
 #include "LiteralNull.h"
 
 namespace Binary {
-LiteralNull::LiteralNull(Binary& binary)
+LiteralNull::LiteralNull(Binary* binary)
 {
 }
 

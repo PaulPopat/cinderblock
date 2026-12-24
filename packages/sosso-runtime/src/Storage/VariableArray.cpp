@@ -27,7 +27,7 @@ val VariableArray::raw() const
   }
 
   auto result = val::object();
-  result.set("type", VariableArray::TypeName);
+  result.set("type", 0);
   result.set("data", val::array(vec));
 
   return result;

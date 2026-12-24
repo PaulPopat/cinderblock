@@ -1,9 +1,9 @@
 #include "Reference.h"
 
 namespace Binary {
-Reference::Reference(Binary& binary)
-  : name(binary.read_c_string())
+Reference::Reference(Binary* binary)
 {
+  this->name = binary->read_c_string();
 }
 
 Reference::~Reference()

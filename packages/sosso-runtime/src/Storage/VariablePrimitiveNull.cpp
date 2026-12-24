@@ -22,7 +22,7 @@ bool VariablePrimitiveNull::is_null() const
 val VariablePrimitiveNull::raw() const
 {
   auto result = val::object();
-  result.set("type", VariablePrimitiveNull::TypeName);
+  result.set("type", 5);
   result.set("data", val::null());
 
   return result;

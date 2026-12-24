@@ -1,7 +1,7 @@
 #include "ShapeInt.h"
 
 namespace Binary {
-ShapeInt::ShapeInt(Binary& binary)
+ShapeInt::ShapeInt(Binary* binary)
 {
 }
 

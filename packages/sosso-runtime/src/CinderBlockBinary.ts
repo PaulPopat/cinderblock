@@ -50,6 +50,7 @@ export class CinderBlockBinary {
     if (!target) {
       throw new Error(`Could not find name ${letName}`);
     }
+    
     const response = await module.Run(target, variables.parse(args, this) as any);
     if (response.is_success) {
       return variables.extract(response.data, this) as T;

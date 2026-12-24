@@ -15,7 +15,7 @@ VariablePrimitiveLong::VariablePrimitiveLong(val value)
 val VariablePrimitiveLong::raw() const
 {
   auto result = val::object();
-  result.set("type", VariablePrimitiveLong::TypeName);
+  result.set("type", 8);
   result.set("data", val(this->value));
 
   return result;

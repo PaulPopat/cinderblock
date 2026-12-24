@@ -1,9 +1,9 @@
 #include "LiteralFloat.h"
 
 namespace Binary {
-LiteralFloat::LiteralFloat(Binary& binary)
-  : value(*binary.read<float>())
+LiteralFloat::LiteralFloat(Binary* binary)
 {
+  this->value = *binary->read<float>();
 }
 
 Mem LiteralFloat::resolve(const Closure& closure) const

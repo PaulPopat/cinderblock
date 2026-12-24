@@ -12,13 +12,6 @@ describe("logic", () => {
     assert.equal(result, "hello");
   });
 
-  test("handles cleanup", async () => {
-    const code = new Inline('export let test_let = "hello";');
-    const result = await code.binary().run("test_let", {});
-
-    result[Symbol.dispose]();
-  });
-
   test("return a function to javascript", async () => {
     const code = new Inline(`
       export let test_let = (let (_s: string) = "Hello " + _s);

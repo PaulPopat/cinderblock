@@ -1,7 +1,7 @@
 #include "ShapeFloat.h"
 
 namespace Binary {
-ShapeFloat::ShapeFloat(Binary& binary)
+ShapeFloat::ShapeFloat(Binary* binary)
 {
 }
 

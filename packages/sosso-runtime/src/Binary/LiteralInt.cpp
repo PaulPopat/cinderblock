@@ -1,9 +1,9 @@
 #include "LiteralInt.h"
 
 namespace Binary {
-LiteralInt::LiteralInt(Binary& binary)
-  : value(*binary.read<int>())
+LiteralInt::LiteralInt(Binary* binary)
 {
+  this->value = *binary->read<int>();
 }
 
 Mem LiteralInt::resolve(const Closure& closure) const

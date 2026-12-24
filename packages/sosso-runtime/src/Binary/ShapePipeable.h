@@ -10,12 +10,12 @@ namespace Binary {
 class ShapePipeable : public Shape {
   public:
   const static char TypeName = 8;
-  ShapePipeable(Binary& binary);
+  ShapePipeable(Binary* binary);
 
   const bool matches(const Mem& subject) const;
 
   private:
-  std::vector<ShapeArg> args;
-  Shape returns;
+  std::vector<const ShapeArg*> args;
+  const Shape* returns;
 };
 }

@@ -8,11 +8,11 @@ namespace Binary {
 class ShapeArray : public Shape {
   public:
   const static char TypeName = 0;
-  ShapeArray(Binary& binary);
+  ShapeArray(Binary* binary);
 
   const bool matches(const Mem& subject) const;
 
   private:
-  Shape value;
+  const Shape* value;
 };
 }

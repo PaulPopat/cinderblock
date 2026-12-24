@@ -1,7 +1,7 @@
 #include "ShapeChar.h"
 
 namespace Binary {
-ShapeChar::ShapeChar(Binary& binary)
+ShapeChar::ShapeChar(Binary* binary)
 {
 }
 

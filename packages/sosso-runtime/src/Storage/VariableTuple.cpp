@@ -47,7 +47,7 @@ val VariableTuple::raw() const
   }
 
   auto result = val::object();
-  result.set("type", VariableTuple::TypeName);
+  result.set("type", 10);
   result.set("data", val::array(vec));
 
   return result;
@@ -56,6 +56,16 @@ val VariableTuple::raw() const
 bool VariableTuple::is_tuple() const
 {
   return true;
+}
+
+std::map<std::string, const Variable*> VariableTuple::get_struct() const
+{
+  auto result = std::map<std::string, const Variable*>();
+  for (const auto& data : this->value) {
+    result[data.first] = data.second.get_var();
+  }
+
+  return result;
 }
 
 const Variable* VariableTuple::operate_access(const Variable* right) const

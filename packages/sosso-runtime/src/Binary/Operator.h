@@ -26,12 +26,12 @@ enum OperatorType {
 class Operator : public Instruction {
   public:
   const static char TypeName = 14;
-  Operator(Binary& binary);
+  Operator(Binary* binary);
   Mem resolve(const Closure& closure) const;
 
   private:
   OperatorType type;
-  Instruction left;
-  Instruction right;
+  const Instruction* left;
+  const Instruction* right;
 };
 }

@@ -1,9 +1,9 @@
 #include "LiteralString.h"
 
 namespace Binary {
-LiteralString::LiteralString(Binary& binary)
-  : data(binary.read_c_string())
+LiteralString::LiteralString(Binary* binary)
 {
+  this->data = binary->read_c_string();
 }
 
 LiteralString::~LiteralString()

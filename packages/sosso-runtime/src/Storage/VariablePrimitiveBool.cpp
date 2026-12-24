@@ -24,7 +24,7 @@ bool VariablePrimitiveBool::get_bool() const
 val VariablePrimitiveBool::raw() const
 {
   auto result = val::object();
-  result.set("type", VariablePrimitiveBool::TypeName);
+  result.set("type", 2);
   result.set("data", val(this->value));
 
   return result;

@@ -7,10 +7,10 @@ namespace Binary {
 class Not : public Instruction {
   public:
   const static char TypeName = 13;
-  Not(Binary& binary);
+  Not(Binary* binary);
   Mem resolve(const Closure& closure) const;
 
   private:
-  Instruction subject;
+  const Instruction* subject;
 };
 }

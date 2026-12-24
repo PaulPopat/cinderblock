@@ -1,7 +1,8 @@
+#include "Binary.h"
 #include "Instruction.h"
 #include "Shape.h"
 
 namespace Binary {
-  Instruction GetInstruction(Binary& binary);
-  Shape GetShape(Binary& binary);
+const Instruction* GetInstruction(Binary* binary);
+const Shape* GetShape(Binary* binary);
 }
