@@ -19,9 +19,11 @@ class Mem {
   static Mem FromArray(std::vector<Mem> val);
   static Mem FromTuple(std::map<std::string, Mem> val);
   static Mem FromPipeable(std::function<Mem(const Mem&)> val, bool no_args);
-  static Mem From(val value);
+  static Mem From(const val& value);
   static Mem Null();
   static Mem Empty();
+  static void Cleanup();
+
   Mem();
   Mem(const Variable* var);
   Mem(const Mem& mem);

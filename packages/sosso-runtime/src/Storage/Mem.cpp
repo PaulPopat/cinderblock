@@ -78,7 +78,7 @@ Mem Mem::FromPipeable(std::function<Mem(const Mem&)> val, bool no_args)
   ));
 }
 
-Mem Mem::From(val value)
+Mem Mem::From(const val& value)
 {
   auto type_name = value["type"].as<char>();
   auto data = value["data"];
@@ -117,6 +117,15 @@ Mem Mem::Null()
 Mem Mem::Empty()
 {
   return Mem(nullptr);
+}
+
+void Mem::Cleanup()
+{
+  for (const auto& item : mem) {
+    if (item.second <= 0U) {
+      delete item.first;
+    }
+  }
 }
 
 Mem::Mem()

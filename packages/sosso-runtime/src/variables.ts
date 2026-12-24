@@ -1,3 +1,4 @@
+import type { PipeableResult } from "#build";
 import { Parsers } from "./variable/index.ts";
 
 export const variables = Parsers.Empty
@@ -64,7 +65,13 @@ export const variables = Parsers.Empty
     (input, app): any =>
       async (args: any) =>
         variables.parse(await input(variables.extract(args, app)), app),
-    (input: bigint, app): any =>
-      async (args: Record<string, unknown>) =>
-        app.callback(input, args),
+    (input: PipeableResult, app): any =>
+      async (args: Record<string, unknown>) => {
+        const response = await input.invoke(variables.parse(args, app));
+        if (response.is_success) {
+          return variables.extract(response.data, app);
+        }
+
+        throw new Error(`ERR! CinderBlock run failed with error ${response.error}`);
+      },
   );

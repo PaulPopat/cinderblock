@@ -16,8 +16,8 @@ file(GLOB
 
 file(GLOB
   CinderBlockRunnerSourceFiles
-  "src/CinderblockException.cpp"
-  "src/CinderblockException.h"
+  "src/*.h"
+  "src/*.cpp"
   "src/**/*.h"
   "src/**/*.cpp"
 )

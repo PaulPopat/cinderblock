@@ -1,32 +1,30 @@
-import CinderBlockRunner, { type MainModule } from "#build";
+import CinderBlockRunner, { type Sosso } from "#build";
 import type { AppFunc, AppMetadata } from "./AppMetadata.ts";
 import { variables } from "./variables.ts";
 
 export class CinderBlockBinary {
+  static readonly module = CinderBlockRunner();
+
   static FromMemory(data: ArrayBuffer, metadata: AppMetadata, globals: Record<string, unknown>, main?: Function) {
     const result = new CinderBlockBinary(
-      (async () => {
-        const module = await CinderBlockRunner();
-        const report = module.LoadApp(data);
-        if (!report.is_success) {
-          throw new Error(`ERR! CinderBlock initialise failed with error ${report.error}`);
-        }
+      this.module
+        .then((module): any =>
+          module.LoadApp(data, [
+            ...Object.entries(globals)
+              .filter(([key]) => typeof key === "string")
+              .map(([key_1, value_2]) => ({
+                name: key_1 as string,
+                value: variables.parse(typeof value_2 === "function" ? value_2.bind(this) : value_2, result),
+              })),
+          ]),
+        )
+        .then((report) => {
+          if ("error" in report) {
+            throw new Error(`ERR! CinderBlock initialise failed with error ${report.error}`);
+          }
 
-        const globals_report = module.LoadGlobals([
-          ...Object.entries(globals)
-            .filter(([key]) => typeof key === "string")
-            .map(([key_1, value_2]) => ({
-              name: key_1 as string,
-              value: variables.parse(typeof value_2 === "function" ? value_2.bind(this) : value_2, result),
-            })),
-        ]);
-
-        if (!globals_report.is_success) {
-          throw new Error(`ERR! CinderBlock initialise failed with error ${globals_report.error}`);
-        }
-
-        return module;
-      })(),
+          return report as Sosso;
+        }),
       metadata,
       main,
     );
@@ -34,11 +32,11 @@ export class CinderBlockBinary {
     return result;
   }
 
-  readonly #module: Promise<MainModule>;
+  readonly #module: Promise<Sosso>;
   readonly #metadata: AppMetadata;
   readonly #main: Function | undefined;
 
-  private constructor(module: Promise<MainModule>, metadata: AppMetadata, main: Function | undefined) {
+  private constructor(module: Promise<Sosso>, metadata: AppMetadata, main: Function | undefined) {
     this.#module = module;
     this.#metadata = metadata;
     this.#main = main;
@@ -50,21 +48,8 @@ export class CinderBlockBinary {
     if (!target) {
       throw new Error(`Could not find name ${letName}`);
     }
-    
+
     const response = await module.Run(target, variables.parse(args, this) as any);
-    if (response.is_success) {
-      return variables.extract(response.data, this) as T;
-    }
-
-    const err = `ERR! CinderBlock run failed with error ${response.error}`;
-
-    throw new Error(err);
-  }
-
-  async callback<T = unknown>(func: bigint, args: Record<string, unknown>) {
-    const module = await this.#module;
-
-    const response = await module.Callback(func, variables.parse(args, this) as any);
     if (response.is_success) {
       return variables.extract(response.data, this) as T;
     }
