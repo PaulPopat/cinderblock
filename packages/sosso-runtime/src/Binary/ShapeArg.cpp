@@ -11,6 +11,7 @@ ShapeArg::ShapeArg(Binary* binary)
 ShapeArg::~ShapeArg()
 {
   delete this->name;
+  delete this->type;
 }
 
 const bool ShapeArg::matches(const Mem& subject) const

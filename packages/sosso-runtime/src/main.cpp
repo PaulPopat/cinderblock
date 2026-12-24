@@ -16,7 +16,8 @@ Storage::Frame globals;
 val LoadApp(std::string buf, CinderBlockFrame globals)
 {
   try {
-    return val(Sosso(buf, globals));
+    auto result = std::unique_ptr<Sosso>(new Sosso(buf, globals));
+    return val(std::move(result));
   } catch (CinderblockException err) {
     auto result = val::object();
     result.set("is_success", false);

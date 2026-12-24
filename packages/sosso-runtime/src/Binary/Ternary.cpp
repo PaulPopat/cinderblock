@@ -9,6 +9,13 @@ Ternary::Ternary(Binary* binary)
   this->negative = GetInstruction(binary);
 }
 
+Ternary::~Ternary()
+{
+  delete this->predicate;
+  delete this->positive;
+  delete this->negative;
+}
+
 Mem Ternary::resolve(const Closure& closure) const
 {
   if (this->predicate->resolve(closure).get_bool()) {

@@ -9,6 +9,13 @@ Tuple::Tuple(Binary* binary)
   });
 }
 
+Tuple::~Tuple()
+{
+  for (const auto& var : this->values) {
+    delete var.second;
+  }
+}
+
 Mem Tuple::resolve(const Closure& closure) const
 {
   auto parts = std::map<std::string, Mem>();

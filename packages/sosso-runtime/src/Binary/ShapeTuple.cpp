@@ -10,6 +10,13 @@ ShapeTuple::ShapeTuple(Binary* binary)
   });
 }
 
+ShapeTuple::~ShapeTuple()
+{
+  for (const auto& var : this->values) {
+    delete var.second;
+  }
+}
+
 const bool ShapeTuple::matches(const Mem& subject) const
 {
   auto struct_data = subject.get_struct();

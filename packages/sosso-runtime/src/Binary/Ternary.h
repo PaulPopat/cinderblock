@@ -8,6 +8,7 @@ class Ternary : public Instruction {
   public:
   const static char TypeName = 16;
   Ternary(Binary* binary);
+  ~Ternary();
   Mem resolve(const Closure& closure) const;
 
   private:

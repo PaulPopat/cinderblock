@@ -10,6 +10,13 @@ App::App(Binary* binary)
   });
 }
 
+App::~App()
+{
+  for (const auto& func : this->functions) {
+    delete func;
+  }
+}
+
 std::vector<const CreateFunc*> App::get_functions() const
 {
   return this->functions;

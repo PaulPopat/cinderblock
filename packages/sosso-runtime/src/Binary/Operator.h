@@ -27,6 +27,7 @@ class Operator : public Instruction {
   public:
   const static char TypeName = 14;
   Operator(Binary* binary);
+  ~Operator();
   Mem resolve(const Closure& closure) const;
 
   private:

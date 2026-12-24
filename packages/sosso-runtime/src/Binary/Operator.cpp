@@ -10,6 +10,12 @@ Operator::Operator(Binary* binary)
   this->right = GetInstruction(binary);
 }
 
+Operator::~Operator()
+{
+  delete this->left;
+  delete this->right;
+}
+
 Mem Operator::resolve(const Closure& closure) const
 {
   switch (this->type) {

@@ -15,6 +15,10 @@ CreateFunc::CreateFunc(Binary* binary)
 CreateFunc::~CreateFunc()
 {
   delete this->name;
+  for (const auto& var : this->vars) {
+    delete var;
+  }
+  delete this->returns;
 }
 
 std::string CreateFunc::get_name() const

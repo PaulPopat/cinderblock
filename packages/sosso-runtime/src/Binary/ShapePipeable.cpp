@@ -10,6 +10,14 @@ ShapePipeable::ShapePipeable(Binary* binary)
   this->returns = GetShape(binary);
 }
 
+ShapePipeable::~ShapePipeable()
+{
+  for (const auto& var : this->args) {
+    delete var;
+  }
+  delete this->returns;
+}
+
 const bool ShapePipeable::matches(const Mem& subject) const
 {
   return subject.is_pipeable();

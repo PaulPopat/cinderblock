@@ -9,6 +9,13 @@ LiteralArray::LiteralArray(Binary* binary)
   });
 }
 
+LiteralArray::~LiteralArray()
+{
+  for (const auto& var : this->values) {
+    delete var;
+  }
+}
+
 Mem LiteralArray::resolve(const Closure& closure) const
 {
   auto input = std::vector<Mem>();

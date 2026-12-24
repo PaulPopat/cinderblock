@@ -8,6 +8,12 @@ ArrayAdd::ArrayAdd(Binary* binary)
   this->right = GetInstruction(binary);
 }
 
+ArrayAdd::~ArrayAdd()
+{
+  delete this->left;
+  delete this->right;
+}
+
 Mem ArrayAdd::resolve(const Closure& closure) const
 {
   auto raw_right = this->right->resolve(closure);

@@ -10,6 +10,7 @@ class ShapeUnion : public Shape {
   public:
   const static char TypeName = 12;
   ShapeUnion(Binary* binary);
+  ~ShapeUnion();
 
   const bool matches(const Mem& subject) const;
 

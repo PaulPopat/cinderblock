@@ -10,6 +10,12 @@ Index::Index(Binary* binary)
   this->subject = GetInstruction(binary);
 }
 
+Index::~Index()
+{
+  delete this->index;
+  delete this->subject;
+}
+
 Mem Index::resolve(const Closure& closure) const
 {
   auto subject = this->subject->resolve(closure);

@@ -16,9 +16,10 @@ EMSCRIPTEN_DECLARE_VAL_TYPE(CinderBlockTuple);
 class Sosso {
   public:
   Sosso(std::string buf, CinderBlockFrame globals);
+  ~Sosso();
   CinderBlockVal Run(std::string name, CinderBlockTuple args);
 
   private:
   Binary::App* app;
-  Storage::Frame globals;
+  Storage::Frame* globals;
 };

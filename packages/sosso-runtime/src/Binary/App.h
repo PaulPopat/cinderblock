@@ -9,6 +9,7 @@ namespace Binary {
 class App {
   public:
   App(Binary* binary);
+  ~App();
 
   std::vector<const CreateFunc*> get_functions() const;
   const CreateFunc* find(std::string name) const;

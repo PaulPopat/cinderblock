@@ -8,6 +8,12 @@ Is::Is(Binary* binary)
   this->right = GetShape(binary);
 }
 
+Is::~Is()
+{
+  delete this->left;
+  delete this->right;
+}
+
 Mem Is::resolve(const Closure& closure) const
 {
   auto matches = this->right->matches(this->left->resolve(closure));

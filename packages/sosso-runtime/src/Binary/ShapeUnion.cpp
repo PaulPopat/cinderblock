@@ -8,6 +8,14 @@ ShapeUnion::ShapeUnion(Binary* binary)
     return GetShape(binary);
   });
 }
+
+ShapeUnion::~ShapeUnion()
+{
+  for (const auto& var : this->possible) {
+    delete var;
+  }
+}
+
 const bool ShapeUnion::matches(const Mem& subject) const
 {
   for (const auto& part : this->possible) {

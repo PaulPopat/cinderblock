@@ -10,6 +10,7 @@ class Tuple : public Instruction {
   public:
   const static char TypeName = 17;
   Tuple(Binary* binary);
+  ~Tuple();
 
   Mem resolve(const Closure& closure) const;
 

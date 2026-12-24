@@ -9,6 +9,7 @@ class ArrayAdd : public Instruction {
   public:
   const static char TypeName = 2;
   ArrayAdd(Binary* binary);
+  ~ArrayAdd();
   Mem resolve(const Closure& closure) const;
 
   private:

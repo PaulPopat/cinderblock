@@ -9,6 +9,7 @@ class LiteralArray : public Instruction {
   public:
   const static char TypeName = 4;
   LiteralArray(Binary* binary);
+  ~LiteralArray();
 
   Mem resolve(const Closure& closure) const;
 

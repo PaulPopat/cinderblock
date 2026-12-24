@@ -14,6 +14,7 @@ Access::Access(Binary* binary)
 Access::~Access()
 {
   delete this->key;
+  delete this->subject;
 }
 
 Mem Access::resolve(const Closure& closure) const

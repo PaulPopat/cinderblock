@@ -11,6 +11,7 @@ class ShapePipeable : public Shape {
   public:
   const static char TypeName = 8;
   ShapePipeable(Binary* binary);
+  ~ShapePipeable();
 
   const bool matches(const Mem& subject) const;
 

@@ -3,16 +3,27 @@
 #include "CinderblockException.h"
 
 Sosso::Sosso(std::string buf, CinderBlockFrame globals)
-  : globals(Storage::Frame::From(globals))
 {
   auto data = new Binary::Binary(buf.data());
   this->app = new Binary::App(data);
   delete data;
+
+  this->globals = new Frame();
+  for (const auto& pair : vecFromJSArray<val>(globals)) {
+    auto name = pair["name"].as<std::string>();
+    this->globals->add_variable(name, Mem::From(pair["value"]));
+  }
+}
+
+Sosso::~Sosso()
+{
+  delete this->app;
+  delete this->globals;
 }
 
 CinderBlockVal Sosso::Run(std::string name, CinderBlockTuple args)
 {
-  auto parent = Storage::Closure(&globals, std::vector<const Storage::Frame*>());
+  auto parent = Storage::Closure(globals, std::vector<const Storage::Frame*>());
 
   try {
     auto func = app->find(name);
