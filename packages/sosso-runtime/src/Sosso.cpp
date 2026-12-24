@@ -46,6 +46,8 @@ CinderBlockVal Sosso::Run(std::string name, CinderBlockTuple args)
 
     auto value = var.raw();
 
+    Mem::Cleanup();
+
     auto result = val::object();
     result.set("is_success", true);
     result.set("data", value);

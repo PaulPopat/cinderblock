@@ -122,8 +122,9 @@ Mem Mem::Empty()
 void Mem::Cleanup()
 {
   for (const auto& item : mem) {
-    if (item.second <= 0U) {
+    if (item.second == 0U) {
       delete item.first;
+      mem[item.first] = -1U;
     }
   }
 }
@@ -380,7 +381,7 @@ void Mem::initialise()
   }
 
   for (const auto& item : mem) {
-    if (item.first == this->var) {
+    if (item.first == this->var && item.second > 0U) {
       mem[this->var] = item.second + 1U;
       return;
     }

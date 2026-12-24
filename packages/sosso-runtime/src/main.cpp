@@ -10,9 +10,6 @@
 
 using namespace emscripten;
 
-Binary::App* app;
-Storage::Frame globals;
-
 val LoadApp(std::string buf, CinderBlockFrame globals)
 {
   try {
@@ -31,3 +28,4 @@ EMSCRIPTEN_BINDINGS(my_module)
 {
   function("LoadApp", &LoadApp);
 }
+
