@@ -58,6 +58,9 @@ Mem CreateFunc::exec(const Closure& c, const Mem& args) const
     }
   }
 
-  return this->returns->resolve(closure);
+  auto result = this->returns->resolve(closure);
+
+  // Mem::Cleanup();
+  return result;
 }
 }

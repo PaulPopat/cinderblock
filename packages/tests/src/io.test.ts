@@ -45,7 +45,7 @@ describe("input output", () => {
     assert.equal(result, 5);
   });
 
-  test.skip("exports a function", async () => {
+  test("exports a function", async () => {
     const code = new Inline(`
       let pipeable_let (input: int) = input + 3;
       export let test_let = pipeable_let;

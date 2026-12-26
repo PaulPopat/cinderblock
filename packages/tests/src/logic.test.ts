@@ -63,6 +63,18 @@ describe("logic", () => {
     assert.equal(result, "hello.world");
   });
 
+  test("memory leaks", async () => {
+    const code = new Inline(`
+      export let test_let (_s: string) = "hello" + "." + _s;
+    `);
+
+    const binary = code.binary();
+    for (let i = 0; i < 1000; i++) {
+      const result = await binary.run("test_let", { _s: "world" });
+      assert.equal(result, "hello.world");
+    }
+  });
+
   test("only parses the right of an && when needed", async () => {
     const code = new Inline(`
       struct Input value: bool;
