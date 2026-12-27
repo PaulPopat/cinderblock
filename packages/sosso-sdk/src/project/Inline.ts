@@ -1,5 +1,4 @@
 import { compileCinderblock, type BinaryData } from "@cinderblock-lang/legacy-compiler";
-import { CinderBlockBinary } from "@cinderblock-lang/sosso-runtime";
 
 export class Inline {
   readonly #data: BinaryData;
@@ -10,10 +9,5 @@ export class Inline {
 
   get types() {
     return this.#data.types;
-  }
-
-  binary(globals: Record<string, unknown> = {}) {
-    const { data, metadata } = this.#data;
-    return CinderBlockBinary.FromMemory(data, metadata, globals);
   }
 }

@@ -6,11 +6,6 @@ VariablePrimitiveBool::VariablePrimitiveBool(bool value)
   this->value = value;
 }
 
-VariablePrimitiveBool::VariablePrimitiveBool(val value)
-{
-  this->value = value.as<bool>();
-}
-
 bool VariablePrimitiveBool::is_bool() const
 {
   return true;
@@ -19,15 +14,6 @@ bool VariablePrimitiveBool::is_bool() const
 bool VariablePrimitiveBool::get_bool() const
 {
   return this->value;
-}
-
-val VariablePrimitiveBool::raw() const
-{
-  auto result = val::object();
-  result.set("type", 2);
-  result.set("data", val(this->value));
-
-  return result;
 }
 
 const Variable* VariablePrimitiveBool::operate_and(const Variable* right) const

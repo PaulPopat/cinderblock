@@ -7,20 +7,6 @@ VariablePrimitiveLong::VariablePrimitiveLong(long long value)
   this->value = value;
 }
 
-VariablePrimitiveLong::VariablePrimitiveLong(val value)
-{
-  this->value = value.as<long long>();
-}
-
-val VariablePrimitiveLong::raw() const
-{
-  auto result = val::object();
-  result.set("type", 8);
-  result.set("data", val(this->value));
-
-  return result;
-}
-
 bool VariablePrimitiveLong::is_long() const
 {
   return true;

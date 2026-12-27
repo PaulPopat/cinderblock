@@ -7,9 +7,7 @@ class VariablePrimitiveLong : public Variable {
   public:
   const static char TypeName = 8;
   VariablePrimitiveLong(long long value);
-  VariablePrimitiveLong(val value);
 
-  val raw() const;
   bool is_long() const;
 
   char get_char() const;

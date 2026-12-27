@@ -6,18 +6,6 @@
   "description": "The runner for the CinderBlock programming language",
   "author": "Paul Popat",
   "devDependencies": {},
-  "imports": {
-    "#variable": "./src/variable/index.ts",
-    "#project": "./src/project/index.ts",
-    "#app": "./src/index.ts",
-    "#build": "./build/CinderBlockRunner.js"
-  },
-  "exports": {
-    ".": "./src/index.ts",
-    "./web": "./src/web.ts",
-    "./wasm": "./build/CinderBlockRunner.wasm",
-    "./wasm-map": "./build/CinderBlockRunner.wasm.map"
-  },
   "prettier": {
     "printWidth": 150
   },
@@ -25,6 +13,6 @@
     "access": "public"
   },
   "bin": {
-    "cbrun": "./bin/runner.ts"
+    "cbrun": "./build/CinderBlockRunner"
   }
 }

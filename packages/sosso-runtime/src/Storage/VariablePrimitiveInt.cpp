@@ -7,20 +7,6 @@ VariablePrimitiveInt::VariablePrimitiveInt(int value)
   this->value = value;
 }
 
-VariablePrimitiveInt::VariablePrimitiveInt(val value)
-{
-  this->value = value.as<int>();
-}
-
-val VariablePrimitiveInt::raw() const
-{
-  auto result = val::object();
-  result.set("type", 4);
-  result.set("data", val(this->value));
-
-  return result;
-}
-
 bool VariablePrimitiveInt::is_int() const
 {
   return true;

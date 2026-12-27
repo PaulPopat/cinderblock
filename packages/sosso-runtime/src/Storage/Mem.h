@@ -1,9 +1,6 @@
 #pragma once
 
 #include "Variable.h"
-#include <emscripten/val.h>
-
-using namespace emscripten;
 
 namespace Storage {
 class Mem {
@@ -19,17 +16,16 @@ class Mem {
   static Mem FromArray(std::vector<Mem> val);
   static Mem FromTuple(std::map<std::string, Mem> val);
   static Mem FromPipeable(std::function<Mem(const Mem&)> val, bool no_args);
-  static Mem From(const val& value);
   static Mem Null();
   static Mem Empty();
+
   static void Cleanup();
+  static bool IsDone();
 
   Mem();
   Mem(const Variable* var);
   Mem(const Mem& mem);
   ~Mem();
-
-  val raw() const;
 
   bool is_array() const;
   bool is_pipeable() const;

@@ -8,10 +8,8 @@ class VariablePrimitiveString : public Variable {
   public:
   const static char TypeName = 6;
   VariablePrimitiveString(char* value);
-  VariablePrimitiveString(val value);
   ~VariablePrimitiveString();
 
-  val raw() const;
   bool is_string() const;
 
   std::string get_string() const;

@@ -7,25 +7,9 @@ VariablePrimitiveNull::VariablePrimitiveNull()
 {
 }
 
-VariablePrimitiveNull::VariablePrimitiveNull(val value)
-{
-  if (!value.isNull()) {
-    throw CinderblockException("Null expected");
-  }
-}
-
 bool VariablePrimitiveNull::is_null() const
 {
   return true;
-}
-
-val VariablePrimitiveNull::raw() const
-{
-  auto result = val::object();
-  result.set("type", 5);
-  result.set("data", val::null());
-
-  return result;
 }
 
 const Variable* VariablePrimitiveNull::operate_equals(const Variable* right) const

@@ -9,25 +9,9 @@ VariablePrimitiveString::VariablePrimitiveString(char* value)
   this->value = value;
 }
 
-VariablePrimitiveString::VariablePrimitiveString(val value)
-{
-  auto val = value.as<std::string>();
-  this->value = new char[val.size() + 1]();
-  std::strcpy(this->value, val.c_str());
-}
-
 VariablePrimitiveString::~VariablePrimitiveString()
 {
   delete this->value;
-}
-
-val VariablePrimitiveString::raw() const
-{
-  auto result = val::object();
-  result.set("type", 6);
-  result.set("data", val(this->get_string()));
-
-  return result;
 }
 
 bool VariablePrimitiveString::is_string() const

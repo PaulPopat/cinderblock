@@ -7,9 +7,7 @@ class VariablePrimitiveFloat : public Variable {
   public:
   const static char TypeName = 3;
   VariablePrimitiveFloat(float value);
-  VariablePrimitiveFloat(val value);
 
-  val raw() const;
   bool is_float() const;
 
   char get_char() const;

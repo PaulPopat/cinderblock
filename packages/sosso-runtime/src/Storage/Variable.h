@@ -1,17 +1,13 @@
 #pragma once
 
-#include <emscripten/val.h>
 #include <functional>
 #include <map>
 #include <vector>
-
-using namespace emscripten;
 
 namespace Storage {
 class Variable {
   public:
   virtual ~Variable() { }
-  virtual val raw() const;
 
   virtual bool is_array() const;
   virtual bool is_pipeable() const;

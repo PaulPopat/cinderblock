@@ -35,38 +35,3 @@ target_include_directories(
   PUBLIC
   "src"
 )
-
-if(EMSCRIPTEN)
-  set_target_properties(CinderBlockRunner PROPERTIES
-    OUTPUT_NAME "CinderBlockRunner"
-    SUFFIX ".js"
-  )
-  
-  target_compile_options(CinderBlockRunner PRIVATE
-    "SHELL:-g"
-    "SHELL:-gsource-map"
-    "SHELL:-fwasm-exceptions"
-  )
-  
-  target_link_options(CinderBlockRunner PRIVATE
-    "SHELL:-g"
-    "SHELL:-gsource-map"
-    "SHELL:-s WASM=1"
-    "SHELL:-l embind"
-    "SHELL:-s ALLOW_MEMORY_GROWTH=1"
-    "SHELL:-s MODULARIZE=1"
-    "SHELL:-s EXPORT_ES6=1"
-    "SHELL:-s STACK_SIZE=262144"
-    "SHELL:-s JSPI=1"
-    "SHELL:-s JSPI_EXPORTS=Run"
-    "SHELL:-fwasm-exceptions"
-    "SHELL:-s ASSERTIONS=1"
-    "SHELL:--bind"
-    "SHELL:--emit-tsd CinderBlockRunner.d.ts"
-  )
-  target_include_directories(
-    CinderBlockRunner
-    PRIVATE
-    "$ENV{EMSDK_DIR}/upstream/emscripten/system/include"
-  )
-endif()

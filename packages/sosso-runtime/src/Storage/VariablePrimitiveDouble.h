@@ -7,9 +7,6 @@ class VariablePrimitiveDouble : public Variable {
   public:
   const static char TypeName = 9;
   VariablePrimitiveDouble(double value);
-  VariablePrimitiveDouble(val value);
-
-  val raw() const;
   bool is_double() const;
 
   char get_char() const;

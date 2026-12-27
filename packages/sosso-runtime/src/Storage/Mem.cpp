@@ -78,37 +78,6 @@ Mem Mem::FromPipeable(std::function<Mem(const Mem&)> val, bool no_args)
   ));
 }
 
-Mem Mem::From(const val& value)
-{
-  auto type_name = value["type"].as<char>();
-  auto data = value["data"];
-  switch (type_name) {
-  case VariableArray::TypeName:
-    return Mem(new VariableArray(data));
-  case VariablePipeable::TypeName:
-    return Mem(new VariablePipeable(data));
-  case VariablePrimitiveBool::TypeName:
-    return Mem(new VariablePrimitiveBool(data));
-  case VariablePrimitiveChar::TypeName:
-    return Mem(new VariablePrimitiveChar(data));
-  case VariablePrimitiveDouble::TypeName:
-    return Mem(new VariablePrimitiveDouble(data));
-  case VariablePrimitiveFloat::TypeName:
-    return Mem(new VariablePrimitiveFloat(data));
-  case VariablePrimitiveInt::TypeName:
-    return Mem(new VariablePrimitiveInt(data));
-  case VariablePrimitiveLong::TypeName:
-    return Mem(new VariablePrimitiveLong(data));
-  case VariablePrimitiveNull::TypeName:
-    return Mem(new VariablePrimitiveNull(data));
-  case VariablePrimitiveString::TypeName:
-    return Mem(new VariablePrimitiveString(data));
-  case VariableTuple::TypeName:
-    return Mem(new VariableTuple(data));
-  default:
-    throw CinderblockException("Unknown data type");
-  }
-}
 Mem Mem::Null()
 {
   return Mem(new VariablePrimitiveNull());
@@ -127,6 +96,17 @@ void Mem::Cleanup()
       mem[item.first] = -1U;
     }
   }
+}
+
+bool Mem::IsDone()
+{
+  for (const auto& item : mem) {
+    if (item.second > 0U) {
+      return false;
+    }
+  }
+
+  return true;
 }
 
 Mem::Mem()
@@ -152,11 +132,6 @@ Mem::~Mem()
       mem[this->var] = item.second - 1U;
     }
   }
-}
-
-val Mem::raw() const
-{
-  return this->var->raw();
 }
 
 bool Mem::is_null() const

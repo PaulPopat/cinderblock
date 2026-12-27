@@ -7,9 +7,7 @@ class VariablePrimitiveInt : public Variable {
   public:
   const static char TypeName = 4;
   VariablePrimitiveInt(int value);
-  VariablePrimitiveInt(val value);
 
-  val raw() const;
   bool is_int() const;
 
   char get_char() const;

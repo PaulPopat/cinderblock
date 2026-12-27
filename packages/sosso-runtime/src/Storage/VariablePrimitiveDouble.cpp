@@ -7,20 +7,6 @@ VariablePrimitiveDouble::VariablePrimitiveDouble(double value)
   this->value = value;
 }
 
-VariablePrimitiveDouble::VariablePrimitiveDouble(val value)
-{
-  this->value = value.as<double>();
-}
-
-val VariablePrimitiveDouble::raw() const
-{
-  auto result = val::object();
-  result.set("type", 9);
-  result.set("data", val(this->value));
-
-  return result;
-}
-
 bool VariablePrimitiveDouble::is_double() const
 {
   return true;

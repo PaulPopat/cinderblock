@@ -17,12 +17,7 @@ tasks:
     cmd: docker run --rm -v {{.TASKFILE_DIR}}:{{.TASKFILE_DIR}} -u $(id -u):$(id -g) -w {{.DIR}} emscripten/emsdk {{.ARGS}}
 
   compile:
-    - task: emsdk
-      vars:
-        ARGS: emcmake cmake . -B build
-        DIR: '{{.TASKFILE_DIR}}'
-    - task: emsdk
-      vars:
-        ARGS: emmake make
-        DIR: '{{.TASKFILE_DIR}}/build'
-    - wasm2wat {{.TASKFILE_DIR}}/build/CinderBlockRunner.wasm -o {{.TASKFILE_DIR}}/build/CinderBlockRunner.wat
+    dir: "{{.TASKFILE_DIR}}"
+    cmds:
+      - cmake -B build
+      - cmake --build build

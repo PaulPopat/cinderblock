@@ -3,17 +3,6 @@
 #include <string>
 
 namespace Storage {
-Frame Frame::From(val data)
-{
-  auto result = Frame();
-  for (const auto& pair : vecFromJSArray<val>(data)) {
-    auto name = pair["name"].as<std::string>();
-    result.add_variable(name, Mem::From(pair["value"]));
-  }
-
-  return result;
-}
-
 Frame::Frame()
 {
 }
@@ -42,14 +31,4 @@ void Frame::merge(const Frame& input)
   }
 }
 
-val Frame::raw() const
-{
-  auto result = val::object();
-
-  for (const auto& part : this->data) {
-    result.set(part.first, part.second.raw());
-  }
-
-  return result;
-}
 }

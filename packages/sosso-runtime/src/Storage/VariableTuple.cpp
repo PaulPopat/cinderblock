@@ -14,13 +14,6 @@ VariableTuple::VariableTuple(std::map<std::string, Mem> value)
   this->value = value;
 }
 
-VariableTuple::VariableTuple(val value)
-{
-  for (const auto& pair : vecFromJSArray<val>(value)) {
-    this->value[pair["name"].as<std::string>()] = Mem::From(pair["value"]);
-  }
-}
-
 const Variable* VariableTuple::merge(const Variable* input) const
 {
   auto data = std::map<std::string, Mem>();
@@ -33,24 +26,6 @@ const Variable* VariableTuple::merge(const Variable* input) const
   }
 
   return new VariableTuple(data);
-}
-
-val VariableTuple::raw() const
-{
-  auto vec = std::vector<val>();
-
-  for (const auto& part : this->value) {
-    auto input = val::object();
-    input.set("name", part.first);
-    input.set("value", part.second.raw());
-    vec.push_back(input);
-  }
-
-  auto result = val::object();
-  result.set("type", 10);
-  result.set("data", val::array(vec));
-
-  return result;
 }
 
 bool VariableTuple::is_tuple() const

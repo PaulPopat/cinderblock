@@ -7,20 +7,6 @@ VariablePrimitiveFloat::VariablePrimitiveFloat(float value)
   this->value = value;
 }
 
-VariablePrimitiveFloat::VariablePrimitiveFloat(val value)
-{
-  this->value = value.as<float>();
-}
-
-val VariablePrimitiveFloat::raw() const
-{
-  auto result = val::object();
-  result.set("type", 3);
-  result.set("data", val(this->value));
-
-  return result;
-}
-
 bool VariablePrimitiveFloat::is_float() const
 {
   return true;

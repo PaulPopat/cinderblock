@@ -10,9 +10,7 @@ class VariableTuple : public Variable {
   const static char TypeName = 10;
   VariableTuple();
   VariableTuple(std::map<std::string, Mem> value);
-  VariableTuple(val value);
 
-  val raw() const;
   bool is_tuple() const;
 
   std::map<std::string, const Variable*> get_struct() const;

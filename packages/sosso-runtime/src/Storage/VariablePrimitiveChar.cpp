@@ -7,20 +7,6 @@ VariablePrimitiveChar::VariablePrimitiveChar(char value)
   this->value = value;
 }
 
-VariablePrimitiveChar::VariablePrimitiveChar(val value)
-{
-  this->value = value.as<char>();
-}
-
-val VariablePrimitiveChar::raw() const
-{
-  auto result = val::object();
-  result.set("type", 7);
-  result.set("data", val(this->value));
-
-  return result;
-}
-
 bool VariablePrimitiveChar::is_char() const
 {
   return true;

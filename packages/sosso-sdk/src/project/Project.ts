@@ -4,6 +4,7 @@ import esbuild from "esbuild";
 import crypto from "node:crypto";
 import { loadConfig, type CinderblockConfig } from "./loadConfig.ts";
 import { compileCinderblock, type BinaryData } from "@cinderblock-lang/legacy-compiler";
+import { serialiseMetadata } from "./serialiseMetadata.ts";
 
 export class Project {
   readonly #data: BinaryData;
@@ -33,64 +34,7 @@ export class Project {
     } catch {}
 
     const { data, metadata } = this.#data;
-    fs.writeFileSync(path.resolve(this.#outdir, "app.block"), data);
-
-    try {
-      fs.rmSync(path.resolve(this.#outdir, "imports"), { recursive: true });
-    } catch {}
-
-    const imports: Array<string> = [];
-
-    for (const root of this.#roots) {
-      for (const file of fs.readdirSync(root, { recursive: true, encoding: "utf8" })) {
-        if (!file.endsWith(".cb.ts")) continue;
-        const filePath = path.resolve(root, file);
-
-        const id = crypto.randomUUID();
-        await esbuild.build({
-          ...this.#config.esbuild_opts,
-          entryPoints: [filePath],
-          outfile: path.resolve(this.#outdir, "imports", [id, "js"].join(".")),
-          format: "esm",
-          bundle: true,
-          // minify: true,
-          platform: "node",
-        });
-
-        imports.push(["imports", [id, "js"].join(".")].join("/"));
-      }
-    }
-
-    if (this.#config.main) {
-      await esbuild.build({
-        ...this.#config.esbuild_opts,
-        entryPoints: [import.meta.resolve(this.#config.main, this.#root).replace("file://", "")],
-        outfile: path.resolve(this.#outdir, "main.js"),
-        format: "esm",
-        bundle: true,
-        // minify: true,
-        platform: "node",
-      });
-    }
-
-    fs.writeFileSync(
-      path.resolve(this.#outdir, "metadata.json"),
-      JSON.stringify({
-        ...metadata,
-        imports,
-        main: this.#config.main ? "main.js" : undefined,
-      }),
-    );
-
-    fs.copyFileSync(
-      import.meta.resolve("@cinderblock-lang/sosso-runtime/wasm").replace("file://", ""),
-      path.resolve(this.#outdir, "CinderBlockRunner.wasm"),
-    );
-
-    fs.copyFileSync(
-      import.meta.resolve("@cinderblock-lang/sosso-runtime/wasm-map").replace("file://", ""),
-      path.resolve(this.#outdir, "CinderBlockRunner.wasm.map"),
-    );
+    fs.writeFileSync(path.resolve(this.#outdir, "app.block"), Buffer.concat([serialiseMetadata(metadata), data]));
   }
 
   get root() {

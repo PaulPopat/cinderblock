@@ -2,11 +2,6 @@
 #include "CinderblockException.h"
 
 namespace Storage {
-val Variable::raw() const
-{
-  return val::null();
-}
-
 bool Variable::is_null() const
 {
   return false;

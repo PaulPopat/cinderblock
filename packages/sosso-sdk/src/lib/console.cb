@@ -1,0 +1,1 @@
+extern console_log(_s: string): null;
