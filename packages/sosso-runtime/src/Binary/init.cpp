@@ -24,6 +24,7 @@
 #include "ShapeDouble.h"
 #include "ShapeFloat.h"
 #include "ShapeInt.h"
+#include "ShapeLiteralString.h"
 #include "ShapeLong.h"
 #include "ShapeNull.h"
 #include "ShapePipeable.h"
@@ -114,6 +115,8 @@ const Shape* GetShape(Binary* binary)
     return new ShapeUnion(binary);
   case ShapeUnknown::TypeName:
     return new ShapeUnknown(binary);
+  case ShapeLiteralString::TypeName:
+    return new ShapeLiteralString(binary);
   default:
     throw CinderblockException("Invalid shape. Check compiler version vs runner version.");
   }

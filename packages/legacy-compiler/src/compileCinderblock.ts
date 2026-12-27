@@ -23,7 +23,7 @@ export function compileCinderblock(data: Array<[string, string]>): BinaryData {
   const exported = app.public;
 
   return {
-    data: serialiseApp(exported.map((e) => e.linked(undefined, LinkerContext.Empty(app, e.name))).map(([, e]) => e.func)),
+    data: serialiseApp(exported.map((e) => e.linked(undefined, LinkerContext.Empty(app, e.name, e.unsafe))).map(([, e]) => e.func)),
     metadata: {
       funcs: Object.fromEntries(
         exported

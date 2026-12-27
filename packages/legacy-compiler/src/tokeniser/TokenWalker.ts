@@ -80,6 +80,34 @@ export class TokenWalker<TContext extends Record<never, never> = Record<never, n
     return new TokenWalker(this.#data, this.#tokens, [...this.#types, new TokenType(this.range, undefined, typeName)], this.#index + 1, this.#namer);
   }
 
+  flag<TKey extends string>(expected: Array<string> | string, name: TKey, typeName: TokenTypeName) {
+    if (typeof expected === "string") expected = [expected];
+
+    if (!expected.includes(this.data)) {
+      return new TokenWalker(
+        {
+          ...this.#data,
+          [name]: false,
+        } as TContext & { [key in TKey]: boolean },
+        this.#tokens,
+        this.#types,
+        this.#index,
+        this.#namer,
+      );
+    }
+
+    return new TokenWalker(
+      {
+        ...this.#data,
+        [name]: true,
+      } as TContext & { [key in TKey]: boolean },
+      this.#tokens,
+      [...this.#types, new TokenType(this.range, undefined, typeName)],
+      this.#index + 1,
+      this.#namer,
+    );
+  }
+
   extract<TKey extends string, TResult extends Entry>(name: TKey, extractor: (walker: TokenWalker, soFar: TContext) => TResult) {
     type NewContext = TContext & {
       [key in TKey]: TResult;

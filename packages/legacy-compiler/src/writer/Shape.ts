@@ -12,6 +12,7 @@ import type { ShapeString } from "./ShapeString.ts";
 import type { ShapeTuple } from "./ShapeTuple.ts";
 import type { ShapeUnion } from "./ShapeUnion.ts";
 import type { ShapeUnknown } from "./ShapeUnknown.ts";
+import type { ShapeLiteralString } from "./ShapeLiteralString.ts";
 
 export type Shape =
   | ShapeArray
@@ -27,4 +28,5 @@ export type Shape =
   | ShapeTuple
   | ShapeUnknown
   | ShapeUnion
-  | ShapeArg;
+  | ShapeArg
+  | ShapeLiteralString;

@@ -48,28 +48,28 @@ export const variables = Parsers.Empty
   .with(
     0,
     (input): input is Array<unknown> => typeof input === "object" && Array.isArray(input),
-    (input, app): any => input.map((i) => variables.parse(i, app)),
-    (input: Array<any>, app): any => input.map((i) => variables.extract(i, app)),
+    (input): any => input.map((i) => variables.parse(i)),
+    (input: Array<any>): any => input.map((i) => variables.extract(i)),
   )
   // tuple
   .with(
     10,
     (input): input is Object => typeof input === "object",
-    (input, app): any => Object.entries(input).map(([name, value]) => ({ name, value: variables.parse(value, app) })),
-    (input: any, app): any => Object.fromEntries(input.map((d: any) => [d.name, variables.extract(d.value, app)])),
+    (input): any => Object.entries(input).map(([name, value]) => ({ name, value: variables.parse(value) })),
+    (input: any): any => Object.fromEntries(input.map((d: any) => [d.name, variables.extract(d.value)])),
   )
   // pipaeble
   .with(
     1,
     (input): input is Function => typeof input === "function",
-    (input, app): any =>
+    (input): any =>
       async (args: any) =>
-        variables.parse(await input(variables.extract(args, app)), app),
-    (input: PipeableResult, app): any =>
+        variables.parse(await input(variables.extract(args))),
+    (input: PipeableResult): any =>
       async (args: Record<string, unknown>) => {
-        const response = await input.invoke(variables.parse(args, app));
+        const response = await input.invoke(variables.parse(args));
         if (response.is_success) {
-          return variables.extract(response.data, app);
+          return variables.extract(response.data);
         }
 
         throw new Error(`ERR! CinderBlock run failed with error ${response.error}`);

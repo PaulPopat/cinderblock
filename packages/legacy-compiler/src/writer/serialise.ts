@@ -159,6 +159,8 @@ function serialiseShape(data: Shape): Buffer {
       return Buffer.from(new Uint8Array([11]));
     case "union":
       return Buffer.concat([new Uint8Array([12]), makeArray(data.args, (value) => serialiseShape(value))]);
+    case "literal-string":
+      return Buffer.concat([new Uint8Array([13]), makeString(data.value)]);
     case "arg":
       return Buffer.concat([makeString(data.name), serialiseShape(data.value)]);
   }
@@ -201,6 +203,12 @@ function serialise(data: Instruction): Buffer {
 
 export function serialiseApp(data: Array<CreateFunc>): Buffer {
   return makeArray(data, (func) =>
-    Buffer.concat([makeString(func.name), new Uint8Array([func.no_args ? 1 : 0]), serialiseApp(func.vars), serialise(func.returns)]),
+    Buffer.concat([
+      makeString(func.name),
+      new Uint8Array([func.no_args ? 1 : 0]),
+      serialiseApp(func.vars),
+      makeArray(func.sides, (side) => serialise(side)),
+      serialise(func.returns),
+    ]),
   );
 }

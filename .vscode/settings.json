@@ -7,20 +7,17 @@
     "**/.hg": true,
     "**/.DS_Store": true,
     "**/Thumbs.db": true,
-    // ".vscode": true,
+    ".vscode": true,
     "node_modules": true
   },
-  "search.exclude": {
-    "out": true, // set this to false to include "out" folder in search results
-    "dist": true // set this to false to include "dist" folder in search results
-  },
-  // Turn off tsc task auto detection since we have the necessary tasks as npm scripts
-  "js/ts.tsc.autoDetect": "off",
+  "js/ts.experimental.useTsgo": true,
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "js/ts.tsdk.path": "./node_modules/typescript",
   "nodejs-testing.extensions": [
     {
       "extensions": ["mjs", "cjs", "js", "ts"],
       "parameters": []
     }
   ],
-  "cmake.sourceDirectory": "/Users/paul/Dev/cinderblock/packages/sosso-runtime"
+  "cmake.sourceDirectory": "${workspaceFolder}/packages/sosso-runtime"
 }

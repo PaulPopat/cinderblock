@@ -99,7 +99,7 @@ export class ExpressionLet extends Expression {
       .finishSearchable(
         this.#internalName,
         ({ args, returns, children }, c) =>
-          new LinkedExpressionLet(this.range, this.#internalName, args, returns, children, () => this.#contents.linked(undefined, c)[1]),
+          new LinkedExpressionLet(this.range, this.#internalName, args, returns, [], children, () => this.#contents.linked(undefined, c)[1]),
       );
   }
 }

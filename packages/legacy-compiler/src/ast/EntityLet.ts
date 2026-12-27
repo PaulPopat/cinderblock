@@ -11,18 +11,17 @@ import { LinkedExpression } from "#linked/LinkedExpression";
 import { LinkerError } from "./LinkerError.ts";
 import { LinkedTypeTuple } from "#linked/LinkedTypeTuple";
 import { LinkedExpressionLet } from "#linked/LinkedExpressionLet";
+import { EntitySide } from "./EntitySide.ts";
 
 export class EntityLet extends Entity {
   static {
     Entity.RegisterEntity({
       priority: 100,
-      match: /^(let|export)$/gm,
+      match: /^(let|export|unsafe)$/gm,
       factory: (walker, namespace) => {
-        const [{ name, args, returns, contents, tags, entities, internalName }, done] = walker
-          .if(
-            (s) => s.data === "export",
-            (s) => s.expect("export", TokenTypeName.KeyWord),
-          )
+        const [{ name, args, returns, contents, tags, entities, internalName, exported, unsafe }, done] = walker
+          .flag("export", "exported", TokenTypeName.KeyWord)
+          .flag("unsafe", "unsafe", TokenTypeName.KeyWord)
           .expect("let", TokenTypeName.KeyWord)
           .internal("internalName")
           .if(
@@ -71,7 +70,8 @@ export class EntityLet extends Entity {
           name ?? internalName,
           namespace,
           entities,
-          walker.data === "export",
+          exported,
+          unsafe,
           tags ?? [],
           args ?? [],
           returns,
@@ -86,6 +86,7 @@ export class EntityLet extends Entity {
   readonly #namespace: string;
   readonly #entities: Array<Entity>;
   readonly #exported: boolean;
+  readonly #unsafe: boolean;
   readonly #tags: Array<EntryTag>;
   readonly #args: Array<EntityArg>;
   readonly #returns: Type | undefined;
@@ -98,6 +99,7 @@ export class EntityLet extends Entity {
     namespace: string,
     entities: Array<Entity>,
     exported: boolean,
+    unsafe: boolean,
     tags: Array<EntryTag>,
     args: Array<EntityArg>,
     returns: Type | undefined,
@@ -109,6 +111,7 @@ export class EntityLet extends Entity {
     this.#namespace = namespace;
     this.#entities = entities;
     this.#exported = exported;
+    this.#unsafe = unsafe;
     this.#tags = tags;
     this.#args = args;
     this.#returns = returns;
@@ -118,6 +121,10 @@ export class EntityLet extends Entity {
 
   get name(): string {
     return this.#name;
+  }
+
+  get unsafe() {
+    return this.#unsafe;
   }
 
   get fullname(): string {
@@ -159,8 +166,14 @@ export class EntityLet extends Entity {
     }
 
     return ctx
+      .safetyState(this.#unsafe ? "unsafe" : "safe", input?.range ?? this.range)
       .mapWith(this.#args, "args", (c, i) =>
         i.linked(inputType instanceof LinkedTypeTuple ? inputType.args.find((a) => a.name === i.name) : undefined, c),
+      )
+      .mapWith(
+        this.#entities.filter((e) => e instanceof EntitySide),
+        "sides",
+        (c, e) => e.linked(undefined, c),
       )
       .mapWith(
         this.#entities.filter((e) => e instanceof EntityLet),
@@ -170,12 +183,13 @@ export class EntityLet extends Entity {
       .with("returns", (c, {}) => this.#returns?.linked(undefined, c) ?? [c, this.#contents.linked(undefined, c)[1].resolution])
       .finishSearchable(
         this.name,
-        ({ args, returns, children }, c) =>
+        ({ args, returns, sides, children }, c) =>
           new LinkedExpressionLet(
             this.range,
             this.#internalName,
             args,
             returns,
+            sides,
             children,
             (self) =>
               this.#contents.linked(

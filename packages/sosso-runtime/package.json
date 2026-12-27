@@ -15,8 +15,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./web": "./src/web.ts",
-    "./wasm": "./CinderBlockRunner.wasm",
-    "./wasm-map": "./CinderBlockRunner.wasm.map"
+    "./wasm": "./build/CinderBlockRunner.wasm",
+    "./wasm-map": "./build/CinderBlockRunner.wasm.map"
   },
   "prettier": {
     "printWidth": 150

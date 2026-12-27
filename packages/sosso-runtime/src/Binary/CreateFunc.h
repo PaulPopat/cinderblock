@@ -20,6 +20,7 @@ class CreateFunc {
   private:
   char* name;
   bool no_args;
+  std::vector<const Instruction*> sides;
   std::vector<const CreateFunc*> vars;
   const Instruction* returns;
 };

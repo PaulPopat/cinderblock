@@ -9,6 +9,9 @@ CreateFunc::CreateFunc(Binary* binary)
   this->vars = binary->read_array<const CreateFunc*>([](Binary* binary) {
     return new CreateFunc(binary);
   });
+  this->sides = binary->read_array<const Instruction*>([](Binary* binary) {
+    return GetInstruction(binary);
+  });
   this->returns = GetInstruction(binary);
 }
 
@@ -56,6 +59,10 @@ Mem CreateFunc::exec(const Closure& c, const Mem& args) const
         )
       );
     }
+  }
+
+  for (const auto &side : this->sides) {
+    side->resolve(closure);
   }
 
   auto result = this->returns->resolve(closure);

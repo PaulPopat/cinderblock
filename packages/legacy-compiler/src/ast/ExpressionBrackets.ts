@@ -7,7 +7,7 @@ import type { LinkerContext } from "./LinkerContext.ts";
 export class ExpressionBrackets extends Expression {
   static {
     Expression.RegisterExpression({
-      priority: 100,
+      priority: 50,
       match: /^\($/gm,
       factory: (walker, namespace, lookFor, existing) => {
         const [{ subject }, done] = walker

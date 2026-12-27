@@ -9,6 +9,25 @@ describe("syntax", () => {
     assert.equal(result, "hello");
   });
 
+  test("side effects", async () => {
+    const code = new Inline(`
+      extern count(_s: int): int;
+      unsafe let has_side_effect = 
+          side 2i --> count;
+        "hello";
+      export unsafe let test_let = has_side_effect;
+    `);
+    let count = 0;
+    const result = await code
+      .binary({
+        count: (props: { _s: number }) => {
+          count += props._s;
+        },
+      })
+      .run("test_let", {});
+    assert.equal(result, "hello");
+  });
+
   test("embedded xml", async () => {
     const code = new Inline(`
       let mytag = "test-tag";
@@ -499,6 +518,21 @@ describe("syntax", () => {
     `);
     const result = await code.binary().run("test_let", { arg: { value: "hello world" } });
     assert.equal(result, "hello world");
+  });
+
+  test("string literal pattern match", async () => {
+    const code = new Inline(`
+      struct test
+        value: string
+      ;
+
+      export let test_let (arg: unknown) = arg |
+        let (_s: "hello") = _s + " test",
+        let (_s: "world") = _s
+      ;
+    `);
+    const result = await code.binary().run("test_let", { arg: "hello" });
+    assert.equal(result, "hello test");
   });
 
   test("array index", async () => {

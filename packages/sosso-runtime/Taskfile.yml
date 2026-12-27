@@ -25,3 +25,4 @@ tasks:
       vars:
         ARGS: emmake make
         DIR: '{{.TASKFILE_DIR}}/build'
+    - wasm2wat {{.TASKFILE_DIR}}/build/CinderBlockRunner.wasm -o {{.TASKFILE_DIR}}/build/CinderBlockRunner.wat
