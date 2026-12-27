@@ -48,7 +48,10 @@ export class EntityExternal extends Entity {
       throw new LinkerError("Invalid input", left.range);
     }
 
-    return ctx.with("type", (c) => this.#type.linked(left?.resolution, c)).finish(({ type }) => new LinkedExternal(this.range, this.#name, type));
+    return ctx
+      .safetyState("unsafe", this.range)
+      .with("type", (c) => this.#type.linked(left?.resolution, c))
+      .finish(({ type }) => new LinkedExternal(this.range, this.#name, type));
   }
 
   search(name: string): Array<Entity> {
