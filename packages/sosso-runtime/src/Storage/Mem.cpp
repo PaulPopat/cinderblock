@@ -90,11 +90,17 @@ Mem Mem::Empty()
 
 void Mem::Cleanup()
 {
+  auto erase = std::vector<const Variable*>();
   for (const auto& item : mem) {
     if (item.second == 0U) {
       delete item.first;
-      mem[item.first] = -1U;
+      mem[item.first] = 0U;
+      erase.push_back(item.first);
     }
+  }
+
+  for (const auto& item : erase) {
+    mem.erase(item);
   }
 }
 
@@ -129,7 +135,11 @@ Mem::~Mem()
 
   for (const auto& item : mem) {
     if (item.first == this->var) {
-      mem[this->var] = item.second - 1U;
+      if (item.second > 0U) {
+        mem[this->var] = item.second - 1U;
+      }
+
+      return;
     }
   }
 }

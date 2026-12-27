@@ -1,6 +1,7 @@
 version: "3"
 
 includes:
+  example-app: ./packages/example-app/Taskfile.yml
   legacy-compiler: ./packages/legacy-compiler/Taskfile.yml
   sosso-runtime: ./packages/sosso-runtime/Taskfile.yml
   sosso-sdk: ./packages/sosso-sdk/Taskfile.yml

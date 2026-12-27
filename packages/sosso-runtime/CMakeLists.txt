@@ -35,3 +35,5 @@ target_include_directories(
   PUBLIC
   "src"
 )
+
+set(CMAKE_BUILD_TYPE Debug)

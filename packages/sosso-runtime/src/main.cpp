@@ -20,7 +20,7 @@ int main(int argc, char* argv[])
   }
 
   auto subject = argv[1];
-  std::cout << "Running func " << subject;
+  std::cout << "Running func " << subject << "\n";
 
   auto data = Loader::load_file(".cinder/app.block");
   auto binary = new Binary::Binary(data);
@@ -30,11 +30,17 @@ int main(int argc, char* argv[])
   delete binary;
 
   auto func = metadata->find_func(argv[1]);
-  auto result = sosso->Run(func->get_id(), Mem::Empty());
+  sosso->Run(func->get_id(), Mem::FromTuple(std::map<std::string, Mem>()));
+  Mem::Cleanup();
 
   while (!Mem::IsDone()) {
-    std::this_thread::sleep_for(2000ms);
+    std::this_thread::sleep_for(200ms);
+    Mem::Cleanup();
   }
+
+  delete metadata;
+  delete sosso;
+  delete data;
 
   return 0;
 }

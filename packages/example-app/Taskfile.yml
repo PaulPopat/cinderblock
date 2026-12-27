@@ -1,0 +1,10 @@
+version: "3"
+
+tasks:
+  build:
+    dir: "{{.TASKFILE_DIR}}"
+    cmd: npx cinderblock
+
+  run: 
+    dir: "{{.TASKFILE_DIR}}"
+    cmd: npx cbrun main_test

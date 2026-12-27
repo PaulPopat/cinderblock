@@ -18,6 +18,17 @@
       "name": "Run Tests",
       "command": "task test",
       "request": "launch"
+    },
+    {
+      "type": "cppdbg",
+      "name": "Run App",
+      "program": "${workspaceRoot}/packages/sosso-runtime/build/CinderBlockRunner",
+      "cwd": "${workspaceRoot}/packages/example-app",
+      "request": "launch",
+      "args": ["main_test"],
+      "externalConsole": false,
+      "MIMode": "lldb",
+      "preLaunchTask": "build-debug"
     }
   ]
 }

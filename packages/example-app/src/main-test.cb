@@ -1,0 +1,4 @@
+export unsafe let main_test =
+    side "Hello World" --> console_log;
+  1i
+;

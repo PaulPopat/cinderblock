@@ -1,7 +1,5 @@
 import path from "node:path";
 import fs from "node:fs";
-import esbuild from "esbuild";
-import crypto from "node:crypto";
 import { loadConfig, type CinderblockConfig } from "./loadConfig.ts";
 import { compileCinderblock, type BinaryData } from "@cinderblock-lang/legacy-compiler";
 import { serialiseMetadata } from "./serialiseMetadata.ts";

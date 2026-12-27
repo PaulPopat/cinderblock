@@ -1,0 +1,9 @@
+{
+  "name": "example-app",
+  "type": "module",
+  "cinderblock": {
+    "lib_dirs": [
+      "../sosso-sdk"
+    ]
+  }
+}
