@@ -10,7 +10,7 @@ const exec_path = import.meta.resolve("@cinderblock-lang/sosso-runtime").replace
 
 export function test_code(code: string, args: Record<string, string>, expect: any) {
   return (t: TestContext) => {
-    const outdir = path.resolve(import.meta.dirname, "../snapshots", t.fullName);
+    const outdir = path.resolve(import.meta.dirname, "../snapshots", t.fullName).replaceAll(" > ", "/");
     const project = new Inline(code, sdk_path);
     project.compile(path.resolve(outdir, ".cinder"));
 
@@ -36,6 +36,7 @@ export function test_error(code: string, message: string, line: number, characte
       assert.equal(err.compilerMessage, message);
       assert.equal(err.range.from.line, line, "Line is incorrect");
       assert.equal(err.range.from.character, character, "Character is incorrect");
+      return;
     }
 
     throw new Error("Code compiled successfully when it should not");
