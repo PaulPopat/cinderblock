@@ -1,6 +1,6 @@
-export unsafe let main_test =
+export unsafe let main_test (name: string) =
     unsafe let file_data = "data.txt" --> filesystem_read;
-    side "Hello World" --> console_log;
+    side "Hello " + name --> console_log;
     side file_data |
       let (_s: string) = _s --> console_log,
       let (_s: null) = null;

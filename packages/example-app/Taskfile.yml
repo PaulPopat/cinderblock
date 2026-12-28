@@ -7,4 +7,4 @@ tasks:
 
   run: 
     dir: "{{.TASKFILE_DIR}}"
-    cmd: npx cbrun main_test
+    cmd: npx cbrun main_test --name="Paul"

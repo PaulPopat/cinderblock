@@ -6,9 +6,14 @@
   "author": "Paul Popat",
   "devDependencies": {},
   "dependencies": {
-    "@cinderblock-lang/legacy-compiler": "*"
+    "@cinderblock-lang/legacy-compiler": "*",
+    "@cinderblock-lang/sosso-sdk": "*",
+    "@cinderblock-lang/sosso-runtime": "*"
   },
   "prettier": {
     "printWidth": 150
+  },
+  "imports": {
+    "#utils": "./src/utils.ts"
   }
 }

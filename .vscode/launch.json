@@ -31,7 +31,7 @@
       "program": "${workspaceRoot}/packages/sosso-runtime/build/CinderBlockRunner",
       "cwd": "${workspaceRoot}/packages/example-app",
       "request": "launch",
-      "args": ["main_test"],
+      "args": ["main_test", "--name=\"Paul\""],
       "externalConsole": false,
       "MIMode": "lldb",
       "preLaunchTask": "build-debug"
