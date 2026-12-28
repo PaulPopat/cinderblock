@@ -9,8 +9,9 @@ class VariableArray : public Variable {
   public:
   const static char TypeName = 0;
   VariableArray(const std::vector<Mem>& values);
-  std::vector<const Variable*> get_array() const;
+  std::vector<std::shared_ptr<const Variable>> get_array() const;
   bool is_array() const;
+  std::string serialise() const;
 
   private:
   std::vector<Mem> values;

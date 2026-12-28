@@ -7,23 +7,28 @@ VariablePrimitiveNull::VariablePrimitiveNull()
 {
 }
 
+std::string VariablePrimitiveNull::serialise() const
+{
+  return "null";
+}
+
 bool VariablePrimitiveNull::is_null() const
 {
   return true;
 }
 
-const Variable* VariablePrimitiveNull::operate_equals(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveNull::operate_equals(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(right->is_null());
+  return std::make_shared<const VariablePrimitiveBool>(right->is_null());
 }
 
-const Variable* VariablePrimitiveNull::operate_not_equals(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveNull::operate_not_equals(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(right->is_null());
+  return std::make_shared<const VariablePrimitiveBool>(right->is_null());
 }
 
-std::map<std::string, const Variable*> VariablePrimitiveNull::get_struct() const
+std::map<std::string, std::shared_ptr<const Variable>> VariablePrimitiveNull::get_struct() const
 {
-  return std::map<std::string, const Variable*>();
+  return std::map<std::string, std::shared_ptr<const Variable>>();
 }
 }

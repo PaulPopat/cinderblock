@@ -9,7 +9,7 @@ class Sosso {
   public:
   Sosso(Binary::Binary* buf);
   ~Sosso();
-  Mem Run(std::string name, Mem args);
+  Mem Run(std::string name, Mem args) const;
 
   private:
   Binary::App* app;

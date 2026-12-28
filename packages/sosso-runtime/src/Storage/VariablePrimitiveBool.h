@@ -10,11 +10,12 @@ class VariablePrimitiveBool : public Variable {
 
   bool is_bool() const;
   bool get_bool() const;
+  std::string serialise() const;
 
-  const Variable* operate_and(const Variable* right) const;
-  const Variable* operate_equals(const Variable* right) const;
-  const Variable* operate_not_equals(const Variable* right) const;
-  const Variable* operate_or(const Variable* right) const;
+  std::shared_ptr<const Variable> operate_and(std::shared_ptr<const Variable> right) const;
+  std::shared_ptr<const Variable> operate_equals(std::shared_ptr<const Variable> right) const;
+  std::shared_ptr<const Variable> operate_not_equals(std::shared_ptr<const Variable> right) const;
+  std::shared_ptr<const Variable> operate_or(std::shared_ptr<const Variable> right) const;
 
   private:
   bool value;

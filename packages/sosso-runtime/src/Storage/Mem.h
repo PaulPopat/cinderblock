@@ -1,11 +1,12 @@
 #pragma once
 
 #include "Variable.h"
+#include <memory>
 
 namespace Storage {
 class Mem {
   public:
-  static Mem FromRaw(const Variable* var);
+  static Mem FromRaw(std::shared_ptr<const Variable> var);
   static Mem FromBool(bool val);
   static Mem FromChar(char val);
   static Mem FromDouble(double val);
@@ -19,13 +20,11 @@ class Mem {
   static Mem Null();
   static Mem Empty();
 
-  static void Cleanup();
-  static bool IsDone();
-
   Mem();
-  Mem(const Variable* var);
+  Mem(std::shared_ptr<const Variable> var);
   Mem(const Mem& mem);
-  ~Mem();
+
+  std::string serialise() const;
 
   bool is_array() const;
   bool is_pipeable() const;
@@ -51,7 +50,7 @@ class Mem {
   std::map<std::string, Mem> get_struct() const;
   bool get_no_args() const;
 
-  const Variable* get_var() const;
+  std::shared_ptr<const Variable> get_var() const;
 
   Mem operate_access(const Mem& right) const;
   Mem operate_add(const Mem& right) const;
@@ -73,8 +72,6 @@ class Mem {
   Mem operate_modulo(const Mem& right) const;
 
   private:
-  void initialise();
-
-  const Variable* var;
+  std::shared_ptr<const Variable> var;
 };
 }

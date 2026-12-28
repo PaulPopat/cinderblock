@@ -10,6 +10,13 @@
 #include <thread>
 #include <vector>
 
+std::string run(const char* subject, const Metadata::App* metadata, const Sosso* sosso)
+{
+  auto func = metadata->find_func(subject);
+  auto result = sosso->Run(func->get_id(), Mem::FromTuple(std::map<std::string, Mem>()));
+  return result.serialise();
+}
+
 int main(int argc, char* argv[])
 {
   using namespace std::chrono_literals;
@@ -29,18 +36,12 @@ int main(int argc, char* argv[])
 
   delete binary;
 
-  auto func = metadata->find_func(argv[1]);
-  sosso->Run(func->get_id(), Mem::FromTuple(std::map<std::string, Mem>()));
-  Mem::Cleanup();
-
-  while (!Mem::IsDone()) {
-    std::this_thread::sleep_for(200ms);
-    Mem::Cleanup();
-  }
+  auto printable = run(subject, metadata, sosso);
 
   delete metadata;
   delete sosso;
   delete data;
 
+  std::cout << printable << "\n";
   return 0;
 }

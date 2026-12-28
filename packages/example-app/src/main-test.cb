@@ -4,5 +4,5 @@ export unsafe let main_test =
     side file_data |
       let (_s: string) = _s --> console_log,
       let (_s: null) = null;
-  1i
+  file_data
 ;

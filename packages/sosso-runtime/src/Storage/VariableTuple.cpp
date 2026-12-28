@@ -14,7 +14,7 @@ VariableTuple::VariableTuple(std::map<std::string, Mem> value)
   this->value = value;
 }
 
-const Variable* VariableTuple::merge(const Variable* input) const
+std::shared_ptr<const Variable> VariableTuple::merge(std::shared_ptr<const Variable> input) const
 {
   auto data = std::map<std::string, Mem>();
   for (const auto& part : this->value) {
@@ -25,7 +25,34 @@ const Variable* VariableTuple::merge(const Variable* input) const
     data[part.first] = Mem::FromRaw(part.second);
   }
 
-  return new VariableTuple(data);
+  return std::make_shared<const VariableTuple>(data);
+}
+
+std::string VariableTuple::serialise() const
+{
+  std::string result = "{";
+
+  for (const auto& val : this->value) {
+    result += '"';
+    for (const auto& character : val.first) {
+      if (character == '"') {
+        result += "\\\"";
+      } else {
+        result += character;
+      }
+    }
+
+    result += '"';
+    result += ':';
+
+    result += val.second.serialise();
+    result += ",";
+  }
+
+  result.pop_back();
+  result += "}";
+
+  return result;
 }
 
 bool VariableTuple::is_tuple() const
@@ -33,9 +60,9 @@ bool VariableTuple::is_tuple() const
   return true;
 }
 
-std::map<std::string, const Variable*> VariableTuple::get_struct() const
+std::map<std::string, std::shared_ptr<const Variable>> VariableTuple::get_struct() const
 {
-  auto result = std::map<std::string, const Variable*>();
+  auto result = std::map<std::string, std::shared_ptr<const Variable>>();
   for (const auto& data : this->value) {
     result[data.first] = data.second.get_var();
   }
@@ -43,7 +70,7 @@ std::map<std::string, const Variable*> VariableTuple::get_struct() const
   return result;
 }
 
-const Variable* VariableTuple::operate_access(const Variable* right) const
+std::shared_ptr<const Variable> VariableTuple::operate_access(std::shared_ptr<const Variable> right) const
 {
   auto comparitor = right->get_string();
   for (const auto& part : this->value) {
@@ -52,23 +79,23 @@ const Variable* VariableTuple::operate_access(const Variable* right) const
     }
   }
 
-  return new VariablePrimitiveNull();
+  return std::make_shared<const VariablePrimitiveNull>();
 }
 
-const Variable* VariableTuple::operate_pipe(const Variable* right) const
+std::shared_ptr<const Variable> VariableTuple::operate_pipe(std::shared_ptr<const Variable> right) const
 {
   if (right->is_pipeable()) {
-    return right->operate_invoke(this);
+    return right->operate_invoke(this->shared_from_this());
   }
 
   return this->merge(right);
 }
 
-const Variable* VariableTuple::operate_partial_pipe(const Variable* right) const
+std::shared_ptr<const Variable> VariableTuple::operate_partial_pipe(std::shared_ptr<const Variable> right) const
 {
 
-  return new VariablePipeable(
-    [this, right](const Variable* args) {
+  return std::make_shared<const VariablePipeable>(
+    [this, right](std::shared_ptr<const Variable> args) {
       return right->operate_invoke(this->merge(args));
     },
     false

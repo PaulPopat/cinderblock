@@ -2,12 +2,15 @@
 
 #include <functional>
 #include <map>
+#include <string>
 #include <vector>
 
 namespace Storage {
 class Variable {
   public:
   virtual ~Variable() { }
+
+  virtual std::string serialise() const;
 
   virtual bool is_array() const;
   virtual bool is_pipeable() const;
@@ -28,27 +31,27 @@ class Variable {
   virtual float get_float() const;
   virtual double get_double() const;
   virtual std::string get_string() const;
-  virtual std::vector<const Variable*> get_array() const;
-  virtual std::map<std::string, const Variable*> get_struct() const;
+  virtual std::vector<std::shared_ptr<const Variable>> get_array() const;
+  virtual std::map<std::string, std::shared_ptr<const Variable>> get_struct() const;
   virtual bool get_no_args() const;
 
-  virtual const Variable* operate_access(const Variable* right) const;
-  virtual const Variable* operate_add(const Variable* right) const;
-  virtual const Variable* operate_and(const Variable* right) const;
-  virtual const Variable* operate_divide(const Variable* right) const;
-  virtual const Variable* operate_equals(const Variable* right) const;
-  virtual const Variable* operate_greater_than(const Variable* right) const;
-  virtual const Variable* operate_greater_than_or_equal_to(const Variable* right) const;
-  virtual const Variable* operate_in(const Variable* right) const;
-  virtual const Variable* operate_less_than(const Variable* right) const;
-  virtual const Variable* operate_less_than_or_equal_to(const Variable* right) const;
-  virtual const Variable* operate_multiply(const Variable* right) const;
-  virtual const Variable* operate_not_equals(const Variable* right) const;
-  virtual const Variable* operate_or(const Variable* right) const;
-  virtual const Variable* operate_invoke(const Variable* left) const;
-  virtual const Variable* operate_pipe(const Variable* right) const;
-  virtual const Variable* operate_partial_pipe(const Variable* right) const;
-  virtual const Variable* operate_subtract(const Variable* right) const;
-  virtual const Variable* operate_modulo(const Variable* right) const;
+  virtual std::shared_ptr<const Variable> operate_access(std::shared_ptr<const Variable> right) const;
+  virtual std::shared_ptr<const Variable> operate_add(std::shared_ptr<const Variable> right) const;
+  virtual std::shared_ptr<const Variable> operate_and(std::shared_ptr<const Variable> right) const;
+  virtual std::shared_ptr<const Variable> operate_divide(std::shared_ptr<const Variable> right) const;
+  virtual std::shared_ptr<const Variable> operate_equals(std::shared_ptr<const Variable> right) const;
+  virtual std::shared_ptr<const Variable> operate_greater_than(std::shared_ptr<const Variable> right) const;
+  virtual std::shared_ptr<const Variable> operate_greater_than_or_equal_to(std::shared_ptr<const Variable> right) const;
+  virtual std::shared_ptr<const Variable> operate_in(std::shared_ptr<const Variable> right) const;
+  virtual std::shared_ptr<const Variable> operate_less_than(std::shared_ptr<const Variable> right) const;
+  virtual std::shared_ptr<const Variable> operate_less_than_or_equal_to(std::shared_ptr<const Variable> right) const;
+  virtual std::shared_ptr<const Variable> operate_multiply(std::shared_ptr<const Variable> right) const;
+  virtual std::shared_ptr<const Variable> operate_not_equals(std::shared_ptr<const Variable> right) const;
+  virtual std::shared_ptr<const Variable> operate_or(std::shared_ptr<const Variable> right) const;
+  virtual std::shared_ptr<const Variable> operate_invoke(std::shared_ptr<const Variable> left) const;
+  virtual std::shared_ptr<const Variable> operate_pipe(std::shared_ptr<const Variable> right) const;
+  virtual std::shared_ptr<const Variable> operate_partial_pipe(std::shared_ptr<const Variable> right) const;
+  virtual std::shared_ptr<const Variable> operate_subtract(std::shared_ptr<const Variable> right) const;
+  virtual std::shared_ptr<const Variable> operate_modulo(std::shared_ptr<const Variable> right) const;
 };
 }

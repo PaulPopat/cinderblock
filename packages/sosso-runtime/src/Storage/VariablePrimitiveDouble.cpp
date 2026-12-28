@@ -7,6 +7,11 @@ VariablePrimitiveDouble::VariablePrimitiveDouble(double value)
   this->value = value;
 }
 
+std::string VariablePrimitiveDouble::serialise() const
+{
+  return std::string(std::to_string(this->value));
+}
+
 bool VariablePrimitiveDouble::is_double() const
 {
   return true;
@@ -37,53 +42,53 @@ double VariablePrimitiveDouble::get_double() const
   return this->value;
 }
 
-const Variable* VariablePrimitiveDouble::operate_add(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveDouble::operate_add(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveDouble(this->value + right->get_double());
+  return std::make_shared<const VariablePrimitiveDouble>(this->value + right->get_double());
 }
 
-const Variable* VariablePrimitiveDouble::operate_divide(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveDouble::operate_divide(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveDouble(this->value / right->get_double());
+  return std::make_shared<const VariablePrimitiveDouble>(this->value / right->get_double());
 }
 
-const Variable* VariablePrimitiveDouble::operate_equals(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveDouble::operate_equals(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(this->value == right->get_double());
+  return std::make_shared<const VariablePrimitiveBool>(this->value == right->get_double());
 }
 
-const Variable* VariablePrimitiveDouble::operate_greater_than(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveDouble::operate_greater_than(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(this->value > right->get_double());
+  return std::make_shared<const VariablePrimitiveBool>(this->value > right->get_double());
 }
 
-const Variable* VariablePrimitiveDouble::operate_greater_than_or_equal_to(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveDouble::operate_greater_than_or_equal_to(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(this->value >= right->get_double());
+  return std::make_shared<const VariablePrimitiveBool>(this->value >= right->get_double());
 }
 
-const Variable* VariablePrimitiveDouble::operate_less_than(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveDouble::operate_less_than(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(this->value < right->get_double());
+  return std::make_shared<const VariablePrimitiveBool>(this->value < right->get_double());
 }
 
-const Variable* VariablePrimitiveDouble::operate_less_than_or_equal_to(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveDouble::operate_less_than_or_equal_to(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(this->value <= right->get_double());
+  return std::make_shared<const VariablePrimitiveBool>(this->value <= right->get_double());
 }
 
-const Variable* VariablePrimitiveDouble::operate_multiply(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveDouble::operate_multiply(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveDouble(this->value * right->get_double());
+  return std::make_shared<const VariablePrimitiveDouble>(this->value * right->get_double());
 }
 
-const Variable* VariablePrimitiveDouble::operate_not_equals(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveDouble::operate_not_equals(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(this->value != right->get_double());
+  return std::make_shared<const VariablePrimitiveBool>(this->value != right->get_double());
 }
 
-const Variable* VariablePrimitiveDouble::operate_subtract(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveDouble::operate_subtract(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveDouble(this->value - right->get_double());
+  return std::make_shared<const VariablePrimitiveDouble>(this->value - right->get_double());
 }
 }

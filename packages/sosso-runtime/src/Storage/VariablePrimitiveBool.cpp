@@ -16,23 +16,28 @@ bool VariablePrimitiveBool::get_bool() const
   return this->value;
 }
 
-const Variable* VariablePrimitiveBool::operate_and(const Variable* right) const
+std::string VariablePrimitiveBool::serialise() const
 {
-  return new VariablePrimitiveBool(this->value && right->get_bool());
+  return this->value ? "true" : "false";
 }
 
-const Variable* VariablePrimitiveBool::operate_equals(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveBool::operate_and(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(this->value == right->get_bool());
+  return std::make_shared<const VariablePrimitiveBool>(this->value && right->get_bool());
 }
 
-const Variable* VariablePrimitiveBool::operate_not_equals(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveBool::operate_equals(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(this->value != right->get_bool());
+  return std::make_shared<const VariablePrimitiveBool>(this->value == right->get_bool());
 }
 
-const Variable* VariablePrimitiveBool::operate_or(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveBool::operate_not_equals(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(this->value || right->get_bool());
+  return std::make_shared<const VariablePrimitiveBool>(this->value != right->get_bool());
+}
+
+std::shared_ptr<const Variable> VariablePrimitiveBool::operate_or(std::shared_ptr<const Variable> right) const
+{
+  return std::make_shared<const VariablePrimitiveBool>(this->value || right->get_bool());
 }
 }

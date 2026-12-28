@@ -6,14 +6,15 @@ namespace Storage {
 class VariablePipeable : public Variable {
   public:
   const static char TypeName = 1;
-  VariablePipeable(std::function<const Variable*(const Variable*)> implementation, bool no_args);
+  VariablePipeable(std::function<std::shared_ptr<const Variable>(std::shared_ptr<const Variable>)> implementation, bool no_args);
 
   bool is_pipeable() const;
   bool get_no_args() const;
-  const Variable* operate_invoke(const Variable* left) const;
+  std::shared_ptr<const Variable> operate_invoke(std::shared_ptr<const Variable> left) const;
+  std::string serialise() const;
 
   private:
-  std::function<const Variable*(const Variable*)> implementation;
+  std::function<std::shared_ptr<const Variable>(std::shared_ptr<const Variable>)> implementation;
   bool no_args;
 };
 }

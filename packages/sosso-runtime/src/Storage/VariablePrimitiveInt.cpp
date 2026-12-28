@@ -7,6 +7,11 @@ VariablePrimitiveInt::VariablePrimitiveInt(int value)
   this->value = value;
 }
 
+std::string VariablePrimitiveInt::serialise() const
+{
+  return std::string(std::to_string(this->value));
+}
+
 bool VariablePrimitiveInt::is_int() const
 {
   return true;
@@ -37,58 +42,58 @@ double VariablePrimitiveInt::get_double() const
   return this->value;
 }
 
-const Variable* VariablePrimitiveInt::operate_add(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveInt::operate_add(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveInt(this->value + right->get_int());
+  return std::make_shared<const VariablePrimitiveInt>(this->value + right->get_int());
 }
 
-const Variable* VariablePrimitiveInt::operate_divide(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveInt::operate_divide(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveInt(this->value / right->get_int());
+  return std::make_shared<const VariablePrimitiveInt>(this->value / right->get_int());
 }
 
-const Variable* VariablePrimitiveInt::operate_equals(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveInt::operate_equals(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(this->value == right->get_int());
+  return std::make_shared<const VariablePrimitiveBool>(this->value == right->get_int());
 }
 
-const Variable* VariablePrimitiveInt::operate_greater_than(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveInt::operate_greater_than(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(this->value > right->get_int());
+  return std::make_shared<const VariablePrimitiveBool>(this->value > right->get_int());
 }
 
-const Variable* VariablePrimitiveInt::operate_greater_than_or_equal_to(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveInt::operate_greater_than_or_equal_to(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(this->value >= right->get_int());
+  return std::make_shared<const VariablePrimitiveBool>(this->value >= right->get_int());
 }
 
-const Variable* VariablePrimitiveInt::operate_less_than(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveInt::operate_less_than(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(this->value < right->get_int());
+  return std::make_shared<const VariablePrimitiveBool>(this->value < right->get_int());
 }
 
-const Variable* VariablePrimitiveInt::operate_less_than_or_equal_to(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveInt::operate_less_than_or_equal_to(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(this->value <= right->get_int());
+  return std::make_shared<const VariablePrimitiveBool>(this->value <= right->get_int());
 }
 
-const Variable* VariablePrimitiveInt::operate_multiply(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveInt::operate_multiply(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveInt(this->value * right->get_int());
+  return std::make_shared<const VariablePrimitiveInt>(this->value * right->get_int());
 }
 
-const Variable* VariablePrimitiveInt::operate_not_equals(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveInt::operate_not_equals(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveBool(this->value != right->get_int());
+  return std::make_shared<const VariablePrimitiveBool>(this->value != right->get_int());
 }
 
-const Variable* VariablePrimitiveInt::operate_subtract(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveInt::operate_subtract(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveInt(this->value - right->get_int());
+  return std::make_shared<const VariablePrimitiveInt>(this->value - right->get_int());
 }
 
-const Variable* VariablePrimitiveInt::operate_modulo(const Variable* right) const
+std::shared_ptr<const Variable> VariablePrimitiveInt::operate_modulo(std::shared_ptr<const Variable> right) const
 {
-  return new VariablePrimitiveInt(this->value % right->get_int());
+  return std::make_shared<const VariablePrimitiveInt>(this->value % right->get_int());
 }
 }

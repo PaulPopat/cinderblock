@@ -1,8 +1,9 @@
 #include "VariablePipeable.h"
 #include "Mem.h"
+#include "CinderblockException.h"
 
 namespace Storage {
-VariablePipeable::VariablePipeable(std::function<const Variable*(const Variable*)> implementation, bool no_args)
+VariablePipeable::VariablePipeable(std::function<std::shared_ptr<const Variable>(std::shared_ptr<const Variable>)> implementation, bool no_args)
 {
   this->implementation = implementation;
   this->no_args = no_args;
@@ -18,8 +19,13 @@ bool VariablePipeable::get_no_args() const
   return this->no_args;
 }
 
-const Variable* VariablePipeable::operate_invoke(const Variable* left) const
+std::shared_ptr<const Variable> VariablePipeable::operate_invoke(std::shared_ptr<const Variable> left) const
 {
   return this->implementation(left);
+}
+
+std::string VariablePipeable::serialise() const
+{
+  throw CinderblockException("Cannot serialise pipeables");
 }
 }

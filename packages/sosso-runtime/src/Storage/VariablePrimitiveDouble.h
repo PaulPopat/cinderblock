@@ -7,6 +7,8 @@ class VariablePrimitiveDouble : public Variable {
   public:
   const static char TypeName = 9;
   VariablePrimitiveDouble(double value);
+
+  std::string serialise() const;
   bool is_double() const;
 
   char get_char() const;
@@ -15,16 +17,16 @@ class VariablePrimitiveDouble : public Variable {
   float get_float() const;
   double get_double() const;
 
-  const Variable* operate_add(const Variable* right) const;
-  const Variable* operate_divide(const Variable* right) const;
-  const Variable* operate_equals(const Variable* right) const;
-  const Variable* operate_greater_than(const Variable* right) const;
-  const Variable* operate_greater_than_or_equal_to(const Variable* right) const;
-  const Variable* operate_less_than(const Variable* right) const;
-  const Variable* operate_less_than_or_equal_to(const Variable* right) const;
-  const Variable* operate_multiply(const Variable* right) const;
-  const Variable* operate_not_equals(const Variable* right) const;
-  const Variable* operate_subtract(const Variable* right) const;
+  std::shared_ptr<const Variable> operate_add(std::shared_ptr<const Variable> right) const;
+  std::shared_ptr<const Variable> operate_divide(std::shared_ptr<const Variable> right) const;
+  std::shared_ptr<const Variable> operate_equals(std::shared_ptr<const Variable> right) const;
+  std::shared_ptr<const Variable> operate_greater_than(std::shared_ptr<const Variable> right) const;
+  std::shared_ptr<const Variable> operate_greater_than_or_equal_to(std::shared_ptr<const Variable> right) const;
+  std::shared_ptr<const Variable> operate_less_than(std::shared_ptr<const Variable> right) const;
+  std::shared_ptr<const Variable> operate_less_than_or_equal_to(std::shared_ptr<const Variable> right) const;
+  std::shared_ptr<const Variable> operate_multiply(std::shared_ptr<const Variable> right) const;
+  std::shared_ptr<const Variable> operate_not_equals(std::shared_ptr<const Variable> right) const;
+  std::shared_ptr<const Variable> operate_subtract(std::shared_ptr<const Variable> right) const;
 
   private:
   double value;

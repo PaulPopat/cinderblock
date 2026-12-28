@@ -13,7 +13,7 @@ Sosso::~Sosso()
   delete this->app;
 }
 
-Mem Sosso::Run(std::string name, Mem args)
+Mem Sosso::Run(std::string name, Mem args) const
 {
   auto parent = Storage::Closure(Globals::get_globals(), std::vector<const Storage::Frame*>());
 
@@ -33,9 +33,5 @@ Mem Sosso::Run(std::string name, Mem args)
     );
   }
 
-  auto var = func->exec(closure, args);
-
-  Mem::Cleanup();
-
-  return var;
+  return func->exec(closure, args);
 }

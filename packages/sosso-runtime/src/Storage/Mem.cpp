@@ -13,74 +13,70 @@
 #include "VariableTuple.h"
 
 namespace Storage {
-
-auto mem = std::map<const Variable*, unsigned int>();
-
-Mem Mem::FromRaw(const Variable* var)
+Mem Mem::FromRaw(std::shared_ptr<const Variable> var)
 {
   return Mem(var);
 }
 
 Mem Mem::FromBool(bool val)
 {
-  return Mem(new VariablePrimitiveBool(val));
+  return Mem(std::make_shared<const VariablePrimitiveBool>(val));
 }
 
 Mem Mem::FromChar(char val)
 {
-  return Mem(new VariablePrimitiveChar(val));
+  return Mem(std::make_shared<const VariablePrimitiveChar>(val));
 }
 
 Mem Mem::FromDouble(double val)
 {
-  return Mem(new VariablePrimitiveDouble(val));
+  return Mem(std::make_shared<const VariablePrimitiveDouble>(val));
 }
 
 Mem Mem::FromFloat(float val)
 {
-  return Mem(new VariablePrimitiveFloat(val));
+  return Mem(std::make_shared<const VariablePrimitiveFloat>(val));
 }
 
 Mem Mem::FromInt(int val)
 {
-  return Mem(new VariablePrimitiveInt(val));
+  return Mem(std::make_shared<const VariablePrimitiveInt>(val));
 }
 
 Mem Mem::FromLong(long long val)
 {
-  return Mem(new VariablePrimitiveLong(val));
+  return Mem(std::make_shared<const VariablePrimitiveLong>(val));
 }
 
 Mem Mem::FromString(std::string val)
 {
   auto input = new char[val.size() + 1]();
   std::strcpy(input, val.c_str());
-  return Mem(new VariablePrimitiveString(input));
+  return Mem(std::make_shared<const VariablePrimitiveString>(input));
 }
 
 Mem Mem::FromArray(std::vector<Mem> val)
 {
-  return Mem(new VariableArray(val));
+  return Mem(std::make_shared<const VariableArray>(val));
 }
 
 Mem Mem::FromTuple(std::map<std::string, Mem> val)
 {
-  return Mem(new VariableTuple(val));
+  return Mem(std::make_shared<const VariableTuple>(val));
 }
 
 Mem Mem::FromPipeable(std::function<Mem(const Mem&)> val, bool no_args)
 {
-  return Mem(new VariablePipeable(
-    [val](const Variable* args) {
-      return val(Mem(args)).var;
-    },
-    no_args
-  ));
+  auto result = [val](std::shared_ptr<const Variable> args) {
+    return val(Mem::FromRaw(args)).var;
+  };
+
+  return Mem(std::make_shared<const VariablePipeable>(result, no_args));
 }
 
 Mem Mem::Null()
 {
-  return Mem(new VariablePrimitiveNull());
+  return Mem(std::make_shared<const VariablePrimitiveNull>());
 }
 
 Mem Mem::Empty()
@@ -88,60 +84,23 @@ Mem Mem::Empty()
   return Mem(nullptr);
 }
 
-void Mem::Cleanup()
-{
-  auto erase = std::vector<const Variable*>();
-  for (const auto& item : mem) {
-    if (item.second == 0U) {
-      delete item.first;
-      mem[item.first] = 0U;
-      erase.push_back(item.first);
-    }
-  }
-
-  for (const auto& item : erase) {
-    mem.erase(item);
-  }
-}
-
-bool Mem::IsDone()
-{
-  for (const auto& item : mem) {
-    if (item.second > 0U) {
-      return false;
-    }
-  }
-
-  return true;
-}
-
 Mem::Mem()
 {
   this->var = nullptr;
-  this->initialise();
 }
 
 Mem::Mem(const Mem& sub)
 {
   this->var = sub.var;
-  this->initialise();
 }
 
-Mem::~Mem()
+std::string Mem::serialise() const
 {
-  if (this->var == nullptr) {
-    return;
+  if (this->is_empty()) {
+    return "";
   }
 
-  for (const auto& item : mem) {
-    if (item.first == this->var) {
-      if (item.second > 0U) {
-        mem[this->var] = item.second - 1U;
-      }
-
-      return;
-    }
-  }
+  return this->var->serialise();
 }
 
 bool Mem::is_null() const
@@ -242,6 +201,11 @@ std::string Mem::get_string() const
 std::vector<Mem> Mem::get_array() const
 {
   auto result = std::vector<Mem>();
+  auto arr = this->var->get_array();
+  if (arr.size() == 0) {
+    result.push_back(this->var);
+  }
+
   for (const auto entry : this->var->get_array()) {
     result.push_back(Mem::FromRaw(entry));
   }
@@ -264,74 +228,74 @@ bool Mem::get_no_args() const
   return this->var->get_no_args();
 }
 
-const Variable* Mem::get_var() const
+std::shared_ptr<const Variable> Mem::get_var() const
 {
   return this->var;
 }
 
 Mem Mem::operate_access(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_access(right.var));
+  return Mem::FromRaw(this->var->operate_access(right.get_var()));
 }
 
 Mem Mem::operate_add(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_add(right.var));
+  return Mem::FromRaw(this->var->operate_add(right.get_var()));
 }
 
 Mem Mem::operate_and(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_and(right.var));
+  return Mem::FromRaw(this->var->operate_and(right.get_var()));
 }
 
 Mem Mem::operate_divide(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_divide(right.var));
+  return Mem::FromRaw(this->var->operate_divide(right.get_var()));
 }
 
 Mem Mem::operate_equals(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_equals(right.var));
+  return Mem::FromRaw(this->var->operate_equals(right.get_var()));
 }
 
 Mem Mem::operate_greater_than(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_greater_than(right.var));
+  return Mem::FromRaw(this->var->operate_greater_than(right.get_var()));
 }
 
 Mem Mem::operate_greater_than_or_equal_to(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_greater_than_or_equal_to(right.var));
+  return Mem::FromRaw(this->var->operate_greater_than_or_equal_to(right.get_var()));
 }
 
 Mem Mem::operate_in(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_in(right.var));
+  return Mem::FromRaw(this->var->operate_in(right.get_var()));
 }
 
 Mem Mem::operate_less_than(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_less_than(right.var));
+  return Mem::FromRaw(this->var->operate_less_than(right.get_var()));
 }
 
 Mem Mem::operate_less_than_or_equal_to(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_less_than_or_equal_to(right.var));
+  return Mem::FromRaw(this->var->operate_less_than_or_equal_to(right.get_var()));
 }
 
 Mem Mem::operate_multiply(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_multiply(right.var));
+  return Mem::FromRaw(this->var->operate_multiply(right.get_var()));
 }
 
 Mem Mem::operate_not_equals(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_not_equals(right.var));
+  return Mem::FromRaw(this->var->operate_not_equals(right.get_var()));
 }
 
 Mem Mem::operate_or(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_or(right.var));
+  return Mem::FromRaw(this->var->operate_or(right.get_var()));
 }
 
 Mem Mem::operate_invoke(const Mem& right) const
@@ -341,43 +305,26 @@ Mem Mem::operate_invoke(const Mem& right) const
 
 Mem Mem::operate_pipe(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_pipe(right.var));
+  return Mem::FromRaw(this->var->operate_pipe(right.get_var()));
 }
 
 Mem Mem::operate_partial_pipe(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_partial_pipe(right.var));
+  return Mem::FromRaw(this->var->operate_partial_pipe(right.get_var()));
 }
 
 Mem Mem::operate_subtract(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_subtract(right.var));
+  return Mem::FromRaw(this->var->operate_subtract(right.get_var()));
 }
 
 Mem Mem::operate_modulo(const Mem& right) const
 {
-  return Mem::FromRaw(this->var->operate_modulo(right.var));
+  return Mem::FromRaw(this->var->operate_modulo(right.get_var()));
 }
 
-void Mem::initialise()
-{
-  if (this->var == nullptr) {
-    return;
-  }
-
-  for (const auto& item : mem) {
-    if (item.first == this->var && item.second > 0U) {
-      mem[this->var] = item.second + 1U;
-      return;
-    }
-  }
-
-  mem[this->var] = 1U;
-}
-
-Mem::Mem(const Variable* var)
+Mem::Mem(std::shared_ptr<const Variable> var)
 {
   this->var = var;
-  this->initialise();
 }
 }

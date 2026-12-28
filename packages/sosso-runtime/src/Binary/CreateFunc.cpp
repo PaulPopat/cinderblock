@@ -65,9 +65,6 @@ Mem CreateFunc::exec(const Closure& c, const Mem& args) const
     side->resolve(closure);
   }
 
-  auto result = this->returns->resolve(closure);
-
-  // Mem::Cleanup();
-  return result;
+  return this->returns->resolve(closure);
 }
 }
