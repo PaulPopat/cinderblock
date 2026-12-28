@@ -23,3 +23,8 @@ tasks:
   test:
     - task: tests:test
     - task: std:test
+
+  example-dev:
+    - task: sosso-runtime:compile
+    - task: example-app:build
+    - task: example-app:run

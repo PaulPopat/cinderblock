@@ -20,8 +20,14 @@
       "request": "launch"
     },
     {
+      "type": "node-terminal",
+      "name": "Compile Example",
+      "command": "task example-app:build",
+      "request": "launch"
+    },
+    {
       "type": "cppdbg",
-      "name": "Run App",
+      "name": "Run Example",
       "program": "${workspaceRoot}/packages/sosso-runtime/build/CinderBlockRunner",
       "cwd": "${workspaceRoot}/packages/example-app",
       "request": "launch",

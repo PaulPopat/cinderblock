@@ -171,13 +171,13 @@ export class EntityLet extends Entity {
         i.linked(inputType instanceof LinkedTypeTuple ? inputType.args.find((a) => a.name === i.name) : undefined, c),
       )
       .mapWith(
-        this.#entities.filter((e) => e instanceof EntitySide),
-        "sides",
+        this.#entities.filter((e) => e instanceof EntityLet),
+        "children",
         (c, e) => e.linked(undefined, c),
       )
       .mapWith(
-        this.#entities.filter((e) => e instanceof EntityLet),
-        "children",
+        this.#entities.filter((e) => e instanceof EntitySide),
+        "sides",
         (c, e) => e.linked(undefined, c),
       )
       .with("returns", (c, {}) => this.#returns?.linked(undefined, c) ?? [c, this.#contents.linked(undefined, c)[1].resolution])

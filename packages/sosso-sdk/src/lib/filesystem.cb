@@ -1,0 +1,1 @@
+extern filesystem_read(_s: string): string | null;

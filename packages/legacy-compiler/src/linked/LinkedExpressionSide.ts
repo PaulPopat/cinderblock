@@ -20,6 +20,6 @@ export class LinkedExpressionSide extends LinkedExpression {
   }
 
   get funcs(): Array<CreateFunc> {
-    return [];
+    return this.#contents.funcs;
   }
 }

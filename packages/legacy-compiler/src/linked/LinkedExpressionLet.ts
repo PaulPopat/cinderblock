@@ -72,7 +72,7 @@ export class LinkedExpressionLet extends LinkedExpression {
   get func(): CreateFunc {
     return {
       name: this.#name,
-      vars: [...this.#children.flatMap((e) => e.funcs), ...this.#cnts.funcs].filter(
+      vars: [...this.#children.flatMap((e) => e.funcs), ...this.#sides.flatMap((s) => s.funcs), ...this.#cnts.funcs].filter(
         (func, index, total) => total.findIndex((f) => f.name === func.name) === index,
       ),
       sides: this.#sides.map((s) => s.instruction),

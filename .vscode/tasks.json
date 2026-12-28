@@ -18,7 +18,7 @@
     {
       "label": "build-debug",
       "type": "shell",
-      "command": "task sosso-runtime:compile",
+      "command": "task sosso-runtime:compile && task example-app:build",
       "presentation": {
         "reveal": "never"
       },
