@@ -21,8 +21,8 @@ tasks:
     # - task: std:publish
 
   test:
+    - task: sosso-runtime:compile
     - task: tests:test
-    - task: std:test
 
   example-dev:
     - task: sosso-runtime:compile

@@ -21,8 +21,6 @@ class VariableTuple : public Variable, public std::enable_shared_from_this<Varia
   std::shared_ptr<const Variable> operate_partial_pipe(std::shared_ptr<const Variable> right) const;
 
   private:
-  std::shared_ptr<const Variable> merge(std::shared_ptr<const Variable> input) const;
-
   std::map<std::string, Mem> value;
 };
 }

@@ -1,0 +1,13 @@
+namespace sosso {
+  extern net_tcp_listen(
+    port: int,
+    on_listening: (port: int, close: (): null): unknown,
+    _s: (
+      close: (): null,
+      listen: (
+        _s: (_s: string): null
+      ): null,
+      send: (_s: string): null
+    ): unknown
+  ): string | null;
+}

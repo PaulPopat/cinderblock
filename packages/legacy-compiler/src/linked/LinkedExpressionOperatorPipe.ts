@@ -46,18 +46,13 @@ export class LinkedExpressionOperatorPipe extends LinkedExpressionOperator {
 
       const remaining = right.args.filter((r) => !input.args.find((a) => a.name === r.name));
 
-      if (!remaining.length) {
-        return {
-          type: "operator",
-          operator: "pipe",
-          left: this.left.instruction,
-          right: this.right.instruction,
-        };
+      if (remaining.length) {
+        throw new WriterError("Missing args", this.range);
       }
 
       return {
         type: "operator",
-        operator: "partial_pipe",
+        operator: "pipe",
         left: this.left.instruction,
         right: this.right.instruction,
       };

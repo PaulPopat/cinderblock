@@ -9,6 +9,7 @@ import { LinkedExpressionTuple } from "#linked/LinkedExpressionTuple";
 import { LinkerError } from "./LinkerError.ts";
 import { LinkedTypePipeable } from "#linked/LinkedTypePipeable";
 import { LinkedExpressionOperatorCurry } from "#linked/LinkedExpressionOperatorCurry";
+import { ParserError } from "./ParserError.ts";
 
 export class ExpressionCurry extends Expression {
   static {
@@ -16,7 +17,12 @@ export class ExpressionCurry extends Expression {
       priority: 100,
       match: /^\($/gm,
       requireLeft: true,
+      inOne: true,
       factory: (walker, namespace, lookFor, existing) => {
+        if (!existing) {
+          throw new ParserError("Expected left", walker);
+        }
+
         const [{ value }, done] = walker
           .while(
             "value",
@@ -41,15 +47,17 @@ export class ExpressionCurry extends Expression {
           .expect(")", TokenTypeName.Punctuation)
           .finish();
 
-        return new ExpressionCurry(_context(walker, done, namespace), value);
+        return new ExpressionCurry(_context(walker, done, namespace), existing, value);
       },
     });
   }
 
+  readonly #left: Expression;
   readonly #parts: Array<ExpressionTuplePart | ExpressionTupleSpread>;
 
-  constructor(ctx: EntryContext, parts: Array<ExpressionTuplePart | ExpressionTupleSpread>) {
+  constructor(ctx: EntryContext, left: Expression, parts: Array<ExpressionTuplePart | ExpressionTupleSpread>) {
     super(ctx);
+    this.#left = left;
     this.#parts = parts;
   }
 
@@ -58,14 +66,11 @@ export class ExpressionCurry extends Expression {
   }
 
   linked(left: LinkedExpression | undefined, ctx: LinkerContext): [LinkerContext, LinkedExpression] {
-    if (!left || !(left.resolution instanceof LinkedTypePipeable)) {
-      throw new LinkerError("Pipeable required", this.range);
-    }
-
     return ctx
+      .with("left", (c) => this.#left.linked(left, c))
       .mapWith(this.#parts, "parts", (c, i) => i.linked(left, c))
       .finish(
-        ({ parts }) =>
+        ({ parts, left }) =>
           new LinkedExpressionOperatorCurry(
             this.range,
             new LinkedExpressionTuple(

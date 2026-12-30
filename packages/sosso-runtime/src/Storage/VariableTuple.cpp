@@ -14,20 +14,6 @@ VariableTuple::VariableTuple(std::map<std::string, Mem> value)
   this->value = value;
 }
 
-std::shared_ptr<const Variable> VariableTuple::merge(std::shared_ptr<const Variable> input) const
-{
-  auto data = std::map<std::string, Mem>();
-  for (const auto& part : this->value) {
-    data[part.first] = part.second;
-  }
-
-  for (const auto& part : input->get_struct()) {
-    data[part.first] = Mem::FromRaw(part.second);
-  }
-
-  return std::make_shared<const VariableTuple>(data);
-}
-
 std::string VariableTuple::serialise() const
 {
   std::string result = "{";
@@ -88,15 +74,33 @@ std::shared_ptr<const Variable> VariableTuple::operate_pipe(std::shared_ptr<cons
     return right->operate_invoke(this->shared_from_this());
   }
 
-  return this->merge(right);
+  auto data = std::map<std::string, Mem>();
+  for (const auto& part : this->value) {
+    data[part.first] = part.second;
+  }
+
+  for (const auto& part : right->get_struct()) {
+    data[part.first] = Mem::FromRaw(part.second);
+  }
+
+  return std::make_shared<const VariableTuple>(data);
 }
 
 std::shared_ptr<const Variable> VariableTuple::operate_partial_pipe(std::shared_ptr<const Variable> right) const
 {
-
+  auto values = this->value;
   return std::make_shared<const VariablePipeable>(
-    [this, right](std::shared_ptr<const Variable> args) {
-      return right->operate_invoke(this->merge(args));
+    [values, right](std::shared_ptr<const Variable> args) {
+      auto data = std::map<std::string, Mem>();
+      for (const auto& part : values) {
+        data[part.first] = part.second;
+      }
+
+      for (const auto& part : args->get_struct()) {
+        data[part.first] = Mem::FromRaw(part.second);
+      }
+
+      return right->operate_invoke(std::make_shared<const VariableTuple>(data));
     },
     false
   );

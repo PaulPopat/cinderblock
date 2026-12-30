@@ -17,6 +17,12 @@ export function test_code(code: string, args: Record<string, string>, expect: an
     const process = spawnSync(exec_path, ["main", ...Object.entries(args).map(([key, value]) => `--${key}=${JSON.stringify(value)}`)], {
       cwd: outdir,
     });
+
+    if (process.signal) {
+      const stderr = process.stderr.toString("utf8");
+      throw new Error(`Process failed with ${process.signal}\n${stderr}`);
+    }
+
     const json = process.stdout.toString("utf8");
     const result = JSON.parse(json);
 

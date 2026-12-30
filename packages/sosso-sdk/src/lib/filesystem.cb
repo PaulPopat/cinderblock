@@ -1,1 +1,3 @@
-extern filesystem_read(_s: string): string | null;
+namespace sosso {
+  extern filesystem_read(_s: string): string | null;
+}
