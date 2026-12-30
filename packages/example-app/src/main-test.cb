@@ -1,3 +1,7 @@
+export let [part="hello"] my_test (_s: string) = "Hello " + _s;
+
 export unsafe let main_test (name: string) =
-  123.123d
+    unsafe let all_found = "hello" --> sosso_app_withTagOf(key = "part");
+    unsafe let found = (all_found @ 0) as (_s: string): string;
+  "Paul" --> found
 ;

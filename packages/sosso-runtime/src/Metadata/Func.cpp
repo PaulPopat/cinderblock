@@ -32,3 +32,25 @@ std::vector<const Metadata::Tag*> Metadata::Func::get_tags() const
 {
   return this->tags;
 }
+
+bool Metadata::Func::has_tag(std::string tag_name) const
+{
+  for (const auto& tag : this->tags) {
+    if (tag_name.compare(tag->get_key()) == 0) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+bool Metadata::Func::has_tag_of(std::string tag_name, std::string tag_value) const
+{
+  for (const auto& tag : this->tags) {
+    if (tag_name.compare(tag->get_key()) == 0 && tag_value.compare(tag->get_value()) == 0) {
+      return true;
+    }
+  }
+
+  return false;
+}

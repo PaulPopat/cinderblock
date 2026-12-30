@@ -25,3 +25,29 @@ const Metadata::Func* Metadata::App::find_func(std::string name) const
 
   return nullptr;
 }
+
+std::vector<const Metadata::Func*> Metadata::App::find_funcs_with_tag(std::string tag_name) const
+{
+  auto result = std::vector<const Func*>();
+
+  for (const auto func : this->funcs) {
+    if (func->has_tag(tag_name)) {
+      result.push_back(func);
+    }
+  }
+
+  return result;
+}
+
+std::vector<const Metadata::Func*> Metadata::App::find_funcs_with_tag_of(std::string tag_name, std::string tag_value) const
+{
+  auto result = std::vector<const Func*>();
+
+  for (const auto func : this->funcs) {
+    if (func->has_tag_of(tag_name, tag_value)) {
+      result.push_back(func);
+    }
+  }
+
+  return result;
+}

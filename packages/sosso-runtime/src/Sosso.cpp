@@ -5,6 +5,7 @@
 
 Sosso::Sosso(Binary::Binary* binary)
 {
+  this->metadata = new Metadata::App(binary);
   this->app = new Binary::App(binary);
 }
 
@@ -13,11 +14,16 @@ Sosso::~Sosso()
   delete this->app;
 }
 
-Mem Sosso::Run(std::string name, Mem args) const
+Mem Sosso::run(std::string name, Mem args) const
 {
-  auto parent = Storage::Closure(Globals::get_globals(), std::vector<const Storage::Frame*>());
+  return this->run(this->metadata->find_func(name), args);
+}
 
-  auto func = app->find(name);
+Mem Sosso::run(const Metadata::Func* meta_func, Mem args) const
+{
+  auto parent = Storage::Closure(Globals::get_globals(this), std::vector<const Storage::Frame*>());
+
+  auto func = app->find(meta_func->get_id());
   auto frame = Frame();
   auto closure = parent.with_frame(&frame);
 
@@ -34,4 +40,14 @@ Mem Sosso::Run(std::string name, Mem args) const
   }
 
   return func->exec(closure, args);
+}
+
+std::vector<const Metadata::Func*> Sosso::find_funcs_with_tag(std::string tag_name) const
+{
+  return this->metadata->find_funcs_with_tag(tag_name);
+}
+
+std::vector<const Metadata::Func*> Sosso::find_funcs_with_tag_of(std::string tag_name, std::string tag_value) const
+{
+  return this->metadata->find_funcs_with_tag_of(tag_name, tag_value);
 }

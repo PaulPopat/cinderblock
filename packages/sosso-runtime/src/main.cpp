@@ -51,11 +51,9 @@ Mem parse_args(int argc, char* argv[])
   return Mem::FromTuple(result);
 }
 
-std::string run(const char* subject, Mem args, const Metadata::App* metadata, const Sosso* sosso)
+std::string run(const char* subject, Mem args, const Sosso* sosso)
 {
-  auto func = metadata->find_func(subject);
-  auto result = sosso->Run(func->get_id(), args);
-  return result.serialise();
+  return sosso->run(subject, args).serialise();
 }
 
 int main(int argc, char* argv[])
@@ -71,14 +69,12 @@ int main(int argc, char* argv[])
 
   auto data = Loader::load_file(".cinder/app.block");
   auto binary = new Binary::Binary(data);
-  auto metadata = new Metadata::App(binary);
   auto sosso = new Sosso(binary);
 
   delete binary;
 
-  auto printable = run(subject, parse_args(argc, argv), metadata, sosso);
+  auto printable = run(subject, parse_args(argc, argv), sosso);
 
-  delete metadata;
   delete sosso;
   delete data;
 

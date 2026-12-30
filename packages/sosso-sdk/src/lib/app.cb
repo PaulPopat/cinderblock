@@ -1,0 +1,4 @@
+namespace sosso {
+  extern app_withTag(_s: string): [(): unknown];
+  extern app_withTagOf(_s: string, key: string): [(): unknown];
+}

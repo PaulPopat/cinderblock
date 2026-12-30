@@ -4,18 +4,21 @@ import { TokenTypeName } from "#tokeniser";
 import { _context, type EntryContext } from "./EntryContext.ts";
 import type { LinkerContext } from "./LinkerContext.ts";
 import { LinkerError } from "./LinkerError.ts";
-import { ParserError } from "./ParserError.ts";
 import { Type } from "./Type.ts";
 
 export class TypeArray extends Type {
   static {
     Type.RegisterType({
       priority: 100,
-      match: /^\[\]$/gm,
+      match: /^\[$/gm,
       chainable: true,
       factory: (walker, namespace, left) => {
-        if (!left) throw new ParserError("Unexpected []", walker);
-        return new TypeArray(_context(walker, walker.expect("[]", TokenTypeName.Operator), namespace), left);
+        const [{ contains }, done] = walker
+          .expect("[", TokenTypeName.Operator)
+          .extract("contains", (w) => Type.Parse(w, namespace))
+          .expect("]", TokenTypeName.Operator)
+          .finish();
+        return new TypeArray(_context(walker, done, namespace), contains);
       },
     });
   }
