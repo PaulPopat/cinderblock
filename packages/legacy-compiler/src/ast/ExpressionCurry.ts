@@ -69,22 +69,40 @@ export class ExpressionCurry extends Expression {
     return ctx
       .with("left", (c) => this.#left.linked(left, c))
       .mapWith(this.#parts, "parts", (c, i) => i.linked(left, c))
-      .finish(
-        ({ parts, left }) =>
-          new LinkedExpressionOperatorCurry(
-            this.range,
-            new LinkedExpressionTuple(
-              this.range,
-              parts.flatMap((p) => {
-                if (!(p instanceof LinkedExpressionTuple)) {
-                  throw new LinkerError("Tuple parts required", p.range);
-                }
+      .finish(({ parts, left }) => {
+        const input = parts.flatMap((p) => {
+          if (!(p instanceof LinkedExpressionTuple)) {
+            throw new LinkerError("Tuple parts required", p.range);
+          }
 
-                return p.parts;
-              }),
-            ),
-            left,
+          return p.parts;
+        });
+
+        const left_resolution = left.resolution;
+        if (!(left_resolution instanceof LinkedTypePipeable)) {
+          throw new LinkerError("Pipeable expected", left.range);
+        }
+
+        for (const [key, value] of input) {
+          if (!left_resolution.args.some((a) => a.name === key)) {
+            throw new LinkerError("Arg not recognised", value.range);
+          }
+        }
+
+        return new LinkedExpressionOperatorCurry(
+          this.range,
+          new LinkedExpressionTuple(
+            this.range,
+            parts.flatMap((p) => {
+              if (!(p instanceof LinkedExpressionTuple)) {
+                throw new LinkerError("Tuple parts required", p.range);
+              }
+
+              return p.parts;
+            }),
           ),
-      );
+          left,
+        );
+      });
   }
 }

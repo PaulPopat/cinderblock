@@ -7,10 +7,13 @@ import { CompilerError } from "@cinderblock-lang/legacy-compiler";
 
 const sdk_path = path.resolve(import.meta.dirname, "../../sosso-sdk");
 const exec_path = import.meta.resolve("@cinderblock-lang/sosso-runtime").replace("file://", "");
+const src_path = import.meta.dirname;
+const snapshots_path = path.resolve(import.meta.dirname, "../snapshots");
 
 export function test_code(code: string, args: Record<string, string>, expect: any) {
   return (t: TestContext) => {
-    const outdir = path.resolve(import.meta.dirname, "../snapshots", t.fullName).replaceAll(" > ", "/");
+    const test_folder_path = t.filePath ? path.relative(src_path, path.dirname(t.filePath)) : "unknown";
+    const outdir = path.resolve(snapshots_path, test_folder_path, t.fullName).replaceAll(" > ", "/");
     const project = new Inline(code, sdk_path);
     project.compile(path.resolve(outdir, ".cinder"));
 
@@ -33,7 +36,7 @@ export function test_code(code: string, args: Record<string, string>, expect: an
 export function test_error(code: string, message: string | RegExp, line: number, character: number) {
   return (t: TestContext) => {
     try {
-      const project = new Inline(code, sdk_path);
+      new Inline(code, sdk_path);
     } catch (err) {
       if (!(err instanceof CompilerError)) {
         throw new Error("Not instance of a compiler error");
