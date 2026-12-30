@@ -10,7 +10,7 @@ export class ExpressionLiteralFloat extends ExpressionLiteral {
   static {
     Expression.RegisterExpression({
       priority: 150,
-      match: /[0-9]+\.[0-9]+f?$/gm,
+      match: /[0-9]+(\.[0-9]+f?|\.[0-9]|f)$/gm,
       factory: (walker, namespace, lookFor, existing) => {
         const [{ value }, done] = walker.text("value", TokenTypeName.Number).finish();
         return new ExpressionLiteralFloat(_context(walker, done, namespace), value.replace("f", ""));

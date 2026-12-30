@@ -26,11 +26,11 @@ export function test_code(code: string, args: Record<string, string>, expect: an
     const json = process.stdout.toString("utf8");
     const result = JSON.parse(json);
 
-    assert.deepEqual(result, expect);
+    assert.deepStrictEqual(result, expect);
   };
 }
 
-export function test_error(code: string, message: string, line: number, character: number) {
+export function test_error(code: string, message: string | RegExp, line: number, character: number) {
   return (t: TestContext) => {
     try {
       const project = new Inline(code, sdk_path);
@@ -39,9 +39,14 @@ export function test_error(code: string, message: string, line: number, characte
         throw new Error("Not instance of a compiler error");
       }
 
-      assert.equal(err.compilerMessage, message);
-      assert.equal(err.range.from.line, line, "Line is incorrect");
-      assert.equal(err.range.from.character, character, "Character is incorrect");
+      if (message instanceof RegExp) {
+        assert.match(err.compilerMessage, message);
+      } else {
+        assert.strictEqual(err.compilerMessage, message);
+      }
+
+      assert.strictEqual(err.range.from.line, line, "Line is incorrect");
+      assert.strictEqual(err.range.from.character, character, "Character is incorrect");
       return;
     }
 

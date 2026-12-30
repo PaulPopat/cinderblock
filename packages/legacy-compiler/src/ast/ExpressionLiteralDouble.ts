@@ -10,7 +10,7 @@ export class ExpressionLiteralDouble extends ExpressionLiteral {
   static {
     Expression.RegisterExpression({
       priority: 150,
-      match: /^[0-9]+\.[0-9]+d$/gm,
+      match: /^[0-9]+(\.[0-9]+)?d$/gm,
       factory: (walker, namespace, lookFor, existing) => {
         const [{ value }, done] = walker.text("value", TokenTypeName.Number).finish();
         return new ExpressionLiteralDouble(_context(walker, done, namespace), value.replace("d", ""));

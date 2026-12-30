@@ -1,7 +1,7 @@
 import { test_code, test_error } from "#utils";
 import { describe, it } from "node:test";
 
-describe("strings", () => {
+describe("string", () => {
   describe("happy path", () => {
     it("parses a simple string", test_code('export let main = "Hello World";', {}, "Hello World"));
     it("adds to strings together", test_code('export let main = "Hello " + "World";', {}, "Hello World"));

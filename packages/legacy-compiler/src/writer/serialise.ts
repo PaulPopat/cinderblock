@@ -12,6 +12,7 @@ import type { InstructionLiteralChar } from "./InstructionLiteralChar.ts";
 import type { InstructionLiteralDouble } from "./InstructionLiteralDouble.ts";
 import type { InstructionLiteralFloat } from "./InstructionLiteralFloat.ts";
 import type { InstructionLiteralInt } from "./InstructionLiteralInt.ts";
+import type { InstructionLiteralLong } from "./InstructionLiteralLong.ts";
 import type { InstructionLiteralNull } from "./InstructionLiteralNull.ts";
 import type { InstructionLiteralString } from "./InstructionLiteralString.ts";
 import type { InstructionNot } from "./InstructionNot.ts";
@@ -62,7 +63,7 @@ function serialiseLiteralChar(data: InstructionLiteralChar): Buffer {
 }
 
 function serialiseLiteralDouble(data: InstructionLiteralDouble): Buffer {
-  throw new Error("Double is not supported whilst compiler is not native");
+  return Buffer.concat([new Uint8Array([7]), makeString(data.value)]);
 }
 
 function serialiseLiteralFloat(data: InstructionLiteralFloat): Buffer {
@@ -77,7 +78,7 @@ function serialiseLiteralInt(data: InstructionLiteralInt): Buffer {
   return Buffer.concat([new Uint8Array([9]), result]);
 }
 
-function serialiseLiteralLong(data: InstructionLiteralInt): Buffer {
+function serialiseLiteralLong(data: InstructionLiteralLong): Buffer {
   const result = Buffer.from(new Uint8Array(8));
   const big = BigInt(data.value);
   result.writeBigInt64LE(big, 0);

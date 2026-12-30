@@ -1,7 +1,7 @@
 import { test_code, test_error } from "#utils";
 import { describe, it } from "node:test";
 
-describe("ints", () => {
+describe("int", () => {
   describe("happy path", () => {
     it("returns an int", test_code("export let main = 123i;", {}, 123));
     it("defaults to an int if no i is present", test_code("export let main = 123;", {}, 123));

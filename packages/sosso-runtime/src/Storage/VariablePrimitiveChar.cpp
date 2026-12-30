@@ -12,6 +12,8 @@ std::string VariablePrimitiveChar::serialise() const
   auto result = std::string("\"");
   if (this->value == '"') {
     result += "\\\"";
+  } else {
+    result += this->value;
   }
 
   result += "\"";

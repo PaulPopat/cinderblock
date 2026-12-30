@@ -45,7 +45,8 @@ export class Tokeniser {
     ...allowedLiterals.map((a) => new RegExp(["^", ...[...a].map((c) => "\\" + c), "$"].join(""))),
     /^"([^"]|\\")*"?$/gm,
     /^'[^']?'?$/gm,
-    /^'\\.?'?$/gm,
+    /^'\\([^']+)?'?$/gm,
+    /^'\\'?'?$/gm,
   ];
 
   constructor(file: string, text: string) {

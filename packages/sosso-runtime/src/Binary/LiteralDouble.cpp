@@ -3,7 +3,9 @@
 namespace Binary {
 LiteralDouble::LiteralDouble(Binary* binary)
 {
-  this->value = *binary->read<double>();
+  auto chars = binary->read_c_string();
+  this->value = std::stod(chars);
+  delete chars;
 }
 
 Mem LiteralDouble::resolve(const Closure& closure) const
