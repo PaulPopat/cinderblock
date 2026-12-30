@@ -1,0 +1,9 @@
+{
+  "name": "@cinderblock-lang/compiler",
+  "type": "module",
+  "cinderblock": {
+    "lib_dirs": [
+      "../sosso-sdk"
+    ]
+  }
+}

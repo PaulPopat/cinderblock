@@ -1,7 +1,8 @@
-export let [part="hello"] my_test (_s: string) = "Hello " + _s;
+namespace test {
+  let hello_world = "Hello World";
+}
 
-export unsafe let main_test (name: string) =
-    unsafe let all_found = "hello" --> sosso_app_withTagOf(key = "part");
-    unsafe let found = (all_found @ 0) as (_s: string): string;
-  "Paul" --> found
+export let main_test =
+    use test;
+  hello_world
 ;
