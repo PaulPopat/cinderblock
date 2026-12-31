@@ -51,6 +51,6 @@ export class LinkedExpressionMatch extends LinkedExpression {
   }
 
   get funcs(): Array<CreateFunc> {
-    return this.#matchers.flatMap((p) => p.funcs);
+    return [...this.#subject.funcs, ...this.#matchers.flatMap((p) => p.funcs)];
   }
 }

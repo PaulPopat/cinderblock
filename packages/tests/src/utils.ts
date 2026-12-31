@@ -23,7 +23,8 @@ export function test_code(code: string, args: Record<string, string>, expect: an
 
     if (process.signal) {
       const stderr = process.stderr.toString("utf8");
-      throw new Error(`Process failed with ${process.signal}\n${stderr}`);
+      const stdout = process.stdout.toString("utf8");
+      throw new Error(`Process failed with ${process.signal}\n${stderr}\n${stdout}`);
     }
 
     const json = process.stdout.toString("utf8");

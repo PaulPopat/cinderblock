@@ -1,8 +1,5 @@
-namespace test {
-  let hello_world = "Hello World";
-}
-
-export let main_test =
-    use test;
-  hello_world
+export let main_test = (let (_s: string) = "Hello " + _s) |
+  let (_s: (_s: string): string) = "Paul" --> _s,
+  let (_s: (_s: int): string) = null,
+  let (_s: null) = null
 ;
