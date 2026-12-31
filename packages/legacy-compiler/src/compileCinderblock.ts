@@ -1,12 +1,10 @@
-import { Entity, EntityLet, EntityNamespace, LinkerContext } from "#ast";
+import { Entity, EntityLet, LinkerContext } from "#ast";
 import { Tokeniser, TokenType, TokenWalker } from "#tokeniser";
-import { serialiseApp } from "#writer";
-import type { AppMetadata } from "./AppMetadata.ts";
 import { App } from "./App.ts";
+import { MetaFunc, MetaTag, WriterApp } from "#writer";
 
 export type BinaryData = {
   data: Buffer;
-  metadata: AppMetadata;
   types: Array<TokenType>;
 };
 
@@ -20,28 +18,22 @@ export function compileCinderblock(data: Array<[string, string]>): BinaryData {
     .finish();
 
   const app = new App(entities);
-  const exported = app.public;
+  const writer_app = new WriterApp(
+    app.public
+      .filter((e) => e instanceof EntityLet)
+      .map(
+        (e) =>
+          new MetaFunc(
+            e.fullname,
+            e.internalName,
+            e.tags.map((t) => new MetaTag(t.key, t.value)),
+          ),
+      ),
+    app.public.map((e) => e.linked(undefined, LinkerContext.Empty(app, e.name, e.unsafe))).map(([, e]) => e.func),
+  );
 
   return {
-    data: serialiseApp(exported.map((e) => e.linked(undefined, LinkerContext.Empty(app, e.name, e.unsafe))).map(([, e]) => e.func)),
-    metadata: {
-      funcs: Object.fromEntries(
-        exported
-          .filter((e) => e instanceof EntityLet)
-          .map((e) => [
-            e.fullname,
-            {
-              id: e.internalName,
-              tags: e.tags.map((t) => ({ key: t.key, value: t.value?.toString() ?? "" })),
-              location: {
-                file: e.location.file,
-                line: e.location.line,
-                character: e.location.character,
-              },
-            },
-          ]),
-      ),
-    },
+    data: writer_app.serialise(),
     types: done.types,
   };
 }

@@ -1,3 +1,17 @@
-import type { Shape } from "./Shape.ts";
+import { Shape } from "./Shape.ts";
 
-export type ShapeTuple = { type: "tuple"; args: Array<{ key: string; value: Shape }> };
+export class ShapeTuple extends Shape {
+  readonly #args: Array<[string, Shape]>;
+
+  constructor(args: Array<[string, Shape]>) {
+    super();
+    this.#args = args;
+  }
+
+  serialise(): Buffer {
+    return Buffer.concat([
+      new Uint8Array([10]),
+      this.makeArray(this.#args, ([key, value]) => Buffer.concat([this.makeString(key), value.serialise()])),
+    ]);
+  }
+}

@@ -1,4 +1,4 @@
-import type { Shape } from "#writer";
+import { ShapeDouble, type Shape } from "#writer";
 import { LinkedTypePrimitiveMaths } from "./LinkedTypePrimitiveMaths.ts";
 
 export class LinkedTypePrimitiveDouble extends LinkedTypePrimitiveMaths {
@@ -7,6 +7,6 @@ export class LinkedTypePrimitiveDouble extends LinkedTypePrimitiveMaths {
   }
 
   shape(): Shape {
-    return { type: "double" };
+    return new ShapeDouble();
   }
 }

@@ -1,6 +1,6 @@
 import { LinkedExpression } from "./LinkedExpression.ts";
 import { WriterError } from "./WriterError.ts";
-import type { CreateFunc, Instruction } from "#writer";
+import { InstructionAccess, type CreateFunc, type Instruction } from "#writer";
 import type { Range } from "#utils";
 import { LinkedTypeTuple } from "./LinkedTypeTuple.ts";
 
@@ -46,11 +46,7 @@ export class LinkedExpressionAccess extends LinkedExpression {
       throw new WriterError("Could not find property", this.range);
     }
 
-    return {
-      type: "access",
-      subject: this.#subject.instruction,
-      key: this.#name,
-    };
+    return new InstructionAccess(this.#subject.instruction, this.#name);
   }
 
   get funcs(): Array<CreateFunc> {

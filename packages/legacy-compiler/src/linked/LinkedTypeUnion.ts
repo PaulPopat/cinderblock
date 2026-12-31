@@ -1,5 +1,5 @@
 import type { Range } from "#utils";
-import type { Shape } from "#writer";
+import { ShapeUnion, type Shape } from "#writer";
 import { LinkedType } from "./LinkedType.ts";
 
 export class LinkedTypeUnion extends LinkedType {
@@ -15,7 +15,7 @@ export class LinkedTypeUnion extends LinkedType {
   }
 
   shape(): Shape {
-    return { type: "union", args: this.#parts.map((p) => p.shape()) };
+    return new ShapeUnion(this.#parts.map((p) => p.shape()));
   }
 
   compatible(input: LinkedType): boolean {

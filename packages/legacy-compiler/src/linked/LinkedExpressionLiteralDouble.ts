@@ -1,5 +1,5 @@
 import type { Range } from "#utils";
-import type { CreateFunc, Instruction } from "#writer";
+import { InstructionLiteralDouble, type CreateFunc, type Instruction } from "#writer";
 import { LinkedExpression } from "./LinkedExpression.ts";
 import { LinkedTypePrimitiveDouble } from "./LinkedTypePrimitiveDouble.ts";
 
@@ -20,7 +20,7 @@ export class LinkedExpressionLiteralDouble extends LinkedExpression {
   }
 
   get instruction(): Instruction {
-    return { type: "literal_double", value: this.#value };
+    return new InstructionLiteralDouble(this.#value);
   }
 
   get funcs(): Array<CreateFunc> {

@@ -1,4 +1,4 @@
-import type { Instruction } from "#writer";
+import { InstructionOperator, type Instruction } from "#writer";
 import { LinkedExpressionOperator } from "./LinkedExpressionOperator.ts";
 import { LinkedTypePrimitiveBool } from "./LinkedTypePrimitiveBool.ts";
 import { LinkedTypePrimitiveString } from "./LinkedTypePrimitiveString.ts";
@@ -20,11 +20,6 @@ export class LinkedExpressionOperatorIn extends LinkedExpressionOperator {
       throw new WriterError("Tuple required", this.range);
     }
 
-    return {
-      type: "operator",
-      operator: "in",
-      left: this.left.instruction,
-      right: this.right.instruction,
-    };
+    return new InstructionOperator("in", this.left.instruction, this.right.instruction);
   }
 }

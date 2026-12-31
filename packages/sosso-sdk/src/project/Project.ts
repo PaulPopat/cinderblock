@@ -2,7 +2,6 @@ import path from "node:path";
 import fs from "node:fs";
 import { loadConfig } from "./loadConfig.ts";
 import { compileCinderblock, type BinaryData } from "@cinderblock-lang/legacy-compiler";
-import { serialiseMetadata } from "./serialiseMetadata.ts";
 
 export class Project {
   readonly #data: BinaryData;
@@ -29,8 +28,7 @@ export class Project {
       fs.mkdirSync(this.#outdir, { recursive: true });
     } catch {}
 
-    const { data, metadata } = this.#data;
-    fs.writeFileSync(path.resolve(this.#outdir, "app.block"), Buffer.concat([serialiseMetadata(metadata), data]));
+    fs.writeFileSync(path.resolve(this.#outdir, "app.block"), this.#data.data);
   }
 
   get root() {

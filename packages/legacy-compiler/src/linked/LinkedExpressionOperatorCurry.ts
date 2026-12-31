@@ -1,4 +1,4 @@
-import type { Instruction } from "#writer";
+import { InstructionOperator, type Instruction } from "#writer";
 import { LinkedExpressionOperator } from "./LinkedExpressionOperator.ts";
 import { LinkedTypePipeable } from "./LinkedTypePipeable.ts";
 import { LinkedTypeTuple } from "./LinkedTypeTuple.ts";
@@ -40,12 +40,7 @@ export class LinkedExpressionOperatorCurry extends LinkedExpressionOperator {
         }
       }
 
-      return {
-        type: "operator",
-        operator: "partial_pipe",
-        left: this.left.instruction,
-        right: this.right.instruction,
-      };
+      return new InstructionOperator("partial_pipe", this.left.instruction, this.right.instruction);
     }
 
     throw new WriterError("Invalid curry", this.range);

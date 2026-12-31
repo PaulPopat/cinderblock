@@ -1,5 +1,5 @@
 import type { Range } from "#utils";
-import type { CreateFunc, Instruction } from "#writer";
+import { InstructionTernary, type CreateFunc, type Instruction } from "#writer";
 import { LinkedExpression } from "./LinkedExpression.ts";
 import { LinkedTypePrimitiveBool } from "./LinkedTypePrimitiveBool.ts";
 import { LinkedTypeUnion } from "./LinkedTypeUnion.ts";
@@ -38,12 +38,7 @@ export class LinkedExpressionTernary extends LinkedExpression {
       throw new WriterError("Boolean required", this.range);
     }
 
-    return {
-      type: "ternary",
-      predicate: this.#predicate.instruction,
-      positive: this.#positive.instruction,
-      negative: this.#negative.instruction,
-    };
+    return new InstructionTernary(this.#predicate.instruction, this.#positive.instruction, this.#negative.instruction);
   }
 
   get funcs(): Array<CreateFunc> {

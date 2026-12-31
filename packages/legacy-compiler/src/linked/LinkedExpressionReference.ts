@@ -1,5 +1,5 @@
 import type { Range } from "#utils";
-import type { CreateFunc, Instruction } from "#writer";
+import { InstructionArg, InstructionExternal, InstructionReference, type CreateFunc, type Instruction } from "#writer";
 import { LinkedExpression } from "./LinkedExpression.ts";
 import { LinkedExpressionLet } from "./LinkedExpressionLet.ts";
 import { LinkedExternal } from "./LinkedExternal.ts";
@@ -20,11 +20,11 @@ export class LinkedExpressionReference extends LinkedExpression {
 
   get instruction(): Instruction {
     if (this.#subject instanceof LinkedExpressionLet) {
-      return { type: "reference", name: this.#subject.name };
+      return new InstructionReference(this.#subject.name);
     } else if (this.#subject instanceof LinkedTypeArg) {
-      return { type: "arg", name: this.#subject.name };
+      return new InstructionArg(this.#subject.name);
     } else if (this.#subject instanceof LinkedExternal) {
-      return { type: "external", name: this.#subject.name };
+      return new InstructionExternal(this.#subject.name);
     }
 
     throw new WriterError("Unknown subject type", this.range);

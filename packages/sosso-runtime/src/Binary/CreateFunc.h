@@ -1,8 +1,10 @@
 #pragma once
 
-#include "Storage/Closure.h"
 #include "Binary.h"
 #include "Instruction.h"
+#include "Shape.h"
+#include "ShapeArg.h"
+#include "Storage/Closure.h"
 #include <vector>
 
 using namespace Storage;
@@ -23,5 +25,7 @@ class CreateFunc {
   std::vector<const Instruction*> sides;
   std::vector<const CreateFunc*> vars;
   const Instruction* returns;
+  std::vector<const ShapeArg*> args_shape;
+  const Shape* returns_shape;
 };
 }

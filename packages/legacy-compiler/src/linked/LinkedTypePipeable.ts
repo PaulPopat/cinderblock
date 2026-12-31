@@ -1,5 +1,5 @@
 import type { Range } from "#utils";
-import type { Shape } from "#writer";
+import { ShapePipeable, type Shape } from "#writer";
 import { LinkedType } from "./LinkedType.ts";
 import type { LinkedTypeArg } from "./LinkedTypeArg.ts";
 
@@ -22,7 +22,10 @@ export class LinkedTypePipeable extends LinkedType {
   }
 
   shape(): Shape {
-    return { type: "pipeable", args: this.#args.map((a) => a.shape()), returns: this.#returns.shape() };
+    return new ShapePipeable(
+      this.#args.map((a) => a.shape()),
+      this.#returns.shape(),
+    );
   }
 
   compatible(input: LinkedType): boolean {

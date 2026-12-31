@@ -1,7 +1,7 @@
 import { LinkedTypeArg } from "./LinkedTypeArg.ts";
 import { LinkedType } from "./LinkedType.ts";
 import { Range } from "#utils";
-import type { Shape } from "#writer";
+import { ShapeTuple, type Shape } from "#writer";
 
 export class LinkedTypeTuple extends LinkedType {
   static get empty() {
@@ -20,10 +20,7 @@ export class LinkedTypeTuple extends LinkedType {
   }
 
   shape(): Shape {
-    return {
-      type: "tuple",
-      args: this.#args.map((a) => ({ key: a.name, value: a.type.shape() })),
-    };
+    return new ShapeTuple(this.#args.map((a) => [a.name, a.type.shape()]));
   }
 
   compatible(input: LinkedType): boolean {

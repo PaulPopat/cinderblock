@@ -1,5 +1,5 @@
 import type { Range } from "#utils";
-import type { CreateFunc, Instruction } from "#writer";
+import { InstructionIndex, type CreateFunc, type Instruction } from "#writer";
 import { LinkedExpression } from "./LinkedExpression.ts";
 import { LinkedTypeArray } from "./LinkedTypeArray.ts";
 import { LinkedTypePrimitiveNull } from "./LinkedTypePrimitiveNull.ts";
@@ -31,11 +31,7 @@ export class LinkedExpressionIndex extends LinkedExpression {
       throw new WriterError("Subject is not indexable", this.range);
     }
 
-    return {
-      type: "index",
-      subject: this.#subject.instruction,
-      index: this.#key.instruction,
-    };
+    return new InstructionIndex(this.#key.instruction, this.#subject.instruction);
   }
 
   get funcs(): Array<CreateFunc> {

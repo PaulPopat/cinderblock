@@ -1,5 +1,5 @@
 import type { Range } from "#utils";
-import type { CreateFunc, Instruction } from "#writer";
+import { InstructionReference, CreateFunc, type Instruction } from "#writer";
 import { LinkedExpression } from "./LinkedExpression.ts";
 import type { LinkedExpressionSide } from "./LinkedExpressionSide.ts";
 import type { LinkedType } from "./LinkedType.ts";
@@ -52,7 +52,7 @@ export class LinkedExpressionLet extends LinkedExpression {
   }
 
   get instruction(): Instruction {
-    return { type: "reference", name: this.#name };
+    return new InstructionReference(this.#name);
   }
 
   get #cnts() {
@@ -70,7 +70,7 @@ export class LinkedExpressionLet extends LinkedExpression {
   }
 
   get func(): CreateFunc {
-    return {
+    return new CreateFunc({
       name: this.#name,
       vars: [...this.#children.flatMap((e) => e.funcs), ...this.#sides.flatMap((s) => s.funcs), ...this.#cnts.funcs].filter(
         (func, index, total) => total.findIndex((f) => f.name === func.name) === index,
@@ -79,6 +79,8 @@ export class LinkedExpressionLet extends LinkedExpression {
       returns: this.#cnts.instruction,
       no_args: this.#args.length === 0,
       tags: {},
-    };
+      args_shape: this.#args.map((a) => a.shape()),
+      returns_shape: this.#cnts.resolution.shape(),
+    });
   }
 }

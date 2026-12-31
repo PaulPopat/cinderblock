@@ -1,4 +1,4 @@
-import type { Instruction } from "#writer";
+import { InstructionOperator, type Instruction } from "#writer";
 import { LinkedExpressionOperator } from "./LinkedExpressionOperator.ts";
 import { LinkedTypePrimitive } from "./LinkedTypePrimitive.ts";
 import { LinkedTypePrimitiveBool } from "./LinkedTypePrimitiveBool.ts";
@@ -18,11 +18,6 @@ export class LinkedExpressionOperatorNotEquals extends LinkedExpressionOperator 
       throw new WriterError("Boolean required", this.range);
     }
 
-    return {
-      type: "operator",
-      operator: "not_equals",
-      left: this.left.instruction,
-      right: this.right.instruction,
-    };
+    return new InstructionOperator("not_equals", this.left.instruction, this.right.instruction);
   }
 }

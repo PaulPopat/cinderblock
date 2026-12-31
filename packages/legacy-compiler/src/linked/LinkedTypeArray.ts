@@ -1,5 +1,5 @@
 import type { Range } from "#utils";
-import type { Shape } from "#writer";
+import { ShapeArray, type Shape } from "#writer";
 import { LinkedType } from "./LinkedType.ts";
 
 export class LinkedTypeArray extends LinkedType {
@@ -15,7 +15,7 @@ export class LinkedTypeArray extends LinkedType {
   }
 
   shape(): Shape {
-    return { type: "array", value: this.#contains.shape() };
+    return new ShapeArray(this.#contains.shape());
   }
 
   compatible(input: LinkedType): boolean {

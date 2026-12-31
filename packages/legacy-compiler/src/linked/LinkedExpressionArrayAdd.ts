@@ -1,5 +1,5 @@
 import type { Range } from "#utils";
-import type { CreateFunc, Instruction } from "#writer";
+import { InstructionArrayAdd, type CreateFunc, type Instruction } from "#writer";
 import { LinkedExpression } from "./LinkedExpression.ts";
 import { LinkedTypeArray } from "./LinkedTypeArray.ts";
 import { WriterError } from "./WriterError.ts";
@@ -31,11 +31,7 @@ export class LinkedExpressionArrayAdd extends LinkedExpression {
       throw new WriterError("Left must be array", this.range);
     }
 
-    return {
-      type: "array_add",
-      left: this.#subject.instruction,
-      right: this.#addition.instruction,
-    };
+    return new InstructionArrayAdd(this.#subject.instruction, this.#addition.instruction);
   }
 
   get funcs(): Array<CreateFunc> {

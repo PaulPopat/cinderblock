@@ -1,9 +1,12 @@
 #include "VariablePipeable.h"
-#include "Mem.h"
 #include "CinderblockException.h"
+#include "Mem.h"
 
 namespace Storage {
-VariablePipeable::VariablePipeable(std::function<std::shared_ptr<const Variable>(std::shared_ptr<const Variable>)> implementation, bool no_args)
+VariablePipeable::VariablePipeable(
+  std::function<std::shared_ptr<const Variable>(std::shared_ptr<const Variable>)> implementation,
+  bool no_args
+)
 {
   this->implementation = implementation;
   this->no_args = no_args;

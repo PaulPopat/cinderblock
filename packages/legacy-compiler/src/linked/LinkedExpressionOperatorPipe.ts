@@ -1,4 +1,4 @@
-import type { Instruction } from "#writer";
+import { InstructionOperator, type Instruction } from "#writer";
 import { LinkedExpressionOperator } from "./LinkedExpressionOperator.ts";
 import { LinkedTypePipeable } from "./LinkedTypePipeable.ts";
 import { LinkedTypeTuple } from "./LinkedTypeTuple.ts";
@@ -50,21 +50,11 @@ export class LinkedExpressionOperatorPipe extends LinkedExpressionOperator {
         throw new WriterError("Missing args", this.range);
       }
 
-      return {
-        type: "operator",
-        operator: "pipe",
-        left: this.left.instruction,
-        right: this.right.instruction,
-      };
+      return new InstructionOperator("pipe", this.left.instruction, this.right.instruction);
     }
 
     if (right instanceof LinkedTypeTuple) {
-      return {
-        type: "operator",
-        operator: "pipe",
-        left: this.left.instruction,
-        right: this.right.instruction,
-      };
+      return new InstructionOperator("pipe", this.left.instruction, this.right.instruction);
     }
 
     throw new WriterError("Invalid maths", this.range);

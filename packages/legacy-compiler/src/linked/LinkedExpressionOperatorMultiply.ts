@@ -1,4 +1,4 @@
-import type { Instruction } from "#writer";
+import { InstructionOperator, type Instruction } from "#writer";
 import { LinkedExpressionOperator } from "./LinkedExpressionOperator.ts";
 import { LinkedTypePrimitiveMaths } from "./LinkedTypePrimitiveMaths.ts";
 import { WriterError } from "./WriterError.ts";
@@ -17,11 +17,6 @@ export class LinkedExpressionOperatorMultiply extends LinkedExpressionOperator {
       throw new WriterError("Primitive required", this.range);
     }
 
-    return {
-      type: "operator",
-      operator: "multiply",
-      left: this.left.instruction,
-      right: this.right.instruction,
-    };
+    return new InstructionOperator("multiply", this.left.instruction, this.right.instruction);
   }
 }

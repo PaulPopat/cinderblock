@@ -1,4 +1,4 @@
-import type { CreateFunc, Instruction } from "#writer";
+import { InstructionLiteralNull, type CreateFunc, type Instruction } from "#writer";
 import { LinkedExpression } from "./LinkedExpression.ts";
 import { LinkedTypePrimitiveNull } from "./LinkedTypePrimitiveNull.ts";
 
@@ -8,7 +8,7 @@ export class LinkedExpressionLiteralNull extends LinkedExpression {
   }
 
   get instruction(): Instruction {
-    return { type: "literal_null" };
+    return new InstructionLiteralNull();
   }
 
   get funcs(): Array<CreateFunc> {

@@ -1,4 +1,4 @@
-import type { Shape } from "#writer";
+import { ShapeLong, type Shape } from "#writer";
 import { LinkedTypePrimitiveMaths } from "./LinkedTypePrimitiveMaths.ts";
 
 export class LinkedTypePrimitiveLong extends LinkedTypePrimitiveMaths {
@@ -7,6 +7,6 @@ export class LinkedTypePrimitiveLong extends LinkedTypePrimitiveMaths {
   }
 
   shape(): Shape {
-    return { type: "long" };
+    return new ShapeLong();
   }
 }

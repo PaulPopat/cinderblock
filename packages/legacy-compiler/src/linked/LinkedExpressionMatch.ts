@@ -1,5 +1,13 @@
 import type { Range } from "#utils";
-import type { CreateFunc, Instruction } from "#writer";
+import {
+  InstructionIs,
+  InstructionLiteralNull,
+  InstructionOperator,
+  InstructionTernary,
+  InstructionTuple,
+  type CreateFunc,
+  type Instruction,
+} from "#writer";
 import { LinkedExpression } from "./LinkedExpression.ts";
 import type { LinkedExpressionLet } from "./LinkedExpressionLet.ts";
 import { LinkedTypePipeable } from "./LinkedTypePipeable.ts";
@@ -28,36 +36,18 @@ export class LinkedExpressionMatch extends LinkedExpression {
   }
 
   get instruction(): Instruction {
-    return this.#matchers.reduce(
-      (instruction, matcher): Instruction => {
-        const type = matcher.args.find((a) => a.name === "_s")?.type;
-        if (!type) {
-          throw new WriterError("Subject required", matcher.range);
-        }
+    return this.#matchers.reduce((instruction, matcher): Instruction => {
+      const type = matcher.args.find((a) => a.name === "_s")?.type;
+      if (!type) {
+        throw new WriterError("Subject required", matcher.range);
+      }
 
-        return {
-          type: "ternary",
-          predicate: {
-            type: "is",
-            left: this.#subject.instruction,
-            right: type.shape(),
-          },
-          positive: {
-            type: "operator",
-            operator: "pipe",
-            left: {
-              type: "tuple",
-              parts: [["_s", this.#subject.instruction]],
-            },
-            right: matcher.instruction,
-          },
-          negative: instruction,
-        };
-      },
-      {
-        type: "literal_null",
-      } as Instruction,
-    );
+      return new InstructionTernary(
+        new InstructionIs(this.#subject.instruction, type.shape()),
+        new InstructionOperator("pipe", new InstructionTuple([["_s", this.#subject.instruction]]), matcher.instruction),
+        instruction,
+      );
+    }, new InstructionLiteralNull());
   }
 
   get funcs(): Array<CreateFunc> {

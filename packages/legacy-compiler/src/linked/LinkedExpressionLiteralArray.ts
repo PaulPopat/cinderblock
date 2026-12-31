@@ -1,5 +1,5 @@
 import type { Range } from "#utils";
-import type { CreateFunc, Instruction } from "#writer";
+import { InstructionLiteralArray, type CreateFunc, type Instruction } from "#writer";
 import { LinkedExpression } from "./LinkedExpression.ts";
 import type { LinkedType } from "./LinkedType.ts";
 import { LinkedTypeArray } from "./LinkedTypeArray.ts";
@@ -23,10 +23,7 @@ export class LinkedExpressionLiteralArray extends LinkedExpression {
   }
 
   get instruction(): Instruction {
-    return {
-      type: "literal_array",
-      subject: this.#value.map((v) => v.instruction),
-    };
+    return new InstructionLiteralArray(this.#value.map((v) => v.instruction));
   }
 
   get funcs(): Array<CreateFunc> {

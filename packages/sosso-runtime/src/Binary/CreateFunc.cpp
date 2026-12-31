@@ -13,6 +13,10 @@ CreateFunc::CreateFunc(Binary* binary)
     return GetInstruction(binary);
   });
   this->returns = GetInstruction(binary);
+  this->args_shape = binary->read_array<const ShapeArg*>([](Binary* binary) {
+    return new ShapeArg(binary);
+  });
+  this->returns_shape = GetShape(binary);
 }
 
 CreateFunc::~CreateFunc()
@@ -22,6 +26,11 @@ CreateFunc::~CreateFunc()
     delete var;
   }
   delete this->returns;
+  for (const auto& shape : this->args_shape) {
+    delete shape;
+  }
+
+  delete this->returns_shape;
 }
 
 std::string CreateFunc::get_name() const
@@ -61,7 +70,7 @@ Mem CreateFunc::exec(const Closure& c, const Mem& args) const
     }
   }
 
-  for (const auto &side : this->sides) {
+  for (const auto& side : this->sides) {
     side->resolve(closure);
   }
 

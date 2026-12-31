@@ -36,6 +36,7 @@ export class ExpressionOperatorAs extends Expression {
 
   linked(left: LinkedExpression | undefined, ctx: LinkerContext): [LinkerContext, LinkedExpression] {
     return ctx
+      .safetyState("unsafe", this.range)
       .with("left", (c) => this.#left.linked(left, c))
       .with("right", (c, { left }) => this.#right.linked(undefined, c))
       .finish(({ left, right }) => new LinkedExpressionOperatorAs(this.range, left, right));

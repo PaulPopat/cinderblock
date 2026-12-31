@@ -1,5 +1,5 @@
 import type { Range } from "#utils";
-import type { ShapeArg } from "#writer";
+import { ShapeArg } from "#writer";
 import { LinkedType } from "./LinkedType.ts";
 
 export class LinkedTypeArg extends LinkedType {
@@ -21,7 +21,7 @@ export class LinkedTypeArg extends LinkedType {
   }
 
   shape(): ShapeArg {
-    return { type: "arg", name: this.#name, value: this.#type.shape() };
+    return new ShapeArg(this.#name, this.#type.shape());
   }
 
   compatible(input: LinkedType): boolean {

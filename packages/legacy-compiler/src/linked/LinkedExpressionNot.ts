@@ -1,5 +1,5 @@
 import type { Range } from "#utils";
-import type { CreateFunc, Instruction } from "#writer";
+import { InstructionNot, type CreateFunc, type Instruction } from "#writer";
 import { LinkedExpression } from "./LinkedExpression.ts";
 import { LinkedTypePrimitiveBool } from "./LinkedTypePrimitiveBool.ts";
 import { WriterError } from "./WriterError.ts";
@@ -30,7 +30,7 @@ export class LinkedExpressionNot extends LinkedExpression {
       throw new WriterError("Boolean required", this.range);
     }
 
-    return { type: "not", subject: this.#subject.instruction };
+    return new InstructionNot(this.#subject.instruction);
   }
 
   get funcs(): Array<CreateFunc> {

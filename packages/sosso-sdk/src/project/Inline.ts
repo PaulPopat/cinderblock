@@ -1,6 +1,5 @@
 import { compileCinderblock, type BinaryData } from "@cinderblock-lang/legacy-compiler";
 import fs from "node:fs";
-import { serialiseMetadata } from "./serialiseMetadata.ts";
 import path from "node:path";
 
 export class Inline {
@@ -21,8 +20,7 @@ export class Inline {
       fs.mkdirSync(outdir, { recursive: true });
     } catch {}
 
-    const { data, metadata } = this.#data;
-    fs.writeFileSync(path.resolve(outdir, "app.block"), Buffer.concat([serialiseMetadata(metadata), data]));
+    fs.writeFileSync(path.resolve(outdir, "app.block"), this.#data.data);
   }
 
   get types() {

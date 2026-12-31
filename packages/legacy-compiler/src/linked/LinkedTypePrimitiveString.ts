@@ -1,4 +1,4 @@
-import type { Shape } from "#writer";
+import { ShapeString, type Shape } from "#writer";
 import type { LinkedType } from "./LinkedType.ts";
 import { LinkedTypePrimitive } from "./LinkedTypePrimitive.ts";
 
@@ -8,7 +8,7 @@ export class LinkedTypePrimitiveString extends LinkedTypePrimitive {
   }
 
   shape(): Shape {
-    return { type: "string" };
+    return new ShapeString();
   }
 
   compatible(input: LinkedType): boolean {

@@ -1,5 +1,5 @@
 import type { Range } from "#utils";
-import type { CreateFunc, Instruction } from "#writer";
+import { InstructionLiteralFloat, type CreateFunc, type Instruction } from "#writer";
 import { LinkedExpression } from "./LinkedExpression.ts";
 import { LinkedTypePrimitiveFloat } from "./LinkedTypePrimitiveFloat.ts";
 
@@ -20,7 +20,7 @@ export class LinkedExpressionLiteralFloat extends LinkedExpression {
   }
 
   get instruction(): Instruction {
-    return { type: "literal_float", value: Number.parseFloat(this.#value) };
+    return new InstructionLiteralFloat(this.#value);
   }
 
   get funcs(): Array<CreateFunc> {

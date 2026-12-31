@@ -1,5 +1,5 @@
 import type { Range } from "#utils";
-import type { Shape } from "#writer";
+import { ShapeLiteralString, type Shape } from "#writer";
 import { LinkedType } from "./LinkedType.ts";
 import { LinkedTypePrimitiveString } from "./LinkedTypePrimitiveString.ts";
 
@@ -16,7 +16,7 @@ export class LinkedTypeLiteralString extends LinkedTypePrimitiveString {
   }
 
   shape(): Shape {
-    return { type: "literal-string", value: this.#value };
+    return new ShapeLiteralString(this.#value);
   }
 
   compatible(input: LinkedType): boolean {

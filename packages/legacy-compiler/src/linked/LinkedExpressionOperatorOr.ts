@@ -1,4 +1,4 @@
-import type { Instruction } from "#writer";
+import { InstructionOperator, type Instruction } from "#writer";
 import { LinkedExpressionOperator } from "./LinkedExpressionOperator.ts";
 import { LinkedTypePrimitiveBool } from "./LinkedTypePrimitiveBool.ts";
 import { WriterError } from "./WriterError.ts";
@@ -17,11 +17,6 @@ export class LinkedExpressionOperatorOr extends LinkedExpressionOperator {
       throw new WriterError("Bool required", this.range);
     }
 
-    return {
-      type: "operator",
-      operator: "or",
-      left: this.left.instruction,
-      right: this.right.instruction,
-    };
+    return new InstructionOperator("or", this.left.instruction, this.right.instruction);
   }
 }

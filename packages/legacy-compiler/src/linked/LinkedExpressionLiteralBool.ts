@@ -1,5 +1,5 @@
 import type { Range } from "#utils";
-import type { CreateFunc, Instruction } from "#writer";
+import { InstructionLiteralBool, type CreateFunc, type Instruction } from "#writer";
 import { LinkedExpression } from "./LinkedExpression.ts";
 import { LinkedTypePrimitiveBool } from "./LinkedTypePrimitiveBool.ts";
 
@@ -20,7 +20,7 @@ export class LinkedExpressionLiteralBool extends LinkedExpression {
   }
 
   get instruction(): Instruction {
-    return { type: "literal_bool", value: this.#value };
+    return new InstructionLiteralBool(this.#value);
   }
 
   get funcs(): Array<CreateFunc> {
