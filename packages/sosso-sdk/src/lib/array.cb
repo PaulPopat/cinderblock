@@ -1,0 +1,12 @@
+namespace sosso {
+  extern array_length(_s: [unknown]): int;
+
+  let array_last(_s: [infer T]) = _s @ (_s --> array_length - 1i);
+
+  let array_sliceend(_s: [infer T], index: int) =
+      let outer = _s;
+      let target = _s --> array_length - 1i - index;
+      let internal(_s: [T], i: int): [T] = i < target ? _s : _s ++ (outer @ i) --> internal(i = i + 1i);
+    [] --> internal(i = 0)
+  ;
+}

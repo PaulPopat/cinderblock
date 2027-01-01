@@ -1,0 +1,19 @@
+namespace Tokeniser {
+  use sosso;
+
+  struct Namer
+    current: [char]
+  ;
+
+  let Namer_Start: Namer = { current = ['a'] };
+  let Namer_Next (_s: Namer): Namer =
+      let final = _s.current --> array_last;
+    {
+      current = final == 126i
+        ? _s.current ++ 'a'
+        : _s.current --> array_sliceend(index = 1i) ++ (final + 1i)
+    }
+  ;
+
+  let Namer_Name (_s: Namer) = _s.current --> string_fromCharArray;
+}

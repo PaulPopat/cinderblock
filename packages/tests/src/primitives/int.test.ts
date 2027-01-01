@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 describe("int", () => {
   describe("happy path", () => {
     it("returns an int", test_code("export let main = 123i;", {}, 123));
+    it("returns a negative int", test_code("export let main = -123i;", {}, -123));
     it("defaults to an int if no i is present", test_code("export let main = 123;", {}, 123));
     it("adds ints together", test_code("export let main = 123i + 321i;", {}, 444));
     it("bottoms out floats which are added", test_code("export let main = 123i + 321.21;", {}, 444));

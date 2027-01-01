@@ -1,0 +1,15 @@
+namespace Utils {
+  struct Range
+    from: Location
+    to: Location
+  ;
+
+  let Range_Empty: Range = { from = Location_Empty, to = Location_Empty };
+
+  let Range_Within (_s: Location, expected: Range) =
+    _s.file == expected.from.file &&
+    _s.file == expected.to.file &&
+    (_s.line > expected.from.line || (_s.line == expected.from.line && _s.character >= expected.from.character)) &&
+    (_s.line < expected.to.line || (_s.line == expected.to.line && _s.character <= expected.to.character))
+  ;
+}

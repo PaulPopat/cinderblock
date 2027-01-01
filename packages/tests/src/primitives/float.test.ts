@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 describe("float", () => {
   describe("happy path", () => {
     it("returns an float", test_code("export let main = 123.123f;", {}, 123.123001));
+    it("returns a negative float", test_code("export let main = -123.123f;", {}, -123.123001));
     it("defaults to a float when no f is present", test_code("export let main = 123.123;", {}, 123.123001));
     it("adds floats together", test_code("export let main = 123.123f + 321.321f;", {}, 444.444031));
     it("allows a float with no decimal place", test_code("export let main = 123f;", {}, 123));

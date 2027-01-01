@@ -3,7 +3,8 @@ import { describe, it } from "node:test";
 
 describe("long", () => {
   describe("happy path", () => {
-    it("returns an long", test_code("export let main = 123l;", {}, 123));
+    it("returns a long", test_code("export let main = 123l;", {}, 123));
+    it("returns a negative long", test_code("export let main = -123l;", {}, -123));
     it("adds longs together", test_code("export let main = 123l + 321l;", {}, 444));
     it("bottoms out floats which are added", test_code("export let main = 123l + 321.21;", {}, 444));
     it("adds a char to an long", test_code("export let main = 123l + 'a';", {}, 220));

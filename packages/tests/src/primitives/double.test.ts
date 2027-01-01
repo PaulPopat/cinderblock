@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 describe("doubles", () => {
   describe("happy path", () => {
     it("returns an double", test_code("export let main = 123.123d;", {}, 123.123));
+    it("returns a negative double", test_code("export let main = -123.123d;", {}, -123.123));
     it("adds doubles together", test_code("export let main = 123.123d + 321.321d;", {}, 444.444));
     it("allows a double with no decimal place", test_code("export let main = 123d;", {}, 123));
   });

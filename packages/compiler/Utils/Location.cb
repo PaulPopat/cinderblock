@@ -1,0 +1,9 @@
+namespace Utils {
+  struct Location
+    file: string
+    line: int
+    character: int
+  ;
+
+  let Location_Empty: Location = { file = "", line = -1i, character = -1i };
+}

@@ -1,0 +1,6 @@
+namespace Tokeniser {
+  struct TokenType
+    range: Range
+    type_name: string
+  ;
+}
