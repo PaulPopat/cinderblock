@@ -1,5 +1,5 @@
 namespace sosso {
-  extern net_tcp_listen(
+  extern unsafe net_tcp_listen(
     port: int,
     on_listening: (port: int, close: (): null): unknown,
     _s: (

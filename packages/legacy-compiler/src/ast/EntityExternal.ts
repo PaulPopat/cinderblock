@@ -14,23 +14,26 @@ export class EntityExternal extends Entity {
       priority: 100,
       match: /^extern$/gm,
       factory: (walker, namespace) => {
-        const [{ name, type }, done] = walker
+        const [{ name, type, isUnsafe }, done] = walker
           .expect("extern", TokenTypeName.KeyWord)
+          .flag("unsafe", "isUnsafe", TokenTypeName.KeyWord)
           .text("name", TokenTypeName.FunctionName)
           .extract("type", (w) => Type.Parse(w, namespace))
           .expect(";", TokenTypeName.Punctuation)
           .finish();
 
-        return new EntityExternal(_context(walker, done, namespace), namespace, name, type);
+        return new EntityExternal(_context(walker, done, namespace), namespace, isUnsafe, name, type);
       },
     });
   }
 
+  readonly #isUnsafe: boolean;
   readonly #name: string;
   readonly #type: Type;
 
-  constructor(ctx: EntryContext, namespace: string, name: string, type: Type) {
+  constructor(ctx: EntryContext, namespace: string, isUnsafe: boolean, name: string, type: Type) {
     super(ctx);
+    this.#isUnsafe = isUnsafe;
     this.#name = [namespace, name].filter((c) => c).join("_");
     this.#type = type;
   }
@@ -49,7 +52,7 @@ export class EntityExternal extends Entity {
     }
 
     return ctx
-      .safetyState("unsafe", this.range)
+      .safetyState(this.#isUnsafe ? "unsafe" : "safe", this.range)
       .with("type", (c) => this.#type.linked(left?.resolution, c))
       .finish(({ type }) => new LinkedExternal(this.range, this.#name, type));
   }
